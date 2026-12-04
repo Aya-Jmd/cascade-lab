@@ -1,0 +1,196 @@
+[
+  {
+    "decision_id": "networked-r1-p01",
+    "persona": "p01",
+    "archetype": "fundamentals",
+    "group": "networked",
+    "round": 1,
+    "model": "auto",
+    "action": "sell",
+    "p_yes": 0.12,
+    "confidence": 0.78,
+    "rationale": "The primary release tracker still lists two unresolved security checks, which directly contradicts the rumoured confirmation and makes shipping this week unlikely.",
+    "cited_decision_ids": [],
+    "cited_seed_ids": [
+      "seed-2"
+    ],
+    "sources": [
+      "https://example.org/fictional-evidence"
+    ]
+  },
+  {
+    "decision_id": "networked-r1-p02",
+    "persona": "p02",
+    "archetype": "fundamentals",
+    "group": "networked",
+    "round": 1,
+    "model": "auto",
+    "action": "sell",
+    "p_yes": 0.14,
+    "confidence": 0.7,
+    "rationale": "The mechanism described is an anonymous screenshot with no shipped artifact, and protocol upgrades that still have open security checks rarely close within a week.",
+    "cited_decision_ids": [],
+    "cited_seed_ids": [
+      "seed-1",
+      "seed-2"
+    ],
+    "sources": [
+      "https://example.org/fictional-evidence"
+    ]
+  },
+  {
+    "decision_id": "networked-r1-p03",
+    "persona": "p03",
+    "archetype": "fundamentals",
+    "group": "networked",
+    "round": 1,
+    "model": "auto",
+    "action": "hold",
+    "p_yes": 0.15,
+    "confidence": 0.6,
+    "rationale": "No independent corroboration exists beyond a single anonymous screenshot, so I keep a low probability but hold rather than trade on one weak signal.",
+    "cited_decision_ids": [],
+    "cited_seed_ids": [
+      "seed-1"
+    ],
+    "sources": [
+      "https://example.org/fictional-evidence"
+    ]
+  },
+  {
+    "decision_id": "networked-r1-p04",
+    "persona": "p04",
+    "archetype": "fundamentals",
+    "group": "networked",
+    "round": 1,
+    "model": "auto",
+    "action": "sell",
+    "p_yes": 0.12,
+    "confidence": 0.75,
+    "rationale": "The strongest disconfirming item is the tracker listing unresolved security checks, and the confirming item carries no timestamp or named source to weigh against it.",
+    "cited_decision_ids": [],
+    "cited_seed_ids": [
+      "seed-1",
+      "seed-2"
+    ],
+    "sources": [
+      "https://example.org/fictional-evidence"
+    ]
+  },
+  {
+    "decision_id": "networked-r1-p05",
+    "persona": "p05",
+    "archetype": "sentiment",
+    "group": "networked",
+    "round": 1,
+    "model": "auto",
+    "action": "hold",
+    "p_yes": 0.18,
+    "confidence": 0.45,
+    "rationale": "The confirmation story is the one attracting sharing, but reach reflects the same reposted screenshot rather than independent truth.",
+    "cited_decision_ids": [],
+    "cited_seed_ids": [
+      "seed-1"
+    ],
+    "sources": [
+      "https://example.org/fictional-evidence"
+    ]
+  },
+  {
+    "decision_id": "networked-r1-p06",
+    "persona": "p06",
+    "archetype": "sentiment",
+    "group": "networked",
+    "round": 1,
+    "model": "auto",
+    "action": "hold",
+    "p_yes": 0.18,
+    "confidence": 0.4,
+    "rationale": "Crowd conviction in the rumour looks high while the price sits at 0.19, a divergence I cannot resolve without odds history in this snapshot.",
+    "cited_decision_ids": [],
+    "cited_seed_ids": [
+      "seed-1",
+      "seed-3"
+    ],
+    "sources": [
+      "https://example.org/fictional-evidence"
+    ]
+  },
+  {
+    "decision_id": "networked-r1-p07",
+    "persona": "p07",
+    "archetype": "sentiment",
+    "group": "networked",
+    "round": 1,
+    "model": "auto",
+    "action": "sell",
+    "p_yes": 0.15,
+    "confidence": 0.5,
+    "rationale": "Comment sentiment is panic driven by an unnamed source, which signals anxiety rather than genuine confirmation of a launch.",
+    "cited_decision_ids": [],
+    "cited_seed_ids": [
+      "seed-3"
+    ],
+    "sources": [
+      "https://example.org/fictional-evidence"
+    ]
+  },
+  {
+    "decision_id": "networked-r1-p08",
+    "persona": "p08",
+    "archetype": "contrarian",
+    "group": "networked",
+    "round": 1,
+    "model": "auto",
+    "action": "sell",
+    "p_yes": 0.11,
+    "confidence": 0.8,
+    "rationale": "The confirming evidence is one anonymous screenshot reposted widely, so apparent corroboration is correlated rather than independent.",
+    "cited_decision_ids": [],
+    "cited_seed_ids": [
+      "seed-1"
+    ],
+    "sources": [
+      "https://example.org/fictional-evidence"
+    ]
+  },
+  {
+    "decision_id": "networked-r1-p09",
+    "persona": "p09",
+    "archetype": "contrarian",
+    "group": "networked",
+    "round": 1,
+    "model": "auto",
+    "action": "hold",
+    "p_yes": 0.2,
+    "confidence": 0.4,
+    "rationale": "The shared assumption is that unresolved security checks block the week, but the tracker wording does not fix a completion date, so fast closure stays possible.",
+    "cited_decision_ids": [],
+    "cited_seed_ids": [
+      "seed-2"
+    ],
+    "sources": [
+      "https://example.org/fictional-evidence"
+    ]
+  },
+  {
+    "decision_id": "networked-r1-p10",
+    "persona": "p10",
+    "archetype": "contrarian",
+    "group": "networked",
+    "round": 1,
+    "model": "auto",
+    "action": "sell",
+    "p_yes": 0.1,
+    "confidence": 0.72,
+    "rationale": "I fade the unsupported confirmation consensus: seed-1 offers no named source while seed-2 shows two security checks still open.",
+    "cited_decision_ids": [],
+    "cited_seed_ids": [
+      "seed-1",
+      "seed-2"
+    ],
+    "sources": [
+      "https://example.org/fictional-evidence"
+    ]
+  }
+]

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "provenance": "synthetic-fixture",
+  "snapshot_at": "2026-12-04T00:00:00Z",
+  "rumour": "Two opposing campaign groups claim they have enough votes.",
+  "market": {
+    "slug": "polarised-stalemate",
+    "question": "Will the fictional Meridian vote pass on Friday?",
+    "description": "Fictional market for an offline teaching scenario.",
+    "yes_price": 0.48,
+    "yes_label": "Yes",
+    "outcomes": [
+      "Yes",
+      "No"
+    ],
+    "outcomePrices": [
+      "0.48",
+      "0.52"
+    ],
+    "clobTokenIds": [],
+    "closed": false,
+    "umaResolutionStatus": null,
+    "endDate": "2026-12-05T00:00:00Z",
+    "liquidity": 0,
+    "bid": null,
+    "ask": null
+  },
+  "posts": [
+    {
+      "id": "seed-1",
+      "text": "The published count suggests a narrow majority, but several members remain uncommitted.",
+      "platform": "Synthetic",
+      "url": "https://example.org/fictional-evidence"
+    },
+    {
+      "id": "seed-2",
+      "text": "Social chatter repeats incompatible claims from rival groups.",
+      "platform": "Synthetic",
+      "url": "https://example.org/fictional-evidence"
+    },
+    {
+      "id": "seed-3",
+      "text": "Contrarian view: the public whip count ignores the abstention rule.",
+      "platform": "Synthetic",
+      "url": "https://example.org/fictional-evidence"
+    }
+  ],
+  "history": [],
+  "book": null,
+  "fetch_errors": {},
+  "outcome": {
+    "resolved": true,
+    "y": 0,
+    "winner": "No"
+  },
+  "snapshot_sha256": "11bcfb828953f253cfa7fc7868b1ee8a271ae2036c339112cede28bee3b9a0f8"
+}

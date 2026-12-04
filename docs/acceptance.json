@@ -1,0 +1,100 @@
+{
+  "checked_at_utc": "2026-12-04T06:25:55.938903+00:00",
+  "python": "3.11.5",
+  "checks": [
+    {
+      "check": "three cartridges discoverable",
+      "passed": true
+    },
+    {
+      "check": "durable-consensus graph and proof",
+      "passed": true
+    },
+    {
+      "check": "durable-consensus trace",
+      "passed": true
+    },
+    {
+      "check": "durable-consensus tamper rejected",
+      "passed": true
+    },
+    {
+      "check": "polarised-stalemate graph and proof",
+      "passed": true
+    },
+    {
+      "check": "polarised-stalemate trace",
+      "passed": true
+    },
+    {
+      "check": "polarised-stalemate tamper rejected",
+      "passed": true
+    },
+    {
+      "check": "viral-fakeout graph and proof",
+      "passed": true
+    },
+    {
+      "check": "viral-fakeout trace",
+      "passed": true
+    },
+    {
+      "check": "viral-fakeout tamper rejected",
+      "passed": true
+    },
+    {
+      "check": "cross-site request blocked",
+      "passed": true
+    },
+    {
+      "check": "wrong session token blocked",
+      "passed": true
+    },
+    {
+      "check": "offline disables /api/snapshot",
+      "passed": true
+    },
+    {
+      "check": "offline disables /api/connect/start",
+      "passed": true
+    },
+    {
+      "check": "offline disables /api/connect/discover",
+      "passed": true
+    },
+    {
+      "check": "offline disables /api/run",
+      "passed": true
+    },
+    {
+      "check": "read-only MCP stdio returns chain",
+      "passed": true
+    }
+  ],
+  "artifacts_sha256": {
+    "artifacts\\durable-consensus\\antinuous.json": "5889262f01912fd60aa3c19c6365024aa16c0a1600d0b1914e8f78eb02976607",
+    "artifacts\\durable-consensus\\decisions.json": "adddd5e08b1f37b3ab54e3b6bd13761a97a96c3f12ec76064d6ef933c192150c",
+    "artifacts\\durable-consensus\\predictions.json": "852ec15f4da515883d3f32ffca78059fe2e6effec542479526a69c002d28a161",
+    "artifacts\\durable-consensus\\proof.json": "d85acc96a15c6f66d0727f8dc20e3086e8f99532beb72c3ddd9decdf929ac0c3",
+    "artifacts\\durable-consensus\\run.rl": "3c2dbd8b6f51ef6ca6ff6a797dfa6e9cadfa843fbdf708831c3ba1cbe8feebe8",
+    "artifacts\\durable-consensus\\snapshot.json": "be8af387f6fc29a9a419f95de19152ecec272583e1487de1e4954b81a212bc47",
+    "artifacts\\durable-consensus\\summary.json": "ce1178ee45f721b0c533d46c66a86fe1873e1038a3b843e361c9ab18bc782dfb",
+    "artifacts\\polarised-stalemate\\antinuous.json": "0df379594d57e4ab3fade16bd452f6b055c022adc4e581418ce18cfe4af22043",
+    "artifacts\\polarised-stalemate\\decisions.json": "20975339a049d2a942051d12b25fd7c9403111b7a2b3bdc6a899a1034e79663a",
+    "artifacts\\polarised-stalemate\\predictions.json": "50b8ea649389718460111a8907fb42de9643bc61ea7c31748f9e69af4e3e5529",
+    "artifacts\\polarised-stalemate\\proof.json": "b235d51e310089ad6b4bd1c43869ec50630e32f46ae32eae2921980510e43b25",
+    "artifacts\\polarised-stalemate\\run.rl": "21dee7c087e8f0b4e718c3da58b05c9d7d457a6e06a6aadc7e03b1fe0eb31310",
+    "artifacts\\polarised-stalemate\\snapshot.json": "02c4d5984003dd09b920fc5e494889db105e7b7dcc03b816b6bdab0496839206",
+    "artifacts\\polarised-stalemate\\summary.json": "4b8cabce88b15918c9c43c4623aca18f76c92f742101efda1da2bd4aa24b95bf",
+    "artifacts\\viral-fakeout\\antinuous.json": "68260f976a81e0e9f992b587ffb9ebf00484a9d3134ec8b29cee189603662b60",
+    "artifacts\\viral-fakeout\\decisions.json": "52f067441e2a3f7c0ea55e1d0f220435ea146713599c489a7c4721207b0a2348",
+    "artifacts\\viral-fakeout\\predictions.json": "1dacd635d81933e2de5cfb44f6a73ef5c460692a8685b76ea587bde0574b9dbd",
+    "artifacts\\viral-fakeout\\proof.json": "07dacb32f4d5dbf3b82af9a6b529f991df2d154fbb0a600b04a0ac980ad6ba23",
+    "artifacts\\viral-fakeout\\run.rl": "85fa6690946d9004540ba299a2da4cee07649ad65bad5f88bdc7884f02cc173b",
+    "artifacts\\viral-fakeout\\snapshot.json": "3c4e28f9866fe92a1f2f7a1be841f79a0bb5ef3febf868c5db76d01a950924cf",
+    "artifacts\\viral-fakeout\\summary.json": "5983b5d817cfc59262767ad197526c1d3a0816e1cec8014c2b2ddfc801cb8bc7"
+  },
+  "network_policy": "replay network endpoints denied before dispatch",
+  "live_antinuous": "NOT VERIFIED",
+  "public_timestamp": "NOT VERIFIED"
+}

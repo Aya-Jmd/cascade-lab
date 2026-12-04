@@ -1,0 +1,29 @@
+# Build gates
+
+Verified 4 December 2026. Implemented code, exercised integrations and prospective evaluation are different kinds of evidence.
+
+| Gate | Status | Evidence / remaining work |
+|---|---|---|
+| Persistent Relate schema | PASS | Three synthetic cartridges; genuine ten-row probe; completed real-market cartridge |
+| Antinuous OAuth + MCP discovery | PASS | Standard authorization-code + PKCE, openid only; authenticated tool discovery |
+| G1a: ten valid provider rows | PASS | Genuine Antinuous response on explicitly fictional protocol-test input; requested auto, resolved DeepSeek V4.1 Flash |
+| G1: provider rows through Relate transports | PASS | Ten genuine rows written over Bolt, read through HTTP and native MCP, then reopened from probe.rl |
+| Fixed-population live orchestration | PASS | Forty separately scheduled persona requests plus one judge; ten no-peer control decisions and three ten-persona networked rounds |
+| Model provenance | PASS | Forty persona runtime IDs deepseek-v4.1-flash-1017; judge runtime kimi-k3.1; requested aliases stored separately |
+| G2: prospective model–persona calibration | OPEN | Resolve/score/calibrate plumbing exists and is tested; no independently evaluated resolved-market set yet |
+| Frozen public snapshot + comments | PASS | Gamma/CLOB capture, stable schema; five selected-market public comments fetched after explicit authorization |
+| Citation validation and graph tracing | PASS | Strict supplied-ID/source validation, independent arithmetic checks and nonempty native/WASM paths |
+| Integrity and tamper rejection | PASS | Hash, Ed25519 signature and fresh graph export agree; candidate tampering invalidates graph/hash/signature/timestamp checks |
+| Independent timestamp | PASS, bounded claim | Hash-only Rekor entry read back; pinned-key signed timestamp and inclusion hashes verified; checkpoint signature not claimed |
+| Outcome scoring | IMPLEMENTED + tested | Conflicting outcomes rejected; Brier arithmetic checked; current live market remains unresolved |
+| Checkpoint/recovery | IMPLEMENTED + tested | One active job; frozen snapshot/progress persisted; completed persona results cached; renewed sign-in can resume |
+| Offline replay | PASS | Fresh no-index installation, three labelled synthetic stores, outbound-socket guard, 22 acceptance checks |
+| WASM inspector | PASS | Real Relate worker returns native-matching means, multi-hop paths and zero control peer links |
+| Live dashboard | PASS | Genuine run shown; public timestamp verified; byte mismatch and original restoration verified in browser |
+| Public repository + relate topic | AUTHORIZED | User authorized Aya-Jmd publication; final push/verification in progress |
+| Public demo | PREPARED | Static browser-only inspector built under docs/; hosting verification pending publication |
+| Devpost entry | OPEN | Draft text available; team details and final submission require user review |
+
+The recorded market run is an integration demonstration with uncalibrated models. Separate model calls share a model family; they do not constitute independent real-world evidence sources. A log timestamp does not establish predictive accuracy or the true time of an underlying event.
+
+User boundaries: read-only public comments for selected Polymarket markets and hash-only Rekor publication were explicitly authorized. No social posting, messages, trades, payments, account upgrades or GPU jobs were performed. GitHub publication was explicitly authorized on 4 December. Credentials remain only in server memory; offline refresh access is not requested.

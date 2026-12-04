@@ -1,0 +1,710 @@
+{
+  "decisions": [
+    {
+      "decision_id": "control-r0-p01",
+      "persona": "p01",
+      "archetype": "fundamentals",
+      "group": "control",
+      "round": 0,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "hold",
+      "p_yes": 0.452,
+      "confidence": 0.65,
+      "rationale": "The primary-source evidence in seed-2 matters more than the rumour. No peer reasons were supplied.",
+      "cited_decision_ids": [],
+      "cited_seed_ids": [
+        "seed-2"
+      ],
+      "sources": []
+    },
+    {
+      "decision_id": "control-r0-p02",
+      "persona": "p02",
+      "archetype": "fundamentals",
+      "group": "control",
+      "round": 0,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "hold",
+      "p_yes": 0.46,
+      "confidence": 0.65,
+      "rationale": "The primary-source evidence in seed-2 matters more than the rumour. No peer reasons were supplied.",
+      "cited_decision_ids": [],
+      "cited_seed_ids": [
+        "seed-2"
+      ],
+      "sources": []
+    },
+    {
+      "decision_id": "control-r0-p03",
+      "persona": "p03",
+      "archetype": "fundamentals",
+      "group": "control",
+      "round": 0,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "hold",
+      "p_yes": 0.468,
+      "confidence": 0.65,
+      "rationale": "The primary-source evidence in seed-2 matters more than the rumour. No peer reasons were supplied.",
+      "cited_decision_ids": [],
+      "cited_seed_ids": [
+        "seed-2"
+      ],
+      "sources": []
+    },
+    {
+      "decision_id": "control-r0-p04",
+      "persona": "p04",
+      "archetype": "fundamentals",
+      "group": "control",
+      "round": 0,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "hold",
+      "p_yes": 0.452,
+      "confidence": 0.65,
+      "rationale": "The primary-source evidence in seed-2 matters more than the rumour. No peer reasons were supplied.",
+      "cited_decision_ids": [],
+      "cited_seed_ids": [
+        "seed-2"
+      ],
+      "sources": []
+    },
+    {
+      "decision_id": "control-r0-p05",
+      "persona": "p05",
+      "archetype": "sentiment",
+      "group": "control",
+      "round": 0,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "hold",
+      "p_yes": 0.46,
+      "confidence": 0.65,
+      "rationale": "The widely repeated narrative in seed-1 attracts attention. Its repetition alone shifts this persona's conviction; popularity does not verify the claim.",
+      "cited_decision_ids": [],
+      "cited_seed_ids": [
+        "seed-1"
+      ],
+      "sources": []
+    },
+    {
+      "decision_id": "control-r0-p06",
+      "persona": "p06",
+      "archetype": "sentiment",
+      "group": "control",
+      "round": 0,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "hold",
+      "p_yes": 0.468,
+      "confidence": 0.65,
+      "rationale": "The widely repeated narrative in seed-1 attracts attention. Its repetition alone shifts this persona's conviction; popularity does not verify the claim.",
+      "cited_decision_ids": [],
+      "cited_seed_ids": [
+        "seed-1"
+      ],
+      "sources": []
+    },
+    {
+      "decision_id": "control-r0-p07",
+      "persona": "p07",
+      "archetype": "sentiment",
+      "group": "control",
+      "round": 0,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "hold",
+      "p_yes": 0.452,
+      "confidence": 0.65,
+      "rationale": "The widely repeated narrative in seed-1 attracts attention. Its repetition alone shifts this persona's conviction; popularity does not verify the claim.",
+      "cited_decision_ids": [],
+      "cited_seed_ids": [
+        "seed-1"
+      ],
+      "sources": []
+    },
+    {
+      "decision_id": "control-r0-p08",
+      "persona": "p08",
+      "archetype": "contrarian",
+      "group": "control",
+      "round": 0,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "hold",
+      "p_yes": 0.46,
+      "confidence": 0.65,
+      "rationale": "I challenge the consensus using the missing evidence in seed-3. This is an independent baseline view.",
+      "cited_decision_ids": [],
+      "cited_seed_ids": [
+        "seed-3"
+      ],
+      "sources": []
+    },
+    {
+      "decision_id": "control-r0-p09",
+      "persona": "p09",
+      "archetype": "contrarian",
+      "group": "control",
+      "round": 0,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "hold",
+      "p_yes": 0.468,
+      "confidence": 0.65,
+      "rationale": "I challenge the consensus using the missing evidence in seed-3. This is an independent baseline view.",
+      "cited_decision_ids": [],
+      "cited_seed_ids": [
+        "seed-3"
+      ],
+      "sources": []
+    },
+    {
+      "decision_id": "control-r0-p10",
+      "persona": "p10",
+      "archetype": "contrarian",
+      "group": "control",
+      "round": 0,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "hold",
+      "p_yes": 0.452,
+      "confidence": 0.65,
+      "rationale": "I challenge the consensus using the missing evidence in seed-3. This is an independent baseline view.",
+      "cited_decision_ids": [],
+      "cited_seed_ids": [
+        "seed-3"
+      ],
+      "sources": []
+    },
+    {
+      "decision_id": "networked-r1-p01",
+      "persona": "p01",
+      "archetype": "fundamentals",
+      "group": "networked",
+      "round": 1,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "buy",
+      "p_yes": 0.642,
+      "confidence": 0.65,
+      "rationale": "The primary-source evidence in seed-2 matters more than the rumour. No peer reasons were supplied.",
+      "cited_decision_ids": [],
+      "cited_seed_ids": [
+        "seed-2"
+      ],
+      "sources": []
+    },
+    {
+      "decision_id": "networked-r1-p02",
+      "persona": "p02",
+      "archetype": "fundamentals",
+      "group": "networked",
+      "round": 1,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "buy",
+      "p_yes": 0.65,
+      "confidence": 0.65,
+      "rationale": "The primary-source evidence in seed-2 matters more than the rumour. No peer reasons were supplied.",
+      "cited_decision_ids": [],
+      "cited_seed_ids": [
+        "seed-2"
+      ],
+      "sources": []
+    },
+    {
+      "decision_id": "networked-r1-p03",
+      "persona": "p03",
+      "archetype": "fundamentals",
+      "group": "networked",
+      "round": 1,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "buy",
+      "p_yes": 0.658,
+      "confidence": 0.65,
+      "rationale": "The primary-source evidence in seed-2 matters more than the rumour. No peer reasons were supplied.",
+      "cited_decision_ids": [],
+      "cited_seed_ids": [
+        "seed-2"
+      ],
+      "sources": []
+    },
+    {
+      "decision_id": "networked-r1-p04",
+      "persona": "p04",
+      "archetype": "fundamentals",
+      "group": "networked",
+      "round": 1,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "buy",
+      "p_yes": 0.642,
+      "confidence": 0.65,
+      "rationale": "The primary-source evidence in seed-2 matters more than the rumour. No peer reasons were supplied.",
+      "cited_decision_ids": [],
+      "cited_seed_ids": [
+        "seed-2"
+      ],
+      "sources": []
+    },
+    {
+      "decision_id": "networked-r1-p05",
+      "persona": "p05",
+      "archetype": "sentiment",
+      "group": "networked",
+      "round": 1,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "sell",
+      "p_yes": 0.43,
+      "confidence": 0.65,
+      "rationale": "The widely repeated narrative in seed-1 attracts attention. Its repetition alone shifts this persona's conviction; popularity does not verify the claim.",
+      "cited_decision_ids": [],
+      "cited_seed_ids": [
+        "seed-1"
+      ],
+      "sources": []
+    },
+    {
+      "decision_id": "networked-r1-p06",
+      "persona": "p06",
+      "archetype": "sentiment",
+      "group": "networked",
+      "round": 1,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "sell",
+      "p_yes": 0.438,
+      "confidence": 0.65,
+      "rationale": "The widely repeated narrative in seed-1 attracts attention. Its repetition alone shifts this persona's conviction; popularity does not verify the claim.",
+      "cited_decision_ids": [],
+      "cited_seed_ids": [
+        "seed-1"
+      ],
+      "sources": []
+    },
+    {
+      "decision_id": "networked-r1-p07",
+      "persona": "p07",
+      "archetype": "sentiment",
+      "group": "networked",
+      "round": 1,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "sell",
+      "p_yes": 0.422,
+      "confidence": 0.65,
+      "rationale": "The widely repeated narrative in seed-1 attracts attention. Its repetition alone shifts this persona's conviction; popularity does not verify the claim.",
+      "cited_decision_ids": [],
+      "cited_seed_ids": [
+        "seed-1"
+      ],
+      "sources": []
+    },
+    {
+      "decision_id": "networked-r1-p08",
+      "persona": "p08",
+      "archetype": "contrarian",
+      "group": "networked",
+      "round": 1,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "sell",
+      "p_yes": 0.29,
+      "confidence": 0.65,
+      "rationale": "I challenge the consensus using the missing evidence in seed-3. This is an independent baseline view.",
+      "cited_decision_ids": [],
+      "cited_seed_ids": [
+        "seed-3"
+      ],
+      "sources": []
+    },
+    {
+      "decision_id": "networked-r1-p09",
+      "persona": "p09",
+      "archetype": "contrarian",
+      "group": "networked",
+      "round": 1,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "sell",
+      "p_yes": 0.298,
+      "confidence": 0.65,
+      "rationale": "I challenge the consensus using the missing evidence in seed-3. This is an independent baseline view.",
+      "cited_decision_ids": [],
+      "cited_seed_ids": [
+        "seed-3"
+      ],
+      "sources": []
+    },
+    {
+      "decision_id": "networked-r1-p10",
+      "persona": "p10",
+      "archetype": "contrarian",
+      "group": "networked",
+      "round": 1,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "sell",
+      "p_yes": 0.282,
+      "confidence": 0.65,
+      "rationale": "I challenge the consensus using the missing evidence in seed-3. This is an independent baseline view.",
+      "cited_decision_ids": [],
+      "cited_seed_ids": [
+        "seed-3"
+      ],
+      "sources": []
+    },
+    {
+      "decision_id": "networked-r2-p01",
+      "persona": "p01",
+      "archetype": "fundamentals",
+      "group": "networked",
+      "round": 2,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "buy",
+      "p_yes": 0.692,
+      "confidence": 0.65,
+      "rationale": "The primary-source evidence in seed-2 matters more than the rumour. Cited peers reinforce the same evidence.",
+      "cited_decision_ids": [
+        "networked-r1-p01",
+        "networked-r1-p02"
+      ],
+      "cited_seed_ids": [],
+      "sources": []
+    },
+    {
+      "decision_id": "networked-r2-p02",
+      "persona": "p02",
+      "archetype": "fundamentals",
+      "group": "networked",
+      "round": 2,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "buy",
+      "p_yes": 0.7,
+      "confidence": 0.65,
+      "rationale": "The primary-source evidence in seed-2 matters more than the rumour. Cited peers reinforce the same evidence.",
+      "cited_decision_ids": [
+        "networked-r1-p01",
+        "networked-r1-p02"
+      ],
+      "cited_seed_ids": [],
+      "sources": []
+    },
+    {
+      "decision_id": "networked-r2-p03",
+      "persona": "p03",
+      "archetype": "fundamentals",
+      "group": "networked",
+      "round": 2,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "buy",
+      "p_yes": 0.708,
+      "confidence": 0.65,
+      "rationale": "The primary-source evidence in seed-2 matters more than the rumour. Cited peers reinforce the same evidence.",
+      "cited_decision_ids": [
+        "networked-r1-p01",
+        "networked-r1-p02"
+      ],
+      "cited_seed_ids": [],
+      "sources": []
+    },
+    {
+      "decision_id": "networked-r2-p04",
+      "persona": "p04",
+      "archetype": "fundamentals",
+      "group": "networked",
+      "round": 2,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "buy",
+      "p_yes": 0.692,
+      "confidence": 0.65,
+      "rationale": "The primary-source evidence in seed-2 matters more than the rumour. Cited peers reinforce the same evidence.",
+      "cited_decision_ids": [
+        "networked-r1-p01",
+        "networked-r1-p02"
+      ],
+      "cited_seed_ids": [],
+      "sources": []
+    },
+    {
+      "decision_id": "networked-r2-p05",
+      "persona": "p05",
+      "archetype": "sentiment",
+      "group": "networked",
+      "round": 2,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "sell",
+      "p_yes": 0.41,
+      "confidence": 0.65,
+      "rationale": "The widely repeated narrative in seed-1 attracts attention. Its repetition and the cited peer views shifts this persona's conviction; popularity does not verify the claim.",
+      "cited_decision_ids": [
+        "networked-r1-p05",
+        "networked-r1-p06"
+      ],
+      "cited_seed_ids": [],
+      "sources": []
+    },
+    {
+      "decision_id": "networked-r2-p06",
+      "persona": "p06",
+      "archetype": "sentiment",
+      "group": "networked",
+      "round": 2,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "sell",
+      "p_yes": 0.418,
+      "confidence": 0.65,
+      "rationale": "The widely repeated narrative in seed-1 attracts attention. Its repetition and the cited peer views shifts this persona's conviction; popularity does not verify the claim.",
+      "cited_decision_ids": [
+        "networked-r1-p05",
+        "networked-r1-p06"
+      ],
+      "cited_seed_ids": [],
+      "sources": []
+    },
+    {
+      "decision_id": "networked-r2-p07",
+      "persona": "p07",
+      "archetype": "sentiment",
+      "group": "networked",
+      "round": 2,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "sell",
+      "p_yes": 0.402,
+      "confidence": 0.65,
+      "rationale": "The widely repeated narrative in seed-1 attracts attention. Its repetition and the cited peer views shifts this persona's conviction; popularity does not verify the claim.",
+      "cited_decision_ids": [
+        "networked-r1-p05",
+        "networked-r1-p06"
+      ],
+      "cited_seed_ids": [],
+      "sources": []
+    },
+    {
+      "decision_id": "networked-r2-p08",
+      "persona": "p08",
+      "archetype": "contrarian",
+      "group": "networked",
+      "round": 2,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "sell",
+      "p_yes": 0.24,
+      "confidence": 0.65,
+      "rationale": "I challenge the consensus using the missing evidence in seed-3. I explicitly considered the cited earlier decisions.",
+      "cited_decision_ids": [
+        "networked-r1-p08",
+        "networked-r1-p09"
+      ],
+      "cited_seed_ids": [],
+      "sources": []
+    },
+    {
+      "decision_id": "networked-r2-p09",
+      "persona": "p09",
+      "archetype": "contrarian",
+      "group": "networked",
+      "round": 2,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "sell",
+      "p_yes": 0.248,
+      "confidence": 0.65,
+      "rationale": "I challenge the consensus using the missing evidence in seed-3. I explicitly considered the cited earlier decisions.",
+      "cited_decision_ids": [
+        "networked-r1-p08",
+        "networked-r1-p09"
+      ],
+      "cited_seed_ids": [],
+      "sources": []
+    },
+    {
+      "decision_id": "networked-r2-p10",
+      "persona": "p10",
+      "archetype": "contrarian",
+      "group": "networked",
+      "round": 2,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "sell",
+      "p_yes": 0.232,
+      "confidence": 0.65,
+      "rationale": "I challenge the consensus using the missing evidence in seed-3. I explicitly considered the cited earlier decisions.",
+      "cited_decision_ids": [
+        "networked-r1-p08",
+        "networked-r1-p09"
+      ],
+      "cited_seed_ids": [],
+      "sources": []
+    },
+    {
+      "decision_id": "networked-r3-p01",
+      "persona": "p01",
+      "archetype": "fundamentals",
+      "group": "networked",
+      "round": 3,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "buy",
+      "p_yes": 0.732,
+      "confidence": 0.65,
+      "rationale": "The primary-source evidence in seed-2 matters more than the rumour. Cited peers reinforce the same evidence.",
+      "cited_decision_ids": [
+        "networked-r2-p01",
+        "networked-r2-p02"
+      ],
+      "cited_seed_ids": [],
+      "sources": []
+    },
+    {
+      "decision_id": "networked-r3-p02",
+      "persona": "p02",
+      "archetype": "fundamentals",
+      "group": "networked",
+      "round": 3,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "buy",
+      "p_yes": 0.74,
+      "confidence": 0.65,
+      "rationale": "The primary-source evidence in seed-2 matters more than the rumour. Cited peers reinforce the same evidence.",
+      "cited_decision_ids": [
+        "networked-r2-p01",
+        "networked-r2-p02"
+      ],
+      "cited_seed_ids": [],
+      "sources": []
+    },
+    {
+      "decision_id": "networked-r3-p03",
+      "persona": "p03",
+      "archetype": "fundamentals",
+      "group": "networked",
+      "round": 3,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "buy",
+      "p_yes": 0.748,
+      "confidence": 0.65,
+      "rationale": "The primary-source evidence in seed-2 matters more than the rumour. Cited peers reinforce the same evidence.",
+      "cited_decision_ids": [
+        "networked-r2-p01",
+        "networked-r2-p02"
+      ],
+      "cited_seed_ids": [],
+      "sources": []
+    },
+    {
+      "decision_id": "networked-r3-p04",
+      "persona": "p04",
+      "archetype": "fundamentals",
+      "group": "networked",
+      "round": 3,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "buy",
+      "p_yes": 0.732,
+      "confidence": 0.65,
+      "rationale": "The primary-source evidence in seed-2 matters more than the rumour. Cited peers reinforce the same evidence.",
+      "cited_decision_ids": [
+        "networked-r2-p01",
+        "networked-r2-p02"
+      ],
+      "cited_seed_ids": [],
+      "sources": []
+    },
+    {
+      "decision_id": "networked-r3-p05",
+      "persona": "p05",
+      "archetype": "sentiment",
+      "group": "networked",
+      "round": 3,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "sell",
+      "p_yes": 0.4,
+      "confidence": 0.65,
+      "rationale": "The widely repeated narrative in seed-1 attracts attention. Its repetition and the cited peer views shifts this persona's conviction; popularity does not verify the claim.",
+      "cited_decision_ids": [
+        "networked-r2-p05",
+        "networked-r2-p06"
+      ],
+      "cited_seed_ids": [],
+      "sources": []
+    },
+    {
+      "decision_id": "networked-r3-p06",
+      "persona": "p06",
+      "archetype": "sentiment",
+      "group": "networked",
+      "round": 3,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "sell",
+      "p_yes": 0.408,
+      "confidence": 0.65,
+      "rationale": "The widely repeated narrative in seed-1 attracts attention. Its repetition and the cited peer views shifts this persona's conviction; popularity does not verify the claim.",
+      "cited_decision_ids": [
+        "networked-r2-p05",
+        "networked-r2-p06"
+      ],
+      "cited_seed_ids": [],
+      "sources": []
+    },
+    {
+      "decision_id": "networked-r3-p07",
+      "persona": "p07",
+      "archetype": "sentiment",
+      "group": "networked",
+      "round": 3,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "sell",
+      "p_yes": 0.392,
+      "confidence": 0.65,
+      "rationale": "The widely repeated narrative in seed-1 attracts attention. Its repetition and the cited peer views shifts this persona's conviction; popularity does not verify the claim.",
+      "cited_decision_ids": [
+        "networked-r2-p05",
+        "networked-r2-p06"
+      ],
+      "cited_seed_ids": [],
+      "sources": []
+    },
+    {
+      "decision_id": "networked-r3-p08",
+      "persona": "p08",
+      "archetype": "contrarian",
+      "group": "networked",
+      "round": 3,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "sell",
+      "p_yes": 0.2,
+      "confidence": 0.65,
+      "rationale": "I challenge the consensus using the missing evidence in seed-3. I explicitly considered the cited earlier decisions.",
+      "cited_decision_ids": [
+        "networked-r2-p08",
+        "networked-r2-p09"
+      ],
+      "cited_seed_ids": [],
+      "sources": []
+    },
+    {
+      "decision_id": "networked-r3-p09",
+      "persona": "p09",
+      "archetype": "contrarian",
+      "group": "networked",
+      "round": 3,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "sell",
+      "p_yes": 0.208,
+      "confidence": 0.65,
+      "rationale": "I challenge the consensus using the missing evidence in seed-3. I explicitly considered the cited earlier decisions.",
+      "cited_decision_ids": [
+        "networked-r2-p08",
+        "networked-r2-p09"
+      ],
+      "cited_seed_ids": [],
+      "sources": []
+    },
+    {
+      "decision_id": "networked-r3-p10",
+      "persona": "p10",
+      "archetype": "contrarian",
+      "group": "networked",
+      "round": 3,
+      "model": "synthetic-rule-fixture-v1",
+      "action": "sell",
+      "p_yes": 0.192,
+      "confidence": 0.65,
+      "rationale": "I challenge the consensus using the missing evidence in seed-3. I explicitly considered the cited earlier decisions.",
+      "cited_decision_ids": [
+        "networked-r2-p08",
+        "networked-r2-p09"
+      ],
+      "cited_seed_ids": [],
+      "sources": []
+    }
+  ],
+  "judge": {
+    "model": "synthetic-mean-fixture-v1",
+    "p_yes": 0.47520000000000007,
+    "call": "NO",
+    "rationale": "Illustrative arithmetic mean of round 3 decisions. No frontier model or historical calibration was used."
+  }
+}

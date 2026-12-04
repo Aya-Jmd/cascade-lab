@@ -1,0 +1,85 @@
+{
+  "id": "polarised-stalemate",
+  "title": "Will the fictional Meridian vote pass on Friday?",
+  "provenance": "synthetic-fixture",
+  "snapshot_sha256": "11bcfb828953f253cfa7fc7868b1ee8a271ae2036c339112cede28bee3b9a0f8",
+  "scorecard": {
+    "market": 0.48,
+    "control": 0.45920000000000005,
+    "swarm": 0.47520000000000007,
+    "herding_lift": 0.016000000000000014,
+    "rounds": [
+      {
+        "cohort": "networked",
+        "round": 1,
+        "p_yes": 0.47520000000000007,
+        "n": 10
+      },
+      {
+        "cohort": "networked",
+        "round": 2,
+        "p_yes": 0.47420000000000007,
+        "n": 10
+      },
+      {
+        "cohort": "networked",
+        "round": 3,
+        "p_yes": 0.47520000000000007,
+        "n": 10
+      }
+    ],
+    "types": [
+      {
+        "archetype": "fundamentals",
+        "p_yes": 0.738,
+        "n": 4
+      },
+      {
+        "archetype": "sentiment",
+        "p_yes": 0.4000000000000001,
+        "n": 3
+      },
+      {
+        "archetype": "contrarian",
+        "p_yes": 0.20000000000000004,
+        "n": 3
+      }
+    ],
+    "flips": [],
+    "centrality": [
+      {
+        "id": "networked-r1-p01",
+        "archetype": "fundamentals",
+        "citations": 4
+      },
+      {
+        "id": "networked-r1-p02",
+        "archetype": "fundamentals",
+        "citations": 4
+      },
+      {
+        "id": "networked-r2-p01",
+        "archetype": "fundamentals",
+        "citations": 4
+      },
+      {
+        "id": "networked-r2-p02",
+        "archetype": "fundamentals",
+        "citations": 4
+      },
+      {
+        "id": "networked-r1-p05",
+        "archetype": "sentiment",
+        "citations": 3
+      }
+    ],
+    "verdict": "POLARISED STALEMATE",
+    "judge": {
+      "p_yes": 0.47520000000000007,
+      "model": "synthetic-mean-fixture-v1",
+      "call": "NO",
+      "rationale": "Illustrative arithmetic mean of round 3 decisions. No frontier model or historical calibration was used."
+    },
+    "interpretation": "Peer-effect contrast in this simulation; not an identified real-world causal effect or a calibrated price forecast."
+  }
+}

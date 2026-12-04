@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cascade-lab"
+version = "0.1.0"
+description = "Relate-native rumour fragility and Antinuous influence forensics"
+requires-python = ">=3.11"
+dependencies = ["relate-db==1.5.0", "cryptography==51.0.1", "neo4j==6.4.1"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[project.scripts]
+cascade = "cascade.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cascade*"]
+
+[tool.setuptools.package-data]
+cascade = ["web/*", "web/assets/*", "web/licenses/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

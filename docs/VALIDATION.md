@@ -1,0 +1,61 @@
+# Validation evidence
+
+Checked 4 December 2026 on Windows, Python 3.11.5, Relate 1.5.0, Neo4j driver 6.4.1 and Cryptography 51.0.1. Exact dependencies are recorded by requirements-lock.txt and package-lock.json.
+
+## Local tests and reproducibility
+
+With CASCADE_RELATE_EXE set to the official signed Windows CLI: **37 tests passed**. This includes graph arithmetic, strict schema/source/citation boundaries, control isolation, round scheduling, provider result parsing, actual-model provenance, distinct persona requests, cached-result reuse, OAuth PKCE/state validation, failed-write atomicity, job recovery, outcome conflicts, and timestamp key/digest/signature verification.
+
+**22 HTTP/offline acceptance checks passed** under an audit hook rejecting non-loopback outbound sockets. They cover the three synthetic replay stores, graph/proof reads, nonempty traces, tampering, origin/session-token rejection, and refusal of all external operations in replay mode. The report is docs/acceptance-target.json.
+
+A fresh source copy and virtual environment installed all pinned dependencies using --no-index and local wheels, then passed the earlier 17-check acceptance suite under the same outbound guard. That report is docs/clean-replay.json. Package installation normally requires network access; installed playback does not.
+
+The native transport test starts one Relate process with an ephemeral credential supplied only through its environment, writes through Bolt, reads through HTTP and MCP, then stops the owned process. The official executable's Authenticode signature was Valid and named Neo4j, Inc.
+
+## Genuine Antinuous gates
+
+The agent-identity claim flow verified the account but its token was rejected by MCP with HTTP401. The standard authorization-code +PKCE flow with **openid only** succeeded. No offline_access or refresh grant is requested. Only the public OAuth client ID is reused locally; tokens remain in memory.
+
+Authenticated discovery established start_run, wait_run_events, read_thread and stop_run schemas. A guessed model alias was rejected before execution; auto was accepted. Its real assistant-event metadata identified deepseek-v4.1-flash-1017.
+
+G1a: ten genuine decision rows on fictional test input passed identity, numeric, source and citation validation. G1: those same rows were written over Bolt, read over HTTP and native MCP, then reopened from evidence/antinuous-g1/probe.rl. The raw provider response and validation/transport reports are cached beside the store. This batch test is not described as ten separate agent runs or a real forecast.
+
+## Complete real-market experiment
+
+The selected market was xi-jinping-out-before-2027. The frozen snapshot included five public comments after the user's explicit read-only permission. Gamma/CLOB captures had no optional fetch failures; a repeated earlier capture returned 108 history points and the same normalized schema keys.
+
+Run run-6bc2883aa988 completed:
+
+- 40 distinct Antinuous persona run refs, ten per cohort/round;
+- 40 provider-verified deepseek-v4.1-flash-1017 model IDs;
+- one separate judge, requested auto and resolved kimi-k3.1;
+- 74 graph nodes and 143 seed/peer citation links;
+- a valid Ed25519 signature/hash and a matching fresh Relate export;
+- a nonempty native influence query returning 26 highlighted IDs.
+
+The graph means were control0.014 and round-3 swarm0.0126, a contrast of -0.0014 (−0.14 percentage points). This is an uncalibrated demonstration, not a performance result. The full local graph/raw captures remain under ignored data/; the public-facing proof bundle excludes raw live comments and account data.
+
+## Public hash-only timestamp
+
+The user explicitly authorized publishing only the digest, verification signature and public key to Rekor. The record was accepted, read back, and verified at **2026-12-04 07:13:48 UTC** (08:13:48 Paris).
+
+Digest: 0e5abb289fde1463438aeaf64c900458416f1c05e7e4cdf565dbb5ade5d700d1.
+
+Record: https://rekor.sigstore.dev/api/v1/log/entries/108e9186e8c5677a94209d7bda764064b2cd3e3714d64fc2706138e0ef8883c43daf8a422a870f91
+
+The verifier checks the artifact ECDSA signature, digest match, signed-entry timestamp against pinned Rekor log ID c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d, and inclusion-path hashes. It does not claim checkpoint-signature verification or author-identity verification. The timestamp precedes the scheduled market end; it does not prove forecasting skill or the underlying event's actual time.
+
+The independent proof can be checked without the raw market graph using python -m cascade.cli verify evidence/signed-live-forecast. That mode reports graph_match:null, rather than pretending to have inspected an absent graph.
+
+## Browser
+
+Observed: synthetic scenario switching, real market selection, graph decision details, influence highlighting, original verification, one-byte failure and restored original. The genuine run's Verify page displayed the independent timestamp as Verified and linked its public Rekor record. Tampering invalidated the candidate's graph/hash/signature/timestamp result; restoring the original restored all four.
+
+The Connections UI verified the authenticated MCP tools and configured the native adapter successfully. A 390×844 mobile viewport was inspected earlier and restored. The graph has its own horizontal scroll.
+
+The browser-only Relate worker returned ten control and thirty networked decisions; its cohort means matched native Relate. A seed query returned fifteen rows with corresponding highlights, and the control peer-link query returned0.
+
+## Remaining evidence limits
+
+G2 remains open: no prospective resolved-market evaluation set or reliable model–persona ranking has been established. Synthetic Brier tables test arithmetic only. No profitable-trading claim, social communication, trade, payment, subscription upgrade, GPU job or Devpost submission has been made. The user authorized GitHub publication on 4 December; repository/demo publishing and verification are in progress.
+The shared evidence audit was added with four independent graph checks: all three cartridges match a separate edge walk, and an isolated missing/inherited-path case passes. The HTTP suite checks audit fields on all three replays. It reports unique decision/seed reach and shared-seed pairs, never independent-source counts.

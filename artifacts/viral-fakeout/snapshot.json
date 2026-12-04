@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "provenance": "synthetic-fixture",
+  "snapshot_at": "2026-12-04T00:00:00Z",
+  "rumour": "An anonymous account says the launch has been confirmed.",
+  "market": {
+    "slug": "viral-fakeout",
+    "question": "Will the rumoured Atlas protocol upgrade ship this week?",
+    "description": "Fictional market for an offline teaching scenario.",
+    "yes_price": 0.19,
+    "yes_label": "Yes",
+    "outcomes": [
+      "Yes",
+      "No"
+    ],
+    "outcomePrices": [
+      "0.19",
+      "0.81"
+    ],
+    "clobTokenIds": [],
+    "closed": false,
+    "umaResolutionStatus": null,
+    "endDate": "2026-12-05T00:00:00Z",
+    "liquidity": 0,
+    "bid": null,
+    "ask": null
+  },
+  "posts": [
+    {
+      "id": "seed-1",
+      "text": "Viral rumour: Atlas upgrade is confirmed. Everyone is sharing the same anonymous screenshot.",
+      "platform": "Synthetic",
+      "url": "https://example.org/fictional-evidence"
+    },
+    {
+      "id": "seed-2",
+      "text": "Primary source: the release tracker still lists two unresolved security checks.",
+      "platform": "Synthetic",
+      "url": "https://example.org/fictional-evidence"
+    },
+    {
+      "id": "seed-3",
+      "text": "Supply-chain panic is spreading through the comments, without a named source.",
+      "platform": "Synthetic",
+      "url": "https://example.org/fictional-evidence"
+    }
+  ],
+  "history": [],
+  "book": null,
+  "fetch_errors": {},
+  "outcome": {
+    "resolved": true,
+    "y": 0,
+    "winner": "No"
+  },
+  "snapshot_sha256": "13cdd47297e7150cba25496d7a1d9cfbde945e65eabedd5735ddda8de106402a"
+}

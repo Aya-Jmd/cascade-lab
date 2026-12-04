@@ -1,0 +1,26 @@
+{
+  "title": "Xi Jinping out before 2027?",
+  "provenance": "antinuous-live-uncalibrated",
+  "verdict": "CROSS-TYPE CONSENSUS",
+  "control": 0.013999999999999999,
+  "swarm": 0.0126,
+  "herding_lift": -0.0013999999999999985,
+  "decision_count": 40,
+  "unique_persona_runs": 40,
+  "resolved_models": {
+    "deepseek-v4.1-flash-1017": 40
+  },
+  "runtime_verified": 40,
+  "judge": {
+    "model": "kimi-k3.1",
+    "requested_model": "auto",
+    "runtime_model_verified": true,
+    "p_yes": 0.0126,
+    "call": "NO"
+  },
+  "provider_calls": 41,
+  "signature_valid": true,
+  "nodes": 74,
+  "edges": 143,
+  "trace_ids": 26
+}

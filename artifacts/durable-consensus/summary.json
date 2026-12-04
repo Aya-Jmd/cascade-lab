@@ -1,0 +1,85 @@
+{
+  "id": "durable-consensus",
+  "title": "Will the fictional Northstar test launch proceed on schedule?",
+  "provenance": "synthetic-fixture",
+  "snapshot_sha256": "4217922a2904936d0681b0d4e67fe3cb279ca929df8f938a408c08c400cf7c5c",
+  "scorecard": {
+    "market": 0.55,
+    "control": 0.6692,
+    "swarm": 0.7482,
+    "herding_lift": 0.07899999999999996,
+    "rounds": [
+      {
+        "cohort": "networked",
+        "round": 1,
+        "p_yes": 0.6681999999999999,
+        "n": 10
+      },
+      {
+        "cohort": "networked",
+        "round": 2,
+        "p_yes": 0.7212,
+        "n": 10
+      },
+      {
+        "cohort": "networked",
+        "round": 3,
+        "p_yes": 0.7482,
+        "n": 10
+      }
+    ],
+    "types": [
+      {
+        "archetype": "fundamentals",
+        "p_yes": 0.768,
+        "n": 4
+      },
+      {
+        "archetype": "sentiment",
+        "p_yes": 0.75,
+        "n": 3
+      },
+      {
+        "archetype": "contrarian",
+        "p_yes": 0.7200000000000001,
+        "n": 3
+      }
+    ],
+    "flips": [],
+    "centrality": [
+      {
+        "id": "networked-r1-p01",
+        "archetype": "fundamentals",
+        "citations": 4
+      },
+      {
+        "id": "networked-r1-p02",
+        "archetype": "fundamentals",
+        "citations": 4
+      },
+      {
+        "id": "networked-r2-p01",
+        "archetype": "fundamentals",
+        "citations": 4
+      },
+      {
+        "id": "networked-r2-p02",
+        "archetype": "fundamentals",
+        "citations": 4
+      },
+      {
+        "id": "networked-r1-p05",
+        "archetype": "sentiment",
+        "citations": 3
+      }
+    ],
+    "verdict": "CROSS-TYPE CONSENSUS",
+    "judge": {
+      "p_yes": 0.7482,
+      "model": "synthetic-mean-fixture-v1",
+      "call": "YES",
+      "rationale": "Illustrative arithmetic mean of round 3 decisions. No frontier model or historical calibration was used."
+    },
+    "interpretation": "Peer-effect contrast in this simulation; not an identified real-world causal effect or a calibrated price forecast."
+  }
+}

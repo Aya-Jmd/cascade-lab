@@ -1,0 +1,90 @@
+{
+  "id": "viral-fakeout",
+  "title": "Will the rumoured Atlas protocol upgrade ship this week?",
+  "provenance": "synthetic-fixture",
+  "snapshot_sha256": "13cdd47297e7150cba25496d7a1d9cfbde945e65eabedd5735ddda8de106402a",
+  "scorecard": {
+    "market": 0.19,
+    "control": 0.23920000000000002,
+    "swarm": 0.44820000000000004,
+    "herding_lift": 0.20900000000000002,
+    "rounds": [
+      {
+        "cohort": "networked",
+        "round": 1,
+        "p_yes": 0.2932,
+        "n": 10
+      },
+      {
+        "cohort": "networked",
+        "round": 2,
+        "p_yes": 0.3912,
+        "n": 10
+      },
+      {
+        "cohort": "networked",
+        "round": 3,
+        "p_yes": 0.44820000000000004,
+        "n": 10
+      }
+    ],
+    "types": [
+      {
+        "archetype": "fundamentals",
+        "p_yes": 0.288,
+        "n": 4
+      },
+      {
+        "archetype": "sentiment",
+        "p_yes": 0.88,
+        "n": 3
+      },
+      {
+        "archetype": "contrarian",
+        "p_yes": 0.22999999999999998,
+        "n": 3
+      }
+    ],
+    "flips": [
+      {
+        "archetype": "sentiment",
+        "flips": 3
+      }
+    ],
+    "centrality": [
+      {
+        "id": "networked-r1-p01",
+        "archetype": "fundamentals",
+        "citations": 4
+      },
+      {
+        "id": "networked-r1-p02",
+        "archetype": "fundamentals",
+        "citations": 4
+      },
+      {
+        "id": "networked-r2-p01",
+        "archetype": "fundamentals",
+        "citations": 4
+      },
+      {
+        "id": "networked-r2-p02",
+        "archetype": "fundamentals",
+        "citations": 4
+      },
+      {
+        "id": "networked-r1-p05",
+        "archetype": "sentiment",
+        "citations": 3
+      }
+    ],
+    "verdict": "FRAGILE CASCADE",
+    "judge": {
+      "p_yes": 0.44820000000000004,
+      "model": "synthetic-mean-fixture-v1",
+      "call": "NO",
+      "rationale": "Illustrative arithmetic mean of round 3 decisions. No frontier model or historical calibration was used."
+    },
+    "interpretation": "Peer-effect contrast in this simulation; not an identified real-world causal effect or a calibrated price forecast."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "gate": "G1",
+  "valid_antinuous_rows": 10,
+  "bolt_write": true,
+  "http_read": true,
+  "native_mcp_read": true,
+  "persistent_reopen": true,
+  "store_sha256": "2e67ab33ede9c9d10c3c43d4706f072d0bdc813f3e43016942772c5093488d1f",
+  "input": "synthetic protocol test; not a real-market forecast",
+  "runtime_model": "deepseek-v4.1-flash-1017"
+}

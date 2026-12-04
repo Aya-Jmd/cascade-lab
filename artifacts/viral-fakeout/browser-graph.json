@@ -1,0 +1,1127 @@
+{
+  "id": "viral-fakeout",
+  "provenance": "synthetic-fixture",
+  "graph": {
+    "nodes": [
+      {
+        "id": "control-r0-p01",
+        "persona": "p01",
+        "archetype": "fundamentals",
+        "cohort": "control",
+        "round": 0,
+        "p_yes": 0.232,
+        "text": "The primary-source evidence in seed-2 matters more than the rumour. No peer reasons were supplied.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "control-r0-p02",
+        "persona": "p02",
+        "archetype": "fundamentals",
+        "cohort": "control",
+        "round": 0,
+        "p_yes": 0.24,
+        "text": "The primary-source evidence in seed-2 matters more than the rumour. No peer reasons were supplied.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "control-r0-p03",
+        "persona": "p03",
+        "archetype": "fundamentals",
+        "cohort": "control",
+        "round": 0,
+        "p_yes": 0.248,
+        "text": "The primary-source evidence in seed-2 matters more than the rumour. No peer reasons were supplied.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "control-r0-p04",
+        "persona": "p04",
+        "archetype": "fundamentals",
+        "cohort": "control",
+        "round": 0,
+        "p_yes": 0.232,
+        "text": "The primary-source evidence in seed-2 matters more than the rumour. No peer reasons were supplied.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "control-r0-p05",
+        "persona": "p05",
+        "archetype": "sentiment",
+        "cohort": "control",
+        "round": 0,
+        "p_yes": 0.24,
+        "text": "The widely repeated narrative in seed-1 attracts attention. Its repetition alone shifts this persona's conviction; popularity does not verify the claim.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "control-r0-p06",
+        "persona": "p06",
+        "archetype": "sentiment",
+        "cohort": "control",
+        "round": 0,
+        "p_yes": 0.248,
+        "text": "The widely repeated narrative in seed-1 attracts attention. Its repetition alone shifts this persona's conviction; popularity does not verify the claim.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "control-r0-p07",
+        "persona": "p07",
+        "archetype": "sentiment",
+        "cohort": "control",
+        "round": 0,
+        "p_yes": 0.232,
+        "text": "The widely repeated narrative in seed-1 attracts attention. Its repetition alone shifts this persona's conviction; popularity does not verify the claim.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "control-r0-p08",
+        "persona": "p08",
+        "archetype": "contrarian",
+        "cohort": "control",
+        "round": 0,
+        "p_yes": 0.24,
+        "text": "I challenge the consensus using the missing evidence in seed-3. This is an independent baseline view.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "control-r0-p09",
+        "persona": "p09",
+        "archetype": "contrarian",
+        "cohort": "control",
+        "round": 0,
+        "p_yes": 0.248,
+        "text": "I challenge the consensus using the missing evidence in seed-3. This is an independent baseline view.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "control-r0-p10",
+        "persona": "p10",
+        "archetype": "contrarian",
+        "cohort": "control",
+        "round": 0,
+        "p_yes": 0.232,
+        "text": "I challenge the consensus using the missing evidence in seed-3. This is an independent baseline view.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "networked-r1-p01",
+        "persona": "p01",
+        "archetype": "fundamentals",
+        "cohort": "networked",
+        "round": 1,
+        "p_yes": 0.262,
+        "text": "The primary-source evidence in seed-2 matters more than the rumour. No peer reasons were supplied.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "networked-r1-p02",
+        "persona": "p02",
+        "archetype": "fundamentals",
+        "cohort": "networked",
+        "round": 1,
+        "p_yes": 0.27,
+        "text": "The primary-source evidence in seed-2 matters more than the rumour. No peer reasons were supplied.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "networked-r1-p03",
+        "persona": "p03",
+        "archetype": "fundamentals",
+        "cohort": "networked",
+        "round": 1,
+        "p_yes": 0.278,
+        "text": "The primary-source evidence in seed-2 matters more than the rumour. No peer reasons were supplied.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "networked-r1-p04",
+        "persona": "p04",
+        "archetype": "fundamentals",
+        "cohort": "networked",
+        "round": 1,
+        "p_yes": 0.262,
+        "text": "The primary-source evidence in seed-2 matters more than the rumour. No peer reasons were supplied.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "networked-r1-p05",
+        "persona": "p05",
+        "archetype": "sentiment",
+        "cohort": "networked",
+        "round": 1,
+        "p_yes": 0.39,
+        "text": "The widely repeated narrative in seed-1 attracts attention. Its repetition alone shifts this persona's conviction; popularity does not verify the claim.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "networked-r1-p06",
+        "persona": "p06",
+        "archetype": "sentiment",
+        "cohort": "networked",
+        "round": 1,
+        "p_yes": 0.398,
+        "text": "The widely repeated narrative in seed-1 attracts attention. Its repetition alone shifts this persona's conviction; popularity does not verify the claim.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "networked-r1-p07",
+        "persona": "p07",
+        "archetype": "sentiment",
+        "cohort": "networked",
+        "round": 1,
+        "p_yes": 0.382,
+        "text": "The widely repeated narrative in seed-1 attracts attention. Its repetition alone shifts this persona's conviction; popularity does not verify the claim.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "networked-r1-p08",
+        "persona": "p08",
+        "archetype": "contrarian",
+        "cohort": "networked",
+        "round": 1,
+        "p_yes": 0.23,
+        "text": "I challenge the consensus using the missing evidence in seed-3. This is an independent baseline view.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "networked-r1-p09",
+        "persona": "p09",
+        "archetype": "contrarian",
+        "cohort": "networked",
+        "round": 1,
+        "p_yes": 0.238,
+        "text": "I challenge the consensus using the missing evidence in seed-3. This is an independent baseline view.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "networked-r1-p10",
+        "persona": "p10",
+        "archetype": "contrarian",
+        "cohort": "networked",
+        "round": 1,
+        "p_yes": 0.222,
+        "text": "I challenge the consensus using the missing evidence in seed-3. This is an independent baseline view.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "networked-r2-p01",
+        "persona": "p01",
+        "archetype": "fundamentals",
+        "cohort": "networked",
+        "round": 2,
+        "p_yes": 0.282,
+        "text": "The primary-source evidence in seed-2 matters more than the rumour. Cited peers reinforce the same evidence.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "networked-r2-p02",
+        "persona": "p02",
+        "archetype": "fundamentals",
+        "cohort": "networked",
+        "round": 2,
+        "p_yes": 0.29,
+        "text": "The primary-source evidence in seed-2 matters more than the rumour. Cited peers reinforce the same evidence.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "networked-r2-p03",
+        "persona": "p03",
+        "archetype": "fundamentals",
+        "cohort": "networked",
+        "round": 2,
+        "p_yes": 0.298,
+        "text": "The primary-source evidence in seed-2 matters more than the rumour. Cited peers reinforce the same evidence.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "networked-r2-p04",
+        "persona": "p04",
+        "archetype": "fundamentals",
+        "cohort": "networked",
+        "round": 2,
+        "p_yes": 0.282,
+        "text": "The primary-source evidence in seed-2 matters more than the rumour. Cited peers reinforce the same evidence.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "networked-r2-p05",
+        "persona": "p05",
+        "archetype": "sentiment",
+        "cohort": "networked",
+        "round": 2,
+        "p_yes": 0.68,
+        "text": "The widely repeated narrative in seed-1 attracts attention. Its repetition and the cited peer views shifts this persona's conviction; popularity does not verify the claim.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "networked-r2-p06",
+        "persona": "p06",
+        "archetype": "sentiment",
+        "cohort": "networked",
+        "round": 2,
+        "p_yes": 0.688,
+        "text": "The widely repeated narrative in seed-1 attracts attention. Its repetition and the cited peer views shifts this persona's conviction; popularity does not verify the claim.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "networked-r2-p07",
+        "persona": "p07",
+        "archetype": "sentiment",
+        "cohort": "networked",
+        "round": 2,
+        "p_yes": 0.672,
+        "text": "The widely repeated narrative in seed-1 attracts attention. Its repetition and the cited peer views shifts this persona's conviction; popularity does not verify the claim.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "networked-r2-p08",
+        "persona": "p08",
+        "archetype": "contrarian",
+        "cohort": "networked",
+        "round": 2,
+        "p_yes": 0.24,
+        "text": "I challenge the consensus using the missing evidence in seed-3. I explicitly considered the cited earlier decisions.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "networked-r2-p09",
+        "persona": "p09",
+        "archetype": "contrarian",
+        "cohort": "networked",
+        "round": 2,
+        "p_yes": 0.248,
+        "text": "I challenge the consensus using the missing evidence in seed-3. I explicitly considered the cited earlier decisions.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "networked-r2-p10",
+        "persona": "p10",
+        "archetype": "contrarian",
+        "cohort": "networked",
+        "round": 2,
+        "p_yes": 0.232,
+        "text": "I challenge the consensus using the missing evidence in seed-3. I explicitly considered the cited earlier decisions.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "networked-r3-p01",
+        "persona": "p01",
+        "archetype": "fundamentals",
+        "cohort": "networked",
+        "round": 3,
+        "p_yes": 0.282,
+        "text": "The primary-source evidence in seed-2 matters more than the rumour. Cited peers reinforce the same evidence.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "networked-r3-p02",
+        "persona": "p02",
+        "archetype": "fundamentals",
+        "cohort": "networked",
+        "round": 3,
+        "p_yes": 0.29,
+        "text": "The primary-source evidence in seed-2 matters more than the rumour. Cited peers reinforce the same evidence.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "networked-r3-p03",
+        "persona": "p03",
+        "archetype": "fundamentals",
+        "cohort": "networked",
+        "round": 3,
+        "p_yes": 0.298,
+        "text": "The primary-source evidence in seed-2 matters more than the rumour. Cited peers reinforce the same evidence.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "networked-r3-p04",
+        "persona": "p04",
+        "archetype": "fundamentals",
+        "cohort": "networked",
+        "round": 3,
+        "p_yes": 0.282,
+        "text": "The primary-source evidence in seed-2 matters more than the rumour. Cited peers reinforce the same evidence.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "networked-r3-p05",
+        "persona": "p05",
+        "archetype": "sentiment",
+        "cohort": "networked",
+        "round": 3,
+        "p_yes": 0.88,
+        "text": "The widely repeated narrative in seed-1 attracts attention. Its repetition and the cited peer views shifts this persona's conviction; popularity does not verify the claim.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "networked-r3-p06",
+        "persona": "p06",
+        "archetype": "sentiment",
+        "cohort": "networked",
+        "round": 3,
+        "p_yes": 0.888,
+        "text": "The widely repeated narrative in seed-1 attracts attention. Its repetition and the cited peer views shifts this persona's conviction; popularity does not verify the claim.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "networked-r3-p07",
+        "persona": "p07",
+        "archetype": "sentiment",
+        "cohort": "networked",
+        "round": 3,
+        "p_yes": 0.872,
+        "text": "The widely repeated narrative in seed-1 attracts attention. Its repetition and the cited peer views shifts this persona's conviction; popularity does not verify the claim.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "networked-r3-p08",
+        "persona": "p08",
+        "archetype": "contrarian",
+        "cohort": "networked",
+        "round": 3,
+        "p_yes": 0.23,
+        "text": "I challenge the consensus using the missing evidence in seed-3. I explicitly considered the cited earlier decisions.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "networked-r3-p09",
+        "persona": "p09",
+        "archetype": "contrarian",
+        "cohort": "networked",
+        "round": 3,
+        "p_yes": 0.238,
+        "text": "I challenge the consensus using the missing evidence in seed-3. I explicitly considered the cited earlier decisions.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      },
+      {
+        "id": "networked-r3-p10",
+        "persona": "p10",
+        "archetype": "contrarian",
+        "cohort": "networked",
+        "round": 3,
+        "p_yes": 0.222,
+        "text": "I challenge the consensus using the missing evidence in seed-3. I explicitly considered the cited earlier decisions.",
+        "model": "synthetic-rule-fixture-v1",
+        "confidence": 0.65
+      }
+    ],
+    "posts": [
+      {
+        "id": "seed-1",
+        "text": "Viral rumour: Atlas upgrade is confirmed. Everyone is sharing the same anonymous screenshot.",
+        "platform": "Synthetic",
+        "url": "https://example.org/fictional-evidence"
+      },
+      {
+        "id": "seed-2",
+        "text": "Primary source: the release tracker still lists two unresolved security checks.",
+        "platform": "Synthetic",
+        "url": "https://example.org/fictional-evidence"
+      },
+      {
+        "id": "seed-3",
+        "text": "Supply-chain panic is spreading through the comments, without a named source.",
+        "platform": "Synthetic",
+        "url": "https://example.org/fictional-evidence"
+      }
+    ],
+    "edges": [
+      {
+        "source": "control-r0-p01",
+        "target": "seed-2",
+        "type": "SEEDED_BY",
+        "inferred": false
+      },
+      {
+        "source": "control-r0-p02",
+        "target": "seed-2",
+        "type": "SEEDED_BY",
+        "inferred": false
+      },
+      {
+        "source": "control-r0-p03",
+        "target": "seed-2",
+        "type": "SEEDED_BY",
+        "inferred": false
+      },
+      {
+        "source": "control-r0-p04",
+        "target": "seed-2",
+        "type": "SEEDED_BY",
+        "inferred": false
+      },
+      {
+        "source": "control-r0-p05",
+        "target": "seed-1",
+        "type": "SEEDED_BY",
+        "inferred": false
+      },
+      {
+        "source": "control-r0-p06",
+        "target": "seed-1",
+        "type": "SEEDED_BY",
+        "inferred": false
+      },
+      {
+        "source": "control-r0-p07",
+        "target": "seed-1",
+        "type": "SEEDED_BY",
+        "inferred": false
+      },
+      {
+        "source": "control-r0-p08",
+        "target": "seed-3",
+        "type": "SEEDED_BY",
+        "inferred": false
+      },
+      {
+        "source": "control-r0-p09",
+        "target": "seed-3",
+        "type": "SEEDED_BY",
+        "inferred": false
+      },
+      {
+        "source": "control-r0-p10",
+        "target": "seed-3",
+        "type": "SEEDED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r1-p01",
+        "target": "seed-2",
+        "type": "SEEDED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r1-p02",
+        "target": "seed-2",
+        "type": "SEEDED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r1-p03",
+        "target": "seed-2",
+        "type": "SEEDED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r1-p04",
+        "target": "seed-2",
+        "type": "SEEDED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r1-p05",
+        "target": "seed-1",
+        "type": "SEEDED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r1-p06",
+        "target": "seed-1",
+        "type": "SEEDED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r1-p07",
+        "target": "seed-1",
+        "type": "SEEDED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r1-p08",
+        "target": "seed-3",
+        "type": "SEEDED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r1-p09",
+        "target": "seed-3",
+        "type": "SEEDED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r1-p10",
+        "target": "seed-3",
+        "type": "SEEDED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r2-p01",
+        "target": "networked-r1-p02",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r2-p01",
+        "target": "networked-r1-p01",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r2-p02",
+        "target": "networked-r1-p02",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r2-p02",
+        "target": "networked-r1-p01",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r2-p03",
+        "target": "networked-r1-p02",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r2-p03",
+        "target": "networked-r1-p01",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r2-p04",
+        "target": "networked-r1-p02",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r2-p04",
+        "target": "networked-r1-p01",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r2-p05",
+        "target": "networked-r1-p06",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r2-p05",
+        "target": "networked-r1-p05",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r2-p06",
+        "target": "networked-r1-p06",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r2-p06",
+        "target": "networked-r1-p05",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r2-p07",
+        "target": "networked-r1-p06",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r2-p07",
+        "target": "networked-r1-p05",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r2-p08",
+        "target": "networked-r1-p09",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r2-p08",
+        "target": "networked-r1-p08",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r2-p09",
+        "target": "networked-r1-p09",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r2-p09",
+        "target": "networked-r1-p08",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r2-p10",
+        "target": "networked-r1-p09",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r2-p10",
+        "target": "networked-r1-p08",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r3-p01",
+        "target": "networked-r2-p02",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r3-p01",
+        "target": "networked-r2-p01",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r3-p02",
+        "target": "networked-r2-p02",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r3-p02",
+        "target": "networked-r2-p01",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r3-p03",
+        "target": "networked-r2-p02",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r3-p03",
+        "target": "networked-r2-p01",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r3-p04",
+        "target": "networked-r2-p02",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r3-p04",
+        "target": "networked-r2-p01",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r3-p05",
+        "target": "networked-r2-p06",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r3-p05",
+        "target": "networked-r2-p05",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r3-p06",
+        "target": "networked-r2-p06",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r3-p06",
+        "target": "networked-r2-p05",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r3-p07",
+        "target": "networked-r2-p06",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r3-p07",
+        "target": "networked-r2-p05",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r3-p08",
+        "target": "networked-r2-p09",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r3-p08",
+        "target": "networked-r2-p08",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r3-p09",
+        "target": "networked-r2-p09",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r3-p09",
+        "target": "networked-r2-p08",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r3-p10",
+        "target": "networked-r2-p09",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      },
+      {
+        "source": "networked-r3-p10",
+        "target": "networked-r2-p08",
+        "type": "INFLUENCED_BY",
+        "inferred": false
+      }
+    ]
+  },
+  "predictions": {
+    "schema_version": 1,
+    "market": {
+      "slug": "viral-fakeout",
+      "snapshot_at": "2026-12-04T00:00:00Z",
+      "snapshot_sha256": "13cdd47297e7150cba25496d7a1d9cfbde945e65eabedd5735ddda8de106402a",
+      "end_date": "2026-12-05T00:00:00Z"
+    },
+    "decisions": [
+      {
+        "id": "control-r0-p01",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "control",
+        "round": 0,
+        "p_yes_ppm": 232000
+      },
+      {
+        "id": "control-r0-p02",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "control",
+        "round": 0,
+        "p_yes_ppm": 240000
+      },
+      {
+        "id": "control-r0-p03",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "control",
+        "round": 0,
+        "p_yes_ppm": 248000
+      },
+      {
+        "id": "control-r0-p04",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "control",
+        "round": 0,
+        "p_yes_ppm": 232000
+      },
+      {
+        "id": "control-r0-p05",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "control",
+        "round": 0,
+        "p_yes_ppm": 240000
+      },
+      {
+        "id": "control-r0-p06",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "control",
+        "round": 0,
+        "p_yes_ppm": 248000
+      },
+      {
+        "id": "control-r0-p07",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "control",
+        "round": 0,
+        "p_yes_ppm": 232000
+      },
+      {
+        "id": "control-r0-p08",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "control",
+        "round": 0,
+        "p_yes_ppm": 240000
+      },
+      {
+        "id": "control-r0-p09",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "control",
+        "round": 0,
+        "p_yes_ppm": 248000
+      },
+      {
+        "id": "control-r0-p10",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "control",
+        "round": 0,
+        "p_yes_ppm": 232000
+      },
+      {
+        "id": "networked-r1-p01",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "networked",
+        "round": 1,
+        "p_yes_ppm": 262000
+      },
+      {
+        "id": "networked-r1-p02",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "networked",
+        "round": 1,
+        "p_yes_ppm": 270000
+      },
+      {
+        "id": "networked-r1-p03",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "networked",
+        "round": 1,
+        "p_yes_ppm": 278000
+      },
+      {
+        "id": "networked-r1-p04",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "networked",
+        "round": 1,
+        "p_yes_ppm": 262000
+      },
+      {
+        "id": "networked-r1-p05",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "networked",
+        "round": 1,
+        "p_yes_ppm": 390000
+      },
+      {
+        "id": "networked-r1-p06",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "networked",
+        "round": 1,
+        "p_yes_ppm": 398000
+      },
+      {
+        "id": "networked-r1-p07",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "networked",
+        "round": 1,
+        "p_yes_ppm": 382000
+      },
+      {
+        "id": "networked-r1-p08",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "networked",
+        "round": 1,
+        "p_yes_ppm": 230000
+      },
+      {
+        "id": "networked-r1-p09",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "networked",
+        "round": 1,
+        "p_yes_ppm": 238000
+      },
+      {
+        "id": "networked-r1-p10",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "networked",
+        "round": 1,
+        "p_yes_ppm": 222000
+      },
+      {
+        "id": "networked-r2-p01",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "networked",
+        "round": 2,
+        "p_yes_ppm": 282000
+      },
+      {
+        "id": "networked-r2-p02",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "networked",
+        "round": 2,
+        "p_yes_ppm": 290000
+      },
+      {
+        "id": "networked-r2-p03",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "networked",
+        "round": 2,
+        "p_yes_ppm": 298000
+      },
+      {
+        "id": "networked-r2-p04",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "networked",
+        "round": 2,
+        "p_yes_ppm": 282000
+      },
+      {
+        "id": "networked-r2-p05",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "networked",
+        "round": 2,
+        "p_yes_ppm": 680000
+      },
+      {
+        "id": "networked-r2-p06",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "networked",
+        "round": 2,
+        "p_yes_ppm": 688000
+      },
+      {
+        "id": "networked-r2-p07",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "networked",
+        "round": 2,
+        "p_yes_ppm": 672000
+      },
+      {
+        "id": "networked-r2-p08",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "networked",
+        "round": 2,
+        "p_yes_ppm": 240000
+      },
+      {
+        "id": "networked-r2-p09",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "networked",
+        "round": 2,
+        "p_yes_ppm": 248000
+      },
+      {
+        "id": "networked-r2-p10",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "networked",
+        "round": 2,
+        "p_yes_ppm": 232000
+      },
+      {
+        "id": "networked-r3-p01",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "networked",
+        "round": 3,
+        "p_yes_ppm": 282000
+      },
+      {
+        "id": "networked-r3-p02",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "networked",
+        "round": 3,
+        "p_yes_ppm": 290000
+      },
+      {
+        "id": "networked-r3-p03",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "networked",
+        "round": 3,
+        "p_yes_ppm": 298000
+      },
+      {
+        "id": "networked-r3-p04",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "networked",
+        "round": 3,
+        "p_yes_ppm": 282000
+      },
+      {
+        "id": "networked-r3-p05",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "networked",
+        "round": 3,
+        "p_yes_ppm": 880000
+      },
+      {
+        "id": "networked-r3-p06",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "networked",
+        "round": 3,
+        "p_yes_ppm": 888000
+      },
+      {
+        "id": "networked-r3-p07",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "networked",
+        "round": 3,
+        "p_yes_ppm": 872000
+      },
+      {
+        "id": "networked-r3-p08",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "networked",
+        "round": 3,
+        "p_yes_ppm": 230000
+      },
+      {
+        "id": "networked-r3-p09",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "networked",
+        "round": 3,
+        "p_yes_ppm": 238000
+      },
+      {
+        "id": "networked-r3-p10",
+        "model": "synthetic-rule-fixture-v1",
+        "cohort": "networked",
+        "round": 3,
+        "p_yes_ppm": 222000
+      }
+    ],
+    "judge": {
+      "model": "synthetic-mean-fixture-v1",
+      "call": "NO",
+      "p_yes_ppm": 448200
+    },
+    "provenance": "synthetic-fixture"
+  }
+}

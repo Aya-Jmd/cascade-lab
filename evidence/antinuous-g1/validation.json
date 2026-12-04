@@ -1,0 +1,13 @@
+{
+  "gate": "G1a",
+  "valid_rows": 10,
+  "source": "Antinuous MCP",
+  "input": "synthetic protocol test, not a real forecast",
+  "requested_model": "auto",
+  "runtime_models": [
+    "deepseek-v4.1-flash-1017"
+  ],
+  "thread_ref": "fb02599e-3ec5-45d0-b8cb-3bfb76c56a8a",
+  "run_ref": "63daf86c-2214-460d-a90f-332badd5b64d",
+  "separate_persona_runs": false
+}

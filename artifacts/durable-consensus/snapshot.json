@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "provenance": "synthetic-fixture",
+  "snapshot_at": "2026-12-04T00:00:00Z",
+  "rumour": "The final technical review reports all launch checks passed.",
+  "market": {
+    "slug": "durable-consensus",
+    "question": "Will the fictional Northstar test launch proceed on schedule?",
+    "description": "Fictional market for an offline teaching scenario.",
+    "yes_price": 0.55,
+    "yes_label": "Yes",
+    "outcomes": [
+      "Yes",
+      "No"
+    ],
+    "outcomePrices": [
+      "0.55",
+      "0.44999999999999996"
+    ],
+    "clobTokenIds": [],
+    "closed": false,
+    "umaResolutionStatus": null,
+    "endDate": "2026-12-05T00:00:00Z",
+    "liquidity": 0,
+    "bid": null,
+    "ask": null
+  },
+  "posts": [
+    {
+      "id": "seed-1",
+      "text": "Primary source: the technical review confirms completion of every published check.",
+      "platform": "Synthetic",
+      "url": "https://example.org/fictional-evidence"
+    },
+    {
+      "id": "seed-2",
+      "text": "Independent verification corroborates the published launch readiness report.",
+      "platform": "Synthetic",
+      "url": "https://example.org/fictional-evidence"
+    },
+    {
+      "id": "seed-3",
+      "text": "The schedule and test logs agree; community confidence has increased.",
+      "platform": "Synthetic",
+      "url": "https://example.org/fictional-evidence"
+    }
+  ],
+  "history": [],
+  "book": null,
+  "fetch_errors": {},
+  "outcome": {
+    "resolved": true,
+    "y": 1,
+    "winner": "Yes"
+  },
+  "snapshot_sha256": "4217922a2904936d0681b0d4e67fe3cb279ca929df8f938a408c08c400cf7c5c"
+}
