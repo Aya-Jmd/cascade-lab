@@ -10,14 +10,14 @@ Verified 4 December 2026. Implemented code, exercised integrations and prospecti
 | G1: provider rows through Relate transports | PASS | Ten genuine rows written over Bolt, read through HTTP and native MCP, then reopened from probe.rl |
 | Fixed-population live orchestration | PASS | Forty separately scheduled persona requests plus one judge; ten no-peer control decisions and three ten-persona networked rounds |
 | Model provenance | PASS | Forty persona runtime IDs deepseek-v4.1-flash-1017; judge runtime kimi-k3.1; requested aliases stored separately |
-| G2: prospective model–persona calibration | OPEN | Resolve/score/calibrate plumbing exists and is tested; no independently evaluated resolved-market set yet |
+| G2: prospective model–persona calibration | OPEN | Preregistered evaluator, strict timing/model gates, event-group intervals and reliability bins implemented/tested; no eligible resolved evaluation set yet |
 | Frozen public snapshot + comments | PASS | Gamma/CLOB capture, stable schema; five selected-market public comments fetched after explicit authorization |
 | Citation validation and graph tracing | PASS | Strict supplied-ID/source validation, independent arithmetic checks and nonempty native/WASM paths |
 | Integrity and tamper rejection | PASS | Hash, Ed25519 signature and fresh graph export agree; candidate tampering invalidates graph/hash/signature/timestamp checks |
 | Independent timestamp | PASS, bounded claim | Hash-only Rekor entry read back; pinned-key signed timestamp and inclusion hashes verified; checkpoint signature not claimed |
 | Outcome scoring | IMPLEMENTED + tested | Conflicting outcomes rejected; Brier arithmetic checked; current live market remains unresolved |
-| Checkpoint/recovery | IMPLEMENTED + tested | One active job; frozen snapshot/progress persisted; completed persona results cached; renewed sign-in can resume |
-| Offline replay | PASS | Fresh no-index installation, three labelled synthetic stores, outbound-socket guard, 23 acceptance checks |
+| Checkpoint/recovery | IMPLEMENTED + tested | One active job; atomic caches, persistent51-request cap, idempotent submission recovery, cancellation and resumption tested |
+| Offline replay | PASS | Fresh no-index installation, three labelled synthetic stores, outbound-socket guard, 25 acceptance checks |
 | WASM inspector | PASS | Real Relate worker returns native-matching means, multi-hop paths and zero control peer links |
 | Live dashboard | PASS | Genuine run shown; public timestamp verified; byte mismatch and original restoration verified in browser |
 | Public repository + relate topic | PASS | https://github.com/Aya-Jmd/cascade-lab is public with topic relate |

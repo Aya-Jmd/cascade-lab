@@ -34,10 +34,11 @@ class Application:
         self.judge_model = ""
         self.antinuous_runs = {}
         self.job_lock = threading.RLock()
+        self.cancel_events = {}
         for path in (self.root/'data/pending').glob('*/job.json'):
             job=json.loads(path.read_text(encoding='utf-8'))
             if re.fullmatch(r'run-[a-f0-9]{12}',job.get('id','')):
-                if job['state']=='running':
+                if job['state'] in {'running','cancelling'}:
                     job.update(state='authentication_required',message='Server restarted; renew sign-in and resume saved results')
                 self.jobs[job['id']]=job
 
@@ -46,6 +47,8 @@ class Application:
         for parent in [self.root / "artifacts", self.root / "data/runs"]:
             if parent.exists():
                 for p in sorted(parent.iterdir()):
+                    if not p.is_dir() or p.name.startswith('.'):
+                        continue
                     if (p / "summary.json").exists():
                         result.append(json.loads((p / "summary.json").read_text(encoding="utf-8")))
         return result
@@ -70,6 +73,33 @@ class Application:
     def connected(self):
         return bool(os.environ.get("ANTINUOUS_ACCESS_TOKEN") or (self.identity.token and time.time()<self.identity.expires_at-10))
 
+    def evaluation_reports(self):
+        reports=[]
+        paths=sorted((self.root/'data/evaluations').glob('*/report.json'), key=lambda p:p.stat().st_mtime, reverse=True)
+        for path in paths[:20]:
+            try:
+                if path.stat().st_size > 2_000_000:
+                    raise ValueError('Report exceeds the display limit')
+                report=json.loads(path.read_text(encoding='utf-8'))
+                required={'schema_version','status','primary','planned_markets','eligible_markets','independent_event_groups','missing_markets','excluded','comparisons_vs_market','reliability_bins','limitations'}
+                if not isinstance(report,dict) or not required.issubset(report) or report['schema_version']!=1:
+                    raise ValueError('Incomplete evaluation report')
+                if any(not isinstance(report[k],list) for k in ['missing_markets','excluded','reliability_bins','limitations']) or not isinstance(report['comparisons_vs_market'],dict):
+                    raise ValueError('Invalid evaluation report collections')
+                reports.append({'id':path.parent.name,'report':report})
+            except (ValueError,OSError):
+                reports.append({'id':path.parent.name,'error':'Report could not be read; inspect the local evaluation output'})
+        return reports
+
+    def cancel_job(self, job_id):
+        with self.job_lock:
+            if job_id not in self.jobs or self.jobs[job_id]['state'] != 'running' or job_id not in self.cancel_events:
+                raise ValueError('No running experiment with that ID')
+            self.cancel_events[job_id].set()
+            self.jobs[job_id].update(state='cancelling',message='Stopping owned requests; completed answers stay cached')
+            self.save_job(self.jobs[job_id])
+            return self.jobs[job_id]
+
     def save_job(self,job):
         with self.job_lock:
             path=self.root/'data/pending'/job['id']/'job.json'
@@ -86,7 +116,7 @@ class Application:
         if not data.get("experimental_acknowledged"):
             raise ValueError("Acknowledge that the model assignments have not been calibrated")
         with self.job_lock:
-            if any(j['state']=='running' for j in self.jobs.values()):
+            if any(j['state'] in {'running','cancelling'} for j in self.jobs.values()):
                 raise ValueError('A live experiment is already running; wait before starting another')
             if data.get('resume_id'):
                 job_id=data['resume_id']
@@ -96,10 +126,12 @@ class Application:
                 job.update(state='running',message='Resuming the frozen snapshot and completed persona results')
             else:
                 job_id = "run-" + secrets.token_hex(6)
-                job={"id":job_id,"state":"running","message":"Freezing public market snapshot","events":[],
+                job={"id":job_id,"created_at":now(),"state":"running","message":"Freezing public market snapshot","events":[],
                      "models":{"persona":self.model,"judge":self.judge_model},"completed_slots":[]}
                 self.jobs[job_id]=job
             self.save_job(job)
+            cancellation=threading.Event()
+            self.cancel_events[job_id]=cancellation
         def work():
             job = self.jobs[job_id]
             def progress(message):
@@ -123,15 +155,22 @@ class Application:
                 client = Antinuous(self.identity.access_token)
                 if self.mapping.get("kind") == "native":
                     from .native_provider import NativeProvider
-                    provider = NativeProvider(client, progress=progress, cache_dir=self.root / "data/provider-calls" / job_id)
+                    provider = NativeProvider(client, progress=progress, cache_dir=self.root / "data/provider-calls" / job_id, cancel_event=cancellation)
                 else:
+                    if cancellation.is_set():
+                        from .native_provider import RunCancelled
+                        raise RunCancelled('Research cancelled')
                     provider = SwarmProvider(client, self.mapping)
                 rows, judge = orchestrate(snapshot, provider, model=job['models']['persona'], judge_model=job['models']['judge'], on_progress=progress)
+                if cancellation.is_set():
+                    from .native_provider import RunCancelled
+                    raise RunCancelled('Research cancelled before final persistence')
                 progress("Writing Relate cartridge and signing graph export")
                 persist_run(self.root / "data/runs" / job_id, snapshot, rows, judge, run_id=job_id, provenance="antinuous-live-uncalibrated", raw={"provider": "Antinuous", "calls": provider.raw})
                 job.update(state="complete", message="Run complete", run_id=job_id)
             except Exception as e:
-                job.update(state='authentication_required' if 'HTTP 401' in str(e) else 'failed',message=str(e))
+                from .native_provider import RunCancelled
+                job.update(state='cancelled' if isinstance(e,RunCancelled) else 'authentication_required' if 'HTTP 401' in str(e) else 'failed',message=str(e))
             finally:
                 self.save_job(job)
         threading.Thread(target=work, daemon=True).start()
@@ -171,6 +210,8 @@ def serve(root, *, host="127.0.0.1", port=5173, replay=False):
             try:
                 if path == "/api/state":
                     return self.send(200, {"csrf": app.csrf, "replay": app.replay, "connected": app.connected(), "configured": bool(app.mapping), "runs": app.runs(), "jobs": list(app.jobs.values())})
+                if path == '/api/evaluations':
+                    return self.send(200, {'reports':app.evaluation_reports()})
                 if path == "/oauth/callback":
                     if app.replay:
                         raise ValueError("Offline replay disables OAuth")
@@ -209,6 +250,8 @@ def serve(root, *, host="127.0.0.1", port=5173, replay=False):
                 if not 0 < length <= 2_000_000:
                     raise ValueError("Request body must be 1 byte to 2 MB")
                 data = json.loads(self.rfile.read(length))
+                if not isinstance(data,dict):
+                    raise ValueError('Request body must be a JSON object')
                 path = urlparse(self.path).path
                 if path == "/api/trace":
                     return self.send(200, app.with_graph(data["run_id"], lambda g: g.trace(str(data["question"])[:1000])))
@@ -295,6 +338,8 @@ def serve(root, *, host="127.0.0.1", port=5173, replay=False):
                         return self.send(200,resolve(app.directory(data['run_id'])))
                 if path == "/api/run":
                     return self.send(202, app.start_job(data))
+                if path == '/api/jobs/cancel':
+                    return self.send(202, app.cancel_job(data['job_id']))
                 self.send(404, {"error": "Unknown operation"})
             except (ValueError, KeyError, RuntimeError, FileNotFoundError) as e:
                 self.send(400, {"error": str(e)})

@@ -46,6 +46,7 @@ def main():
                 time.sleep(.1)
         fixtures=[r for r in state['runs'] if r['provenance']=='synthetic-fixture']
         check('three synthetic cartridges discoverable',len(fixtures)==3)
+        check('evaluation reports are readable without network',isinstance(get('/api/evaluations')['reports'],list))
         for r in fixtures:
             run=get('/api/runs/'+r['id'])
             check(r['id']+' graph and proof',len(run['graph']['nodes'])==40 and run['proof']['valid'])
@@ -57,7 +58,7 @@ def main():
             check(r['id']+' tamper rejected',status==200 and not proof['hash_valid'] and not proof['signature_valid'] and not proof['graph_match'] and not proof['public_timestamp_verified'])
         check('cross-site request blocked',post('/api/trace',{'run_id':'viral-fakeout','question':'x'},origin='https://evil.example')[0]==403)
         check('wrong session token blocked',post('/api/trace',{},token='wrong')[0]==403)
-        for path,data in [('/api/snapshot',{'slug':'xi-jinping-out-before-2027'}),('/api/connect/start',{'email':'never-sent@example.org'}),('/api/connect/discover',{}),('/api/connect/oauth',{}),('/api/antinuous/call',{'tool':'start_run','arguments':{}}),('/api/run',{})]:
+        for path,data in [('/api/snapshot',{'slug':'xi-jinping-out-before-2027'}),('/api/connect/start',{'email':'never-sent@example.org'}),('/api/connect/discover',{}),('/api/connect/oauth',{}),('/api/antinuous/call',{'tool':'start_run','arguments':{}}),('/api/run',{}),('/api/jobs/cancel',{'job_id':'never-started'})]:
             status,body=post(path,data)
             check('offline disables '+path,status==400 and 'Offline replay' in body['error'])
         request={'jsonrpc':'2.0','id':1,'method':'tools/call','params':{'name':'trace_influence','arguments':{'question':'viral rumour'}}}

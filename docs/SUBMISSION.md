@@ -33,13 +33,13 @@ The core graph relationships are DECIDED, IN_ROUND, ABOUT, INFLUENCED_BY, SEEDED
 - Three contrasting synthetic cartridges reproduce graph exploration without accounts.
 - Tampering fails signature, hash and graph comparisons; the original restores them.
 - A real public hash-only timestamp is independently verified against the pinned Rekor key.
-- Thirty-nine tests and twenty-three offline acceptance checks pass.
+- Ninety-two tests and twenty-five offline acceptance checks pass.
 
 ## Limits and next steps
 
 Herding lift is a model-simulation contrast, not an identified real-world causal effect. Lexical hash-vector retrieval is disclosed; no semantic embedding model is claimed. Separately scheduled calls can still share model biases. Model–persona calibration and prospective predictive skill remain unverified. The project has no trading or wallet functionality.
 
-The next step is a prospective, timestamped resolved-market evaluation across multiple model/persona pairs. Scoring and provisional-lock tooling are implemented, but the required evidence set does not yet exist.
+The next step is a prospective, timestamped resolved-market evaluation across multiple model/persona pairs. A preregistered evaluator now checks model/timing eligibility, compares paired Brier losses against the frozen market baseline, groups related events for uncertainty and reports calibration bins. The required prospective resolved evidence set does not yet exist.
 
 ## Tools and AI disclosure
 

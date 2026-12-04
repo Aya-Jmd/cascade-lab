@@ -4,9 +4,9 @@ Checked 4 December 2026 on Windows, Python 3.11.5, Relate 1.5.0, Neo4j driver 6.
 
 ## Local tests and reproducibility
 
-With CASCADE_RELATE_EXE set to the official signed Windows CLI: **39 tests passed**. This includes graph arithmetic, strict schema/source/citation boundaries, control isolation, round scheduling, provider result parsing, actual-model provenance, distinct persona requests, cached-result reuse, OAuth PKCE/state validation, failed-write atomicity, job recovery, outcome conflicts, and timestamp key/digest/signature verification.
+With CASCADE_RELATE_EXE set to the official signed Windows CLI: **92 tests passed**. This includes graph arithmetic, strict schema/source/citation boundaries, control isolation, round scheduling, provider result parsing, actual-model provenance, distinct persona requests, cached-result reuse, OAuth PKCE/state validation, failed-write atomicity, job recovery, outcome conflicts, and timestamp key/digest/signature verification.
 
-**23 HTTP/offline acceptance checks passed** under an audit hook rejecting non-loopback outbound sockets. They cover the three synthetic replay stores, graph/proof reads, nonempty traces, tampering, origin/session-token rejection, and refusal of all external operations in replay mode. The report is docs/acceptance-target.json.
+**25 HTTP/offline acceptance checks passed** under an audit hook rejecting non-loopback outbound sockets. They cover the three synthetic replay stores, graph/proof reads, nonempty traces, tampering, origin/session-token rejection, and refusal of all external operations in replay mode. The report is docs/acceptance-target.json.
 
 A fresh source copy and virtual environment installed all pinned dependencies using --no-index and local wheels, then passed the earlier 17-check acceptance suite under the same outbound guard. That report is docs/clean-replay.json. Package installation normally requires network access; installed playback does not.
 
@@ -61,3 +61,13 @@ G2 remains open: no prospective resolved-market evaluation set or reliable model
 The shared evidence audit was added with four independent graph checks: all three cartridges match a separate edge walk, and an isolated missing/inherited-path case passes. The HTTP suite checks audit fields on all three replays. It reports unique decision/seed reach and shared-seed pairs, never independent-source counts.
 
 Relate embedded read_only=True is now used for HTTP analysis/trace/verify, MCP inspection, calibration reads, CLI verification and browser-projection export. Two additional tests confirm byte preservation, actual engine-level write refusal and no creation of a missing store. HTTP/MCP acceptance checks the exact cartridge bytes before and after inspection. The native CLI query command remains a trusted local editor; resolution/persistence retain their intentional writes.
+
+## Expanded engineering and evaluation
+
+The prospective evaluation engine seals a protocol before data collection, requires its verified public timestamp, binds market-price baselines to signed snapshot hashes, and excludes missing/late timing evidence and changed runtime models before scoring. It reports event-group paired bootstrap intervals, fixed reliability bins, explicit exclusions and a predeclared market blend. Captured primary-source timing evidence still needs honest operator review. No new resolved accuracy result is claimed.
+
+Request controls use atomic checkpoints and a persistent51-call lifetime ledger per native job. Cached valid answers do not consume another generation. Ambiguous submissions reuse their saved idempotency key, and known submitted runs can be reattached. Cancellation targets owned runs. Damaged cache records do not refund request slots, and invalid ledgers fail closed. Tests cover these cases and JSON/report corruption, database-open/close failures, hidden staging directories and missing timing evidence.
+
+Prompts now provide deterministic days remaining, valid historical-price summaries and captured order-book summaries. History after the frozen snapshot time is excluded. The judge receives the original market/time context. These are input and reliability improvements, not measured forecast-accuracy gains. The former calibration path now excludes unverified timing before aggregating any rankings.
+
+The Forecast evaluation page and its honest empty state were inspected in the browser. The simple eight-slide project explanation was saved separately in Spaces and every slide was rendered/inspected; it contains editable high-level diagrams and source notes.

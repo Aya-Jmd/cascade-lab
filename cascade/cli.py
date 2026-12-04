@@ -34,6 +34,13 @@ def main():
     stamp=sub.add_parser('timestamp',help='Publish ONLY a digest/signature/public key to Rekor')
     stamp.add_argument('run',type=Path)
     stamp.add_argument('--publish-hash',action='store_true',required=True,help='Explicit external-publication opt-in')
+    protocol=sub.add_parser('evaluation-init',help='Seal an immutable prospective evaluation protocol')
+    protocol.add_argument('specification',type=Path)
+    protocol.add_argument('--out',type=Path,required=True)
+    evaluation=sub.add_parser('evaluate',help='Compare preregistered, timestamped forecasts with market/control baselines')
+    evaluation.add_argument('protocol',type=Path)
+    evaluation.add_argument('runs',type=Path,nargs='*')
+    evaluation.add_argument('--out',type=Path)
     args = parser.parse_args()
     if args.command == "web":
         from .server import serve
@@ -81,6 +88,15 @@ def main():
     elif args.command=='timestamp':
         from .timestamp import publish
         print(json.dumps(publish(args.run),indent=2))
+    elif args.command=='evaluation-init':
+        from .evaluation import create_protocol
+        print(json.dumps(create_protocol(json.loads(args.specification.read_text(encoding='utf-8')),args.out),indent=2))
+    elif args.command=='evaluate':
+        from .evaluation import evaluate
+        from .storage import write_json
+        report=evaluate(args.protocol,args.runs)
+        write_json(args.out or args.protocol/'report.json',report)
+        print(json.dumps(report,indent=2))
 
 
 if __name__ == "__main__":

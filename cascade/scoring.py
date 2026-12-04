@@ -38,6 +38,8 @@ def calibration(directories):
             resolved=graph.query('MATCH (o:Outcome) RETURN o.y AS y')
             if not resolved:
                 unverified.append({'path':str(path),'reason':'unresolved'});continue
+            if not proof['public_timestamp_verified'] or not proof['timestamp'].get('before_scheduled_end'):
+                unverified.append({'path':str(path),'reason':'independent timing before scheduled end not verified'});continue
             slug=export['market']['slug']
             if slug in markets:raise ValueError('Duplicate market would over-count the evaluation')
             markets.append(slug)
@@ -45,8 +47,6 @@ def calibration(directories):
                 key=(d['archetype'],d['model'])
                 bucket=groups.setdefault(key,{'brier':[],'hits':[],'markets':set()})
                 bucket['brier'].append(d['brier']);bucket['hits'].append(int((d['p_yes']>=.5)==bool(d['y'])));bucket['markets'].add(slug)
-            if not proof['public_timestamp_verified'] or not proof['timestamp'].get('before_scheduled_end'):
-                unverified.append({'path':str(path),'reason':'independent timing before scheduled end not verified'})
         finally:graph.close()
     rows=[{'archetype':kind,'model':model,'mean_brier':sum(v['brier'])/len(v['brier']),'hit_rate':sum(v['hits'])/len(v['hits']),'decisions':len(v['brier']),'markets':len(v['markets'])} for (kind,model),v in groups.items()]
     rows.sort(key=lambda r:r['mean_brier'])

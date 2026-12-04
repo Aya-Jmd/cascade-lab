@@ -46,7 +46,7 @@ flowchart TD
 
 The control and networked cohorts use the same ten persona briefs and frozen market context. They are separately scheduled model requests, not independent real-world evidence sources. Control and round 1 receive no peer reasons. Later rounds receive only the preceding round's ten decisions. Source content is untrusted input; a citation records reported influence, not causation.
 
-A normal experiment uses **40 persona requests plus one judge**. The native adapter runs at most four requests concurrently, validates every response, retries a persona at most once for validation failures, and caps one attempt at 51 calls. Completed results and the frozen snapshot are checkpointed locally. Only one experiment runs per server.
+A normal experiment uses **40 persona requests plus one judge**. The native adapter runs at most four requests concurrently, validates every response, retries a persona at most once for validation failures, and caps one job at 51 calls across restarts and resumption. Completed results and the frozen snapshot are checkpointed locally. Only one experiment runs per server. The native adapter supports cancellation, durable request limits and idempotent recovery from ambiguous submissions.
 
 ## Stack and Relate architecture
 
@@ -122,8 +122,9 @@ Open **http://127.0.0.1:5173/**. Installation requires package-network access; i
 2. **Inspect a decision:** click a node to read its rationale and actual recorded model. Click seed evidence to inspect the captured text and source link.
 3. **Ask the graph:** try `Which sentiment personas flipped in round 2?`. Type, round and flip terms become explicit graph constraints; the returned path IDs are highlighted. This is a bounded graph query interface, not unrestricted natural-language reasoning.
 4. **Shared evidence footprint:** inspect seed reach, inherited-only paths and overlapping final-decision pairs. Multiple routes to the same seed count once. Missing seed paths mean no recorded seed path, not an absence of all evidence or market context.
-5. **Verify predictions:** verify the original, test a tampered byte, restore the original, or upload a candidate export. Download the cartridge and proof files for independent inspection.
-6. **Run library / Browser Cypher lab:** switch experiments or execute Cypher in the isolated WASM engine.
+5. **Forecast evaluation:** follow the [prospective evaluation guide](docs/EVALUATION.md) to register a plan, timestamp forecasts and compare resolved outcomes with market/control baselines. Missing timing evidence remains visible.
+6. **Verify predictions:** verify the original, test a tampered byte, restore the original, or upload a candidate export. Download the cartridge and proof files for independent inspection.
+7. **Run library / Browser Cypher lab:** switch experiments or execute Cypher in the isolated WASM engine.
 
 ### Start a live Antinuous experiment
 
@@ -144,6 +145,8 @@ Start without `--replay`:
 3. Choose **New stress test**. Enter a Polymarket market URL or slug, optionally enter a rumour, and choose whether to read that selected market's public comments.
 4. Acknowledge the experimental model assignments and run. Monitor the 40 persona decisions and separate judge. Provider allowance applies; the app does not buy credits or upgrade a plan.
 5. If sign-in expires, renew it in Connections and resume the saved run. Completed valid persona results are reused; credentials are never checkpointed. Restarting the server also requires a fresh connection/configuration.
+
+Prompts include a computed time horizon and captured history/order-book summaries. Future history points are excluded. The judge receives the original frozen market context alongside persona decisions. These changes need prospective evaluation before any accuracy claim.
 
 The native connector uses the discovered `start_run`, `wait_run_events`, `read_thread` and `stop_run` protocol. Only completed assistant output matching the run reference is accepted. Invalid JSON, identities, rounds, probabilities, citations and source URLs are rejected. Prompt echoes are never treated as decisions.
 
@@ -192,7 +195,7 @@ Normal replay, analysis and verification publish nothing. Live raw comments, acc
 - **Genuine protocol probe:** ten Antinuous rows on fictional input passed validation, Bolt write, HTTP/MCP read and persistent reopening. This was one batch probe, not ten independent persona requests.
 - **Full live integration:** 40 distinct persona run references, verified runtime DeepSeek IDs and one Kimi judge; 74 graph nodes and 143 seed/peer citation links. A sanitized report is in [docs/live-run-validation.json](docs/live-run-validation.json). The full raw live cartridge stays local.
 - **Public integrity proof:** the [Rekor record](https://rekor.sigstore.dev/api/v1/log/entries/108e9186e8c5677a94209d7bda764064b2cd3e3714d64fc2706138e0ef8883c43daf8a422a870f91) logged digest `0e5abb289fde1463438aeaf64c900458416f1c05e7e4cdf565dbb5ade5d700d1` at **2026-12-04 07:13:48 UTC**. Verification checks the pinned-key signed timestamp, artifact signature, digest and inclusion hashes. Checkpoint signature and author identity are not established. Timestamp-before-scheduled-end is not forecast skill.
-- **Reproducibility:** 39 local tests passed, including native Bolt/HTTP/MCP transport, and 23 guarded offline checks passed. Inspection uses enforced read-only Relate connections and preserves cartridge bytes. GitHub Actions checks Linux and Windows; its native transport case is explicitly skipped unless the optional CLI is supplied. [Inspect workflow results](https://github.com/Aya-Jmd/cascade-lab/actions/workflows/verify.yml).
+- **Reproducibility:** **92 local tests and 25 offline acceptance checks passed**, including native Bolt/HTTP/MCP transport, evaluation eligibility and failure recovery. Details are recorded in [the validation report](docs/VALIDATION.md). Inspection uses enforced read-only Relate connections and preserves cartridge bytes. GitHub Actions checks Linux and Windows; its native transport case is explicitly skipped unless the optional CLI is supplied. [Inspect workflow results](https://github.com/Aya-Jmd/cascade-lab/actions/workflows/verify.yml).
 
 Herding lift is final swarm minus no-peer control. A flip crosses 0.5 between consecutive rounds. Fragility labels use disclosed heuristics: absolute lift ≥15pp plus type spread >20pp or >60% of flips from sentiment personas; type spread <12pp produces the cross-type-consensus label. These are simulation diagnostics, not identified real-world causal effects or calibrated trade signals.
 

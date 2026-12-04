@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import math
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -28,12 +29,18 @@ def binary_market(m):
     if len(labels) != 2 or len(prices) != 2:
         raise ValueError("Choose a binary market with two outcomes")
     normalized = [str(x).lower() for x in labels]
-    if "yes" in normalized:
+    if set(normalized)=={'yes','no'}:
         index = normalized.index("yes")
     elif "up" in normalized and "down" in normalized:
         index = normalized.index("up")
     else:
         raise ValueError("Supported outcome labels: Yes/No or Up/Down")
+    try: parsed=[float(p) for p in prices]
+    except (ValueError,TypeError):raise ValueError('Market prices must be finite probabilities') from None
+    if any(isinstance(p,bool) for p in prices) or any(not math.isfinite(p) or not 0<=p<=1 for p in parsed):
+        raise ValueError('Market prices must be finite probabilities')
+    if tokens and len(tokens)!=2:
+        raise ValueError('Binary market token IDs must match its two outcomes')
     return labels, prices, tokens, index
 
 
@@ -87,6 +94,7 @@ def fetch_snapshot(value, rumour="", include_comments=False):
     snapshot = {"schema_version": 1, "provenance": "polymarket-public-api", "snapshot_at": now(), "rumour": rumour[:2000],
                 "market": {"slug": market["slug"], "question": market["question"], "description": market.get("description", ""),
                            "yes_price": float(prices[index]), "yes_label": labels[index], "outcomes": labels,
+                           "source_url":f"https://polymarket.com/event/{events[0]['slug'] if events else market['slug']}",
                            "outcomePrices": prices, "clobTokenIds": tokens, "closed": bool(market.get("closed")),
                            "umaResolutionStatus": market.get("umaResolutionStatus"), "endDate": market.get("endDate"),
                            "bid": market.get("bestBid"), "ask": market.get("bestAsk"), "liquidity": float(market.get("liquidity") or 0)},
