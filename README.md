@@ -13,12 +13,14 @@ The dashboard shows forecast conviction, disagreement, flips, shared evidence an
 The [account-free demo](https://aya-jmd.github.io/cascade-lab/) runs **real Relate WebAssembly in your browser**. No API key or Python service is needed.
 
 1. Select **viral fake-out**, **durable consensus** or **polarised stalemate**.
-2. Run **Cohort scorecard** to compare the control and three rounds.
-3. Run **Trace seed influence** to highlight the returned IDs.
-4. Try **Shared seed reach** to see how many final decisions descend from each seed.
-5. Run **Control has zero peer links** to inspect the experiment boundary yourself.
+2. Explore **Agreement map**: who shares a forecast, and how many similar pairs share seed evidence?
+3. Click **Who changed their mind most?**, then follow its rationale and cited peers in **Information flow**.
+4. Replay the three rounds, select a seed to follow its readers, and compare the no-peer control.
+5. Run the Cypher recipes below the visual graph to inspect the scorecard and highlight returned IDs.
 
 These three scenarios are explicitly synthetic. They demonstrate working graph computation and reproducibility, not real forecast performance. The browser rebuilds exported graph projections; it does not parse the native `.rl` binary.
+
+The [visual graph guide](docs/GRAPH_EXPLORER.md) explains the perspectives, node inspection, search, replay, zoom and SVG export. Solid arrows show recorded citation flow. Dashed links show calculated forecast similarity; they are never presented as conversations or saved as evidence. This custom Relate explorer takes inspiration from Neo4j Bloom's interaction style.
 
 ## Pipeline
 
@@ -206,6 +208,7 @@ Herding lift is final swarm minus no-peer control. A flip crosses 0.5 between co
 .venv\Scripts\python -m pytest -q
 .venv\Scripts\python scripts/acceptance.py
 npm ci
+npm test
 npm run build
 .venv\Scripts\python scripts/build_static.py
 ```

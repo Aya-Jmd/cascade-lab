@@ -38,6 +38,7 @@ jobs:
       - name: Build dashboard and standalone WASM demo
         run: |
           npm ci
+          npm test
           npm run build
           python scripts/build_static.py
       - name: Published cartridges and proofs stay unchanged

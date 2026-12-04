@@ -6,7 +6,7 @@ Use claims supported by the completed gates. Record your own screen and narratio
 
 12–30 s: Show market reference, independent control, swarm and herding contrast. Explain that ten matched persona slots see the same frozen evidence; the control never sees peer reasons. Three networked rounds each see only earlier-round decisions.
 
-30–52 s: Click a sentiment node; inspect its probability and rationale. Ask which viral rumour reached the sentiment personas. Run the trace. “Relate retrieves seed evidence with lexical vectors and follows the stored influence paths. The highlighted IDs come from the graph.”
+30–52 s: Open Agreement map, then click “Who changed their mind most?” Read its before/after probability and rationale. Switch to Information flow and select the shared seed. “Dashed lines mean similar forecasts. Solid arrows follow recorded citations through Relate. These AIs can agree while repeating the same seed.” Replay the rounds to show the change.
 
 52–65 s: Switch to durable consensus and then polarised stalemate. Explain why one average can hide distinct archetypes. These are illustrative mechanisms, not evidence of profitable trading.
 

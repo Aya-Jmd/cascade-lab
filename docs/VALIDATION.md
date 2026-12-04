@@ -4,6 +4,10 @@ Checked 4 December 2026 on Windows, Python 3.11.5, Relate 1.5.0, Neo4j driver 6.
 
 ## Local tests and reproducibility
 
+The AI discussion explorer adds **9 JavaScript graph tests** (`npm test`) for citation boundaries, agreement thresholds, control isolation, temporal replay, seed-path deduplication, downstream propagation, same-persona probability changes and deterministic layouts across all three fixtures. The same command runs in the Windows/Linux CI workflow.
+
+Browser verification covered agreement and flow views, node rationale/citation drilldown, a 20 pp previous-round change, control isolation, search, round replay, zoom, expansion and seed propagation. The synthetic seed-2 focus revealed 13 nodes: one seed and four readers in each of three rounds. A local WASM edit changed the Narrator's displayed probability from 88% to 77%; switching cartridges restored the sandbox. The graph is therefore read from the running database and refreshed after workbench queries. No browser console errors were observed. A 390-pixel viewport check found equal document and viewport widths (375 CSS pixels), with no horizontal page overflow; the temporary viewport override was reset. The local dashboard also loaded the existing genuine Antinuous run. These checks establish interface behavior, not forecast accuracy.
+
 With CASCADE_RELATE_EXE set to the official signed Windows CLI: **92 tests passed**. This includes graph arithmetic, strict schema/source/citation boundaries, control isolation, round scheduling, provider result parsing, actual-model provenance, distinct persona requests, cached-result reuse, OAuth PKCE/state validation, failed-write atomicity, job recovery, outcome conflicts, and timestamp key/digest/signature verification.
 
 **25 HTTP/offline acceptance checks passed** under an audit hook rejecting non-loopback outbound sockets. They cover the three synthetic replay stores, graph/proof reads, nonempty traces, tampering, origin/session-token rejection, and refusal of all external operations in replay mode. The report is docs/acceptance-target.json.
