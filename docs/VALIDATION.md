@@ -4,9 +4,9 @@ Checked 4 December 2026 on Windows, Python 3.11.5, Relate 1.5.0, Neo4j driver 6.
 
 ## Local tests and reproducibility
 
-With CASCADE_RELATE_EXE set to the official signed Windows CLI: **37 tests passed**. This includes graph arithmetic, strict schema/source/citation boundaries, control isolation, round scheduling, provider result parsing, actual-model provenance, distinct persona requests, cached-result reuse, OAuth PKCE/state validation, failed-write atomicity, job recovery, outcome conflicts, and timestamp key/digest/signature verification.
+With CASCADE_RELATE_EXE set to the official signed Windows CLI: **39 tests passed**. This includes graph arithmetic, strict schema/source/citation boundaries, control isolation, round scheduling, provider result parsing, actual-model provenance, distinct persona requests, cached-result reuse, OAuth PKCE/state validation, failed-write atomicity, job recovery, outcome conflicts, and timestamp key/digest/signature verification.
 
-**22 HTTP/offline acceptance checks passed** under an audit hook rejecting non-loopback outbound sockets. They cover the three synthetic replay stores, graph/proof reads, nonempty traces, tampering, origin/session-token rejection, and refusal of all external operations in replay mode. The report is docs/acceptance-target.json.
+**23 HTTP/offline acceptance checks passed** under an audit hook rejecting non-loopback outbound sockets. They cover the three synthetic replay stores, graph/proof reads, nonempty traces, tampering, origin/session-token rejection, and refusal of all external operations in replay mode. The report is docs/acceptance-target.json.
 
 A fresh source copy and virtual environment installed all pinned dependencies using --no-index and local wheels, then passed the earlier 17-check acceptance suite under the same outbound guard. That report is docs/clean-replay.json. Package installation normally requires network access; installed playback does not.
 
@@ -57,5 +57,7 @@ The browser-only Relate worker returned ten control and thirty networked decisio
 
 ## Remaining evidence limits
 
-G2 remains open: no prospective resolved-market evaluation set or reliable model–persona ranking has been established. Synthetic Brier tables test arithmetic only. No profitable-trading claim, social communication, trade, payment, subscription upgrade, GPU job or Devpost submission has been made. The user authorized GitHub publication on 4 December; repository/demo publishing and verification are in progress.
+G2 remains open: no prospective resolved-market evaluation set or reliable model–persona ranking has been established. Synthetic Brier tables test arithmetic only. No profitable-trading claim, social communication, trade, payment, subscription upgrade, GPU job or Devpost submission has been made. The public repository is https://github.com/Aya-Jmd/cascade-lab with topic relate. The working account-free demo at https://aya-jmd.github.io/cascade-lab/ was verified in the browser: real WASM returned seed reach4/3/3 and control peer links0. GitHub Pages reports built. Initial Linux and Windows CI jobs passed (36 tests passed and one optional native test skipped on each); subsequent results are available in Actions.
 The shared evidence audit was added with four independent graph checks: all three cartridges match a separate edge walk, and an isolated missing/inherited-path case passes. The HTTP suite checks audit fields on all three replays. It reports unique decision/seed reach and shared-seed pairs, never independent-source counts.
+
+Relate embedded read_only=True is now used for HTTP analysis/trace/verify, MCP inspection, calibration reads, CLI verification and browser-projection export. Two additional tests confirm byte preservation, actual engine-level write refusal and no creation of a missing store. HTTP/MCP acceptance checks the exact cartridge bytes before and after inspection. The native CLI query command remains a trusted local editor; resolution/persistence retain their intentional writes.

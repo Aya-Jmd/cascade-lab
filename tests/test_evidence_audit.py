@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 @pytest.mark.parametrize('scenario', ['viral-fakeout', 'durable-consensus', 'polarised-stalemate'])
 def test_evidence_footprint_matches_independent_edge_walk(scenario):
-    graph = Graph(ROOT / 'artifacts' / scenario / 'run.rl')
+    graph = Graph(ROOT / 'artifacts' / scenario / 'run.rl', read_only=True)
     try:
         network = graph.network()
         audit = graph.evidence_audit()

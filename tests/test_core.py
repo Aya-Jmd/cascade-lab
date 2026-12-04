@@ -25,7 +25,7 @@ def test_all_persistent_cartridges_and_metrics():
     expected = {"viral-fakeout": "FRAGILE CASCADE", "durable-consensus": "CROSS-TYPE CONSENSUS", "polarised-stalemate": "POLARISED STALEMATE"}
     for name, verdict in expected.items():
         path = ROOT / "artifacts" / name
-        g = Graph(path / "run.rl")
+        g = Graph(path / "run.rl", read_only=True)
         try:
             network = g.network()
             assert len(network["nodes"]) == 40
@@ -133,7 +133,7 @@ def test_canonicalization_is_order_independent():
 
 
 def test_forensics_filters_actual_flips_and_preserves_intermediate_path_ids():
-    graph=Graph(ROOT/'artifacts/viral-fakeout/run.rl')
+    graph=Graph(ROOT/'artifacts/viral-fakeout/run.rl', read_only=True)
     try:
         flips=graph.trace('Which sentiment personas flipped in round 2?')
         assert {r['decision'] for r in flips['chains']}=={'networked-r2-p05','networked-r2-p06','networked-r2-p07'}

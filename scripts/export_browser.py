@@ -9,7 +9,7 @@ from cascade.graph import Graph
 
 for path in sorted((ROOT/'artifacts').iterdir()):
     if not (path/'run.rl').exists():continue
-    graph=Graph(path/'run.rl')
+    graph=Graph(path/'run.rl',read_only=True)
     try:
         value={'id':path.name,'provenance':'synthetic-fixture','graph':graph.network(),'predictions':graph.export()}
     finally:graph.close()

@@ -61,7 +61,7 @@ class Application:
 
     def with_graph(self, run_id, fn):
         with self.graph_lock:
-            graph = Graph(self.directory(run_id) / "run.rl")
+            graph = Graph(self.directory(run_id) / "run.rl", read_only=True)
             try:
                 return fn(graph)
             finally:

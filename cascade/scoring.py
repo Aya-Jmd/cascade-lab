@@ -29,7 +29,7 @@ def resolve(directory):
 def calibration(directories):
     groups={};markets=[];unverified=[]
     for path in map(Path,directories):
-        graph=Graph(path/'run.rl')
+        graph=Graph(path/'run.rl',read_only=True)
         try:
             export=graph.export()
             proof=verify(path,graph_predictions=export)

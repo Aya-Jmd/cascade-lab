@@ -40,3 +40,5 @@ jobs:
           npm ci
           npm run build
           python scripts/build_static.py
+      - name: Published cartridges and proofs stay unchanged
+        run: git diff --exit-code -- artifacts evidence

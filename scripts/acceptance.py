@@ -24,6 +24,7 @@ def main():
     with socket.socket() as sock:
         sock.bind(('127.0.0.1',0)); port=sock.getsockname()[1]
     url=f'http://127.0.0.1:{port}'
+    cartridges={p:p.read_bytes() for p in (ROOT/'artifacts').rglob('*.rl')}
     process=subprocess.Popen([sys.executable,str(ROOT/'scripts/offline_guard.py'),'--port',str(port)],cwd=ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
     results=[]
     def check(name,condition):
@@ -63,6 +64,7 @@ def main():
         mcp=subprocess.run([sys.executable,'-m','cascade.cli','mcp',str(ROOT/'artifacts/viral-fakeout')],input=json.dumps(request)+'\n',capture_output=True,text=True,cwd=ROOT,timeout=10)
         answer=json.loads(mcp.stdout)
         check('read-only MCP stdio returns chain',mcp.returncode==0 and 'seed-' in answer['result']['content'][0]['text'])
+        check('HTTP inspection and MCP preserve cartridge bytes',all(p.read_bytes()==original for p,original in cartridges.items()))
         files={str(f.relative_to(ROOT)):hashlib.sha256(f.read_bytes()).hexdigest() for f in (ROOT/'artifacts').rglob('*') if f.is_file()}
         report={'checked_at_utc':__import__('datetime').datetime.now(__import__('datetime').timezone.utc).isoformat(),'python':sys.version.split()[0],'checks':results,'artifacts_sha256':files,'network_policy':'replay network endpoints denied before dispatch','live_antinuous':'not exercised by this offline test; see separate live evidence','public_timestamp':'not exercised on the three synthetic fixtures; see signed live evidence'}
         args.out.parent.mkdir(parents=True,exist_ok=True)

@@ -33,7 +33,7 @@ The core graph relationships are DECIDED, IN_ROUND, ABOUT, INFLUENCED_BY, SEEDED
 - Three contrasting synthetic cartridges reproduce graph exploration without accounts.
 - Tampering fails signature, hash and graph comparisons; the original restores them.
 - A real public hash-only timestamp is independently verified against the pinned Rekor key.
-- Thirty-seven tests and twenty-two offline acceptance checks pass.
+- Thirty-nine tests and twenty-three offline acceptance checks pass.
 
 ## Limits and next steps
 
@@ -47,4 +47,4 @@ Relate, Antinuous, Polymarket public APIs, React, Vite, Lucide, Neo4j Python dri
 
 ## Final fields to confirm
 
-Repository/demo URLs after publication, registered team members, eligibility and final Devpost submission. No form has been submitted and no social message has been sent.
+Repository: https://github.com/Aya-Jmd/cascade-lab. Working demo: https://aya-jmd.github.io/cascade-lab/. Confirm registered team members, eligibility and final Devpost submission. No form has been submitted and no social message has been sent.

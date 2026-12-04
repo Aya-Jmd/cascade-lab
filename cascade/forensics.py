@@ -11,7 +11,7 @@ TOOLS = [
 
 
 def run_stdio(directory):
-    graph = Graph(directory / "run.rl")
+    graph = Graph(directory / "run.rl", read_only=True)
     try:
         for line in sys.stdin:
             request = None

@@ -12,20 +12,22 @@ from .models import PERSONAS, embedding
 class Graph:
     """One graph owner: embedded by default; Bolt writes + HTTP reads in server mode."""
 
-    def __init__(self, path=None, *, bolt=None, http=None, auth=None):
+    def __init__(self, path=None, *, bolt=None, http=None, auth=None, read_only=False):
         self.connection = None
         self.driver = None
         self.http = http
         self.auth = auth
         if bolt:
+            if read_only:
+                raise ValueError('Read-only cartridge inspection uses embedded Relate')
             from neo4j import GraphDatabase
             self.driver = GraphDatabase.driver(bolt, auth=auth)
             self.driver.verify_connectivity()
         else:
             import relate
-            if path != ":memory:":
+            if path != ":memory:" and not read_only:
                 Path(path).parent.mkdir(parents=True, exist_ok=True)
-            self.connection = relate.connect(str(path))
+            self.connection = relate.connect(str(path), read_only=read_only)
             self.connection.autocommit = True
 
     def query(self, statement, parameters=None, *, write=False):

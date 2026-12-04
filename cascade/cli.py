@@ -51,7 +51,7 @@ def main():
         from .graph import Graph
         from .proof import verify
         if (args.run/'run.rl').exists():
-            graph = Graph(args.run / "run.rl")
+            graph = Graph(args.run / "run.rl", read_only=True)
             try:
                 result = verify(args.run, graph_predictions=graph.export(), trusted_key=args.trusted_key)
             finally:

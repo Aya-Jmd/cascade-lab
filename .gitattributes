@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.rl binary
+*.wasm binary
+# Prediction signatures cover exact bytes; never rewrite their line endings.
+**/predictions.json -text

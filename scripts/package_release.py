@@ -6,7 +6,7 @@ from pathlib import Path
 import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
-FILES=['README.md','LICENSE','THIRD_PARTY_NOTICES.md','pyproject.toml','package.json','package-lock.json','vite.config.js','requirements.txt','requirements-dev.txt','requirements-lock.txt','start.ps1','.gitignore']
+FILES=['README.md','LICENSE','THIRD_PARTY_NOTICES.md','pyproject.toml','package.json','package-lock.json','vite.config.js','requirements.txt','requirements-dev.txt','requirements-lock.txt','start.ps1','.gitignore','.gitattributes']
 FOLDERS=['cascade','ui','queries','scripts','tests','artifacts','docs','evidence','.github']
 EXCLUDED={'install_target.py','sync_target.py','relate-wasm-api.md','SOURCE_MANIFEST.json'}
 

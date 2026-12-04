@@ -17,11 +17,11 @@ Verified 4 December 2026. Implemented code, exercised integrations and prospecti
 | Independent timestamp | PASS, bounded claim | Hash-only Rekor entry read back; pinned-key signed timestamp and inclusion hashes verified; checkpoint signature not claimed |
 | Outcome scoring | IMPLEMENTED + tested | Conflicting outcomes rejected; Brier arithmetic checked; current live market remains unresolved |
 | Checkpoint/recovery | IMPLEMENTED + tested | One active job; frozen snapshot/progress persisted; completed persona results cached; renewed sign-in can resume |
-| Offline replay | PASS | Fresh no-index installation, three labelled synthetic stores, outbound-socket guard, 22 acceptance checks |
+| Offline replay | PASS | Fresh no-index installation, three labelled synthetic stores, outbound-socket guard, 23 acceptance checks |
 | WASM inspector | PASS | Real Relate worker returns native-matching means, multi-hop paths and zero control peer links |
 | Live dashboard | PASS | Genuine run shown; public timestamp verified; byte mismatch and original restoration verified in browser |
-| Public repository + relate topic | AUTHORIZED | User authorized Aya-Jmd publication; final push/verification in progress |
-| Public demo | PREPARED | Static browser-only inspector built under docs/; hosting verification pending publication |
+| Public repository + relate topic | PASS | https://github.com/Aya-Jmd/cascade-lab is public with topic relate |
+| Public demo | PASS | https://aya-jmd.github.io/cascade-lab/; deployed WASM seed-reach and control-isolation queries verified |
 | Devpost entry | OPEN | Draft text available; team details and final submission require user review |
 
 The recorded market run is an integration demonstration with uncalibrated models. Separate model calls share a model family; they do not constitute independent real-world evidence sources. A log timestamp does not establish predictive accuracy or the true time of an underlying event.
