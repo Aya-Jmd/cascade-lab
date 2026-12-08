@@ -33,7 +33,7 @@ The core graph relationships are DECIDED, IN_ROUND, ABOUT, INFLUENCED_BY, SEEDED
 - Three contrasting synthetic cartridges reproduce graph exploration without accounts.
 - Tampering fails signature, hash and graph comparisons; the original restores them.
 - A real public hash-only timestamp is independently verified against the pinned Rekor key.
-- 138 Python tests (137 unit/integration + 1 native Relate transport), 10 JS graph tests, and 31 offline acceptance checks pass.
+- `141` Python tests (`140` unit/integration + `1` native Relate transport), `11` JS graph tests, and `31` offline acceptance checks pass.
 
 ## Limits and next steps
 

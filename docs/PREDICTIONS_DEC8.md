@@ -2,7 +2,7 @@
 
 Sanitized record of the **20 open binary Polymarket forecasts** generated via SandBase + multi-source intelligence feeds + Relate 1.5.0 for contracts ending between `2026-12-08 16:00` and `2026-12-09 16:00` (`Europe/Paris`).
 
-> **Epistemic notice:** All 20 markets were open at forecast capture and remain unsettled at documentation time. Build gate **G2** (prospective calibrated accuracy) stays **OPEN** until official resolutions are checked via `predictions-check`. Raw provider caches, local keys, and private `.rl` cartridges stay gitignored under `PREDICTIONS/` and `data/`.
+> **Epistemic notice:** All 20 markets were open at forecast capture (`2026-12-08T11:26Z`–`12:18Z`). As of `2026-12-08T18:11:25Z`, **2/20** Bitcoin contracts (`17:00Z` window) have officially settled via `predictions-check --source gamma` and **18/20** remain pending. Build gate **G2** (prospective calibrated accuracy) stays **OPEN**: this batch was sealed locally with Ed25519 (no Rekor receipt) and 2 same-day BTC contracts are descriptive early data, not a statistically powered evaluation. Raw provider caches, local keys, and private `.rl` cartridges stay gitignored under `PREDICTIONS/` and `data/`.
 
 ## Architecture & Anti-Flat-Prediction Design
 
@@ -59,5 +59,18 @@ To eliminate the homogeneous "flat prediction" echo effect (where one model at f
 ## Relate Graph Logic (`run.rl` & `audit.rl`)
 Every completed market stores its full epistemic graph inside `run.rl` (`Market`, `Persona` with `reasoning_pattern`, `SocialPost`, `Source`, `Round`, `Decision`, `Judge`) connected via `DECIDED`, `IN_ROUND`, `ABOUT`, `SEEDED_BY`, `INFLUENCED_BY`, `CITES`, `WEIGHED`, and (once settled) `RESOLVED_AS`.
 The interactive **Prediction logic** view in Cascade Lab (`ui/src/DiscussionGraph.jsx`) and batch **Relate Graph (`audit.rl`)** panel (`ui/src/PredictionBatch.jsx`) render these relationships directly from read-only Cypher queries.
+
+## Early Official Outcome Check (`2026-12-08T18:11:25Z`)
+Checked via `.venv\Scripts\python -m cascade.cli predictions-check 2026-12-08_1600-to-2026-12-09_1600 --source gamma` (read-only Polymarket Gamma API fallback after SandBase reached its `100/100` daily data cap):
+- **Settled so far:** `2 / 20` (`18` pending official resolution)
+- **Judge hits:** `2 / 2` (`100%` vs `1 / 2` for frozen market `>= 0.5`)
+- **Descriptive mean Brier (`n = 2` same-day BTC contracts):** Judge `0.0900` · SWARM R3 `0.0849` · Control `0.1065` · Frozen Market `0.2445`
+
+| Market (`slug`) | Outcome (`y`) | Frozen Market (`p_yes`) | Control / R3 Mean | SWARM Judge (`call`) | Judge Brier vs Market Brier |
+|---|---:|---:|---:|---|---:|
+| `bitcoin-above-50k-on-december-8-2026` | `0` (`NO`) | `7.7%` | `15.5%` / `9.1%` | **NO `6.0%`** (correct) | `0.0036` vs `0.0059` |
+| `btc-updown-1d-1796662800` | `0` (`NO` / `Down`) | `69.5%` | `43.5%` / `40.2%` | **NO `42.0%`** (contrarian flip correct) | `0.1764` vs `0.4830` |
+
+*Caveat:* Both settled contracts belong to the December 8 `17:00Z` Bitcoin window, and this batch uses `--local-only` Ed25519 sealing rather than Rekor public timestamps. Re-run `predictions-check` once the remaining 18 contracts settle (`2026-12-08T17:45Z`–`2026-12-09T12:00Z`).
 
 See [live-batch-validation.json](live-batch-validation.json) for machine-readable per-market metadata and Ed25519 prediction digests.

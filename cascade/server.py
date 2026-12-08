@@ -102,6 +102,22 @@ class Application:
     def connected(self):
         return bool(os.environ.get("ANTINUOUS_ACCESS_TOKEN") or (self.identity.token and time.time()<self.identity.expires_at-10))
 
+    def swarm_roster(self):
+        from .sandbase_provider import DEFAULT_SWARM_ROSTER
+        path = self.root / 'data/swarm-roster.json'
+        if path.exists():
+            try:
+                value = json.loads(path.read_text(encoding='utf-8'))
+                if isinstance(value, dict) and isinstance(value.get('model_roster'), dict):
+                    return {
+                        'persona_default': str(value.get('persona_default') or DEFAULT_SWARM_ROSTER['persona_default']),
+                        'judge': str(value.get('judge') or DEFAULT_SWARM_ROSTER['judge']),
+                        'model_roster': {str(k): str(v) for k, v in value['model_roster'].items() if str(v).strip()},
+                    }
+            except (ValueError, OSError):
+                pass
+        return DEFAULT_SWARM_ROSTER
+
     def snapshot(self, slug, rumour='', *, include_comments=False, include_x=False, include_news=False, include_web=False, x_query=None):
         if self.sandbase:
             return self.sandbase.snapshot(slug, rumour, include_x=include_x, x_query=x_query, include_news=include_news, include_web=include_web, include_comments=include_comments, include_market_dynamics=True)
@@ -295,6 +311,7 @@ def serve(root, *, host="127.0.0.1", port=5173, replay=False):
                         "active_provider": app.active_provider,
                         "sandbase": app.sandbase.status() if app.sandbase else {"configured": False},
                         "sandbase_models": {"persona": app.sandbase_model, "judge": app.sandbase_judge_model},
+                        "default_swarm_roster": app.swarm_roster(),
                         "runs": app.runs(),
                         "jobs": list(app.jobs.values()),
                         "models": {"persona": app.model, "judge": app.judge_model},
@@ -449,10 +466,15 @@ def serve(root, *, host="127.0.0.1", port=5173, replay=False):
                     return self.send(200,{'state':'cancellation-requested'})
                 if path == '/api/prediction-batches/check':
                     from .prediction_batch import check_results
-                    if not app.sandbase:raise ValueError('Connecter SandBase avant la vérification')
+                    source = str(data.get('source') or 'auto')
+                    if source not in {'auto', 'gamma', 'sandbase'}:
+                        raise ValueError('Source de résolution invalide')
+                    if source == 'sandbase' and not app.sandbase:
+                        raise ValueError('Connecter SandBase avant la vérification')
                     if app.batch_runner.thread and app.batch_runner.thread.is_alive():raise ValueError('Attendre la fin du lot')
                     return self.send(200, check_results(
-                        app.root, data['date'], client=app.sandbase,
+                        app.root, data['date'], client=None if source == 'gamma' else app.sandbase,
+                        source=source,
                         require_public_timestamp=bool(data.get('require_public_timestamp', False)),
                     ))
                 if path == "/api/connect/start":

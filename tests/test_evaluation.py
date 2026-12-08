@@ -140,3 +140,53 @@ def test_loaded_records_bind_baselines_and_review_to_captured_files(tmp_path,cas
         (directory/'evidence.txt').write_text('captured primary-source response')
         (directory/'event-review.json').write_text(json.dumps({'evidence_file':'../outside.txt' if case=='evidence_escape' else 'evidence.txt','evidence_sha256':'0'*64}))
     with pytest.raises(ValueError,match='fingerprint|inside the run directory'):read_record(directory)
+
+
+def test_model_roster_protocol_verifies_per_persona_models_and_rejects_drift():
+    from cascade.models import PERSONAS
+    roster = {'p01': 'vendor-a/m1', 'p02': 'vendor-b/m2', 'contrarian': 'vendor-c/m3'}
+    spec = {**protocol(), 'persona_model': 'vendor-d/default', 'judge_model': 'vendor-j/judge', 'model_roster': roster}
+    validate_protocol(spec)
+    from cascade.engine import effective_model_for
+    persona_models = {p['id']: [effective_model_for(p, spec['persona_model'], roster)] for p in PERSONAS}
+    rec = {
+        **record(),
+        'models': sorted({m[0] for m in persona_models.values()}),
+        'persona_models': persona_models,
+        'judge_model': 'vendor-j/judge',
+    }
+    assert eligibility(spec, rec, instant('2026-12-04T00:30:00Z')) is None
+    drifted = copy.deepcopy(rec)
+    drifted['persona_models']['p02'] = ['vendor-d/default']
+    assert eligibility(spec, drifted, instant('2026-12-04T00:30:00Z')) == 'runtime model configuration differs from the protocol'
+    with pytest.raises(ValueError, match='model_roster'):
+        validate_protocol({**spec, 'model_roster': {'unknown-role': 'x'}})
+    with pytest.raises(ValueError, match='model_roster'):
+        validate_protocol({**spec, 'model_roster': {'p01': ''}})
+
+
+def test_read_record_extracts_per_persona_models_for_roster_check(tmp_path):
+    from cascade.engine import effective_model_for, persist_run
+    from cascade.models import PERSONAS
+    source = Path(__file__).resolve().parents[1] / 'artifacts/viral-fakeout'
+    snapshot = json.loads((source / 'snapshot.json').read_text())
+    snapshot.pop('outcome', None)
+    snapshot['provenance'] = 'polymarket-public-api'
+    snapshot['market']['slug'] = 'market-a'
+    snapshot['snapshot_at'] = '2026-12-04T01:00:00Z'
+    from cascade.models import fingerprint
+    snapshot['snapshot_sha256'] = fingerprint({k: v for k, v in snapshot.items() if k != 'snapshot_sha256'})
+    decisions = json.loads((source / 'decisions.json').read_text())
+    roster = {'p01': 'vendor-a/m1', 'contrarian': 'vendor-c/m3'}
+    rows = []
+    for d in decisions['decisions']:
+        assigned = effective_model_for({'id': d['persona'], 'archetype': d['archetype']}, 'vendor-d/default', roster)
+        rows.append({**d, 'model': assigned, 'requested_model': assigned, 'runtime_model_verified': True})
+    judge = {**decisions['judge'], 'model': 'vendor-j/judge', 'requested_model': 'vendor-j/judge', 'runtime_model_verified': True}
+    run_dir = persist_run(tmp_path / 'run-roster', snapshot, rows, judge, run_id='run-roster', provenance='sandbase-live-uncalibrated', raw={})
+    loaded = read_record(run_dir)
+    assert loaded['persona_models']['p01'] == ['vendor-a/m1']
+    assert loaded['persona_models']['p02'] == ['vendor-d/default']
+    assert loaded['persona_models']['p08'] == ['vendor-c/m3']
+    assert loaded['judge_model'] == 'vendor-j/judge'
+    assert loaded['runtime_models_verified'] is True

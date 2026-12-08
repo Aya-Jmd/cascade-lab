@@ -686,8 +686,12 @@ class BatchRunner:
         return state
 
 
-def check_results(root, day, *, client=None, require_public_timestamp=True):
+def check_results(root, day, *, client=None, source='auto', require_public_timestamp=True):
     from .scoring import resolve
+    if source not in {'auto', 'gamma', 'sandbase'}:
+        raise ValueError('Source de résolution invalide (auto, gamma ou sandbase)')
+    if source == 'sandbase' and client is None:
+        raise ValueError('Connecter SandBase avant la vérification')
     root=Path(root);validate_batch_id(day);parent=root/'PREDICTIONS'/day
     state=json.loads((parent/'batch.json').read_text(encoding='utf-8'))
     validate_batch(parent,state)
@@ -708,26 +712,38 @@ def check_results(root, day, *, client=None, require_public_timestamp=True):
             if require_public_timestamp and (not proof['public_timestamp_verified'] or proof['timestamp']['integrated_time']>=instant(item['endDate'])):
                 raise ValueError('Intégrité ou date indépendante invalide')
             forecast=dossier(folder)
-            if not verify(folder/'forecast')['valid'] or forecast['forecast_sha256']!=proof['sha256']:raise ValueError('Dossier incohérent avec la prévision scellée')
-            result=resolve(folder,client=client)
+            if not verify(folder/'forecast')['valid'] or forecast['forecast_sha256']!=proof['sha256'] or forecast['market_slug']!=item['slug']:raise ValueError('Dossier incohérent avec la prévision scellée')
+            if (folder/'outcome.json').exists() or source == 'gamma':
+                use_client = None
+            elif source == 'sandbase':
+                use_client = client
+            else:
+                use_client = client if (client is not None and client.status().get('remaining_local_calls', 0) > 0) else None
+            result=resolve(folder,client=use_client)
             if not result['resolved']:
-                rows.append({'slug':item['slug'],'status':'pending-official-resolution','public_timestamp_verified':proof['public_timestamp_verified']});continue
+                rows.append({'slug':item['slug'],'question':item.get('question',''),'status':'pending-official-resolution','public_timestamp_verified':proof['public_timestamp_verified'],'resolution_source':'SandBase' if use_client else 'Polymarket Gamma'});continue
             y=result['y'];p=forecast['judge']['p_yes'];market=forecast['market_p_yes']
-            row={'slug':item['slug'],'status':'resolved','y':y,'prediction':forecast['judge']['choice'],'p_yes':p,
-                 'correct':(p>=.5)==bool(y),'brier':(p-y)**2,'market_brier':(market-y)**2,'event_id':item['event_id'],
+            ctrl=forecast['cohorts']['control']['mean_p_yes'];swarm=forecast['cohorts']['final']['mean_p_yes']
+            row={'slug':item['slug'],'question':item.get('question',''),'status':'resolved','y':y,'prediction':forecast['judge']['choice'],'p_yes':p,
+                 'market_p_yes':market,'control_p_yes':ctrl,'swarm_p_yes':swarm,
+                 'correct':(p>=.5)==bool(y),'brier':(p-y)**2,'market_brier':(market-y)**2,
+                 'control_brier':(ctrl-y)**2,'swarm_brier':(swarm-y)**2,'event_id':item['event_id'],
                  'forecast_sha256':proof['sha256'],'public_timestamp_verified':proof['public_timestamp_verified'],
-                 'timestamp_url':(proof.get('timestamp') or {}).get('url','')}
+                 'timestamp_url':(proof.get('timestamp') or {}).get('url',''),
+                 'resolution_source':'SandBase' if use_client else 'Polymarket Gamma'}
             rows.append(row)
             audit=Graph(parent/'audit.rl')
             try:
                 audit.query('MATCH (f:Forecast {id:$id}) MERGE (o:ObservedOutcome {id:$id}) SET o.y=$y,o.checked_at=$checked MERGE (f)-[:SCORED_AGAINST]->(o)',{'id':item['slug'],'y':y,'checked':now()},write=True)
             finally:audit.close()
-        except (ValueError,KeyError,OSError,RuntimeError) as error:rows.append({'slug':item['slug'],'status':'verification-failed','reason':str(error)})
+        except (ValueError,KeyError,OSError,RuntimeError) as error:rows.append({'slug':item['slug'],'question':item.get('question',''),'status':'verification-failed','reason':str(error)})
     resolved=[r for r in rows if r['status']=='resolved']
-    report={'schema_version':1,'checked_at':now(),'batch_id':day,'date_paris':state.get('target_date_paris',day),'planned':len(state['markets']),'resolved':len(resolved),
+    report={'schema_version':1,'checked_at':now(),'batch_id':day,'date_paris':state.get('target_date_paris',day),'resolution_source_mode':source,'planned':len(state['markets']),'resolved':len(resolved),
             'correct':sum(r['correct'] for r in resolved),'hit_rate':sum(r['correct'] for r in resolved)/len(resolved) if resolved else None,
             'mean_brier':sum(r['brier'] for r in resolved)/len(resolved) if resolved else None,
-            'mean_market_brier':sum(r['market_brier'] for r in resolved)/len(resolved) if resolved else None,'rows':rows,
+            'mean_market_brier':sum(r['market_brier'] for r in resolved)/len(resolved) if resolved else None,
+            'mean_control_brier':sum(r['control_brier'] for r in resolved)/len(resolved) if resolved else None,
+            'mean_swarm_brier':sum(r['swarm_brier'] for r in resolved)/len(resolved) if resolved else None,'rows':rows,
             'limitations':['Évaluation descriptive. Les marchés d’un même événement ne sont pas indépendants.',
                            'Une date de clôture et un horodatage ne prouvent pas le moment réel où le résultat est devenu connu.',
                            'Le score prospectif strict exige aussi une revue de la source primaire et du moment du résultat.',

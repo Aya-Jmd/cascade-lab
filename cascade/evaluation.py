@@ -12,8 +12,9 @@ import tempfile
 import shutil
 from urllib.parse import urlparse
 
+from .engine import effective_model_for
 from .graph import Graph
-from .models import canonical, fingerprint, now, numeric, slug_from_input
+from .models import ARCHETYPES, PERSONAS, canonical, fingerprint, now, numeric, slug_from_input
 from .proof import seal, verify
 
 FORECASTS = ('market', 'control', 'swarm', 'judge', 'market_blend')
@@ -37,6 +38,11 @@ def validate_protocol(value):
         raise ValueError('minimum_events must be an integer of at least two')
     if not value.get('persona_model') or not value.get('judge_model'):
         raise ValueError('Freeze exact runtime model IDs in the protocol')
+    roster = value.get('model_roster')
+    if roster is not None:
+        valid_keys = {p['id'] for p in PERSONAS} | set(ARCHETYPES)
+        if not isinstance(roster, dict) or not roster or any(k not in valid_keys or not isinstance(v, str) or not v.strip() for k, v in roster.items()):
+            raise ValueError('model_roster must map valid persona IDs or archetypes to non-empty model IDs')
     markets = value.get('markets')
     if not isinstance(markets, list) or not markets or len(markets) > 500:
         raise ValueError('Predeclare 1..500 selected markets')
@@ -107,12 +113,14 @@ def read_record(directory):
                 raise ValueError('Timing review needs captured evidence inside the run directory')
             if hashlib.sha256(evidence.read_bytes()).hexdigest() != review.get('evidence_sha256'):
                 raise ValueError('Event timing evidence fingerprint mismatch')
-        verified_models = graph.query('MATCH (d:Decision) RETURN d.runtime_model_verified AS verified')
+        decision_models = graph.query('MATCH (d:Decision) RETURN d.persona AS persona, d.model AS model, d.runtime_model_verified AS verified')
+        persona_models = {p['id']: sorted({r['model'] for r in decision_models if r.get('persona') == p['id']}) for p in PERSONAS}
         return {'directory': str(directory), 'slug': export['market']['slug'],
                 'provenance': export['provenance'], 'snapshot_provenance': snapshot['provenance'],
                 'snapshot_at': snapshot['snapshot_at'], 'proof': proof,
-                'models': sorted({d['model'] for d in rows}), 'judge_model': export['judge']['model'],
-                'runtime_models_verified': len(verified_models) == 40 and all(r['verified'] for r in verified_models),
+                'models': sorted({d['model'] for d in rows}), 'persona_models': persona_models,
+                'judge_model': export['judge']['model'],
+                'runtime_models_verified': len(decision_models) == 40 and all(r['verified'] for r in decision_models),
                 'forecasts': {'market': snapshot['market']['yes_price'], 'control': sum(control) / 10,
                               'swarm': sum(swarm) / 10, 'judge': export['judge']['p_yes_ppm'] / 1_000_000},
                 'y': outcome[0]['y'] if outcome else None, 'timing_review': review}
@@ -131,7 +139,19 @@ def eligibility(protocol, record, registered_at):
         return 'forecast integrity or fresh graph match failed'
     if not proof.get('public_timestamp_verified'):
         return 'forecast has no verified independent timestamp'
-    if not record.get('runtime_models_verified') or record['models'] != [protocol['persona_model']] or record['judge_model'] != protocol['judge_model']:
+    roster = protocol.get('model_roster')
+    persona_models = record.get('persona_models')
+    if roster:
+        expected = {p['id']: effective_model_for(p, protocol['persona_model'], roster) for p in PERSONAS}
+        if persona_models is not None:
+            models_ok = all(persona_models.get(pid) == [expected_model] for pid, expected_model in expected.items())
+        else:
+            models_ok = sorted(set(record.get('models', []))) == sorted(set(expected.values()))
+    else:
+        models_ok = record.get('models') == [protocol['persona_model']]
+        if models_ok and persona_models is not None:
+            models_ok = all(persona_models.get(p['id']) == [protocol['persona_model']] for p in PERSONAS)
+    if not record.get('runtime_models_verified') or not models_ok or record['judge_model'] != protocol['judge_model']:
         return 'runtime model configuration differs from the protocol'
     captured = instant(record['snapshot_at'])
     logged = proof['timestamp']['integrated_time']

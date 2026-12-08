@@ -29,6 +29,22 @@ SUGGESTED_SANDBASE_MODELS = [
     'openai/gpt-6.2-sol',
     'google/gemini-4-hydrogen',
 ]
+DEFAULT_SWARM_ROSTER = {
+    'persona_default': 'deepseek/deepseek-v4.1-flash',
+    'judge': 'anthropic/claude-haiku-4.5',
+    'model_roster': {
+        'p01': 'deepseek/deepseek-v4.1-flash',
+        'p02': 'anthropic/claude-haiku-4.5',
+        'p03': 'google/gemini-3-flash-preview',
+        'p04': 'openai/gpt-4o-mini',
+        'p05': 'x-ai/grok-4.6',
+        'p06': 'deepseek/deepseek-v4.1-flash',
+        'p07': 'google/gemini-2.5-flash-lite',
+        'p08': 'moonshotai/kimi-k3',
+        'p09': 'openai/gpt-4.1-mini',
+        'p10': 'meta/llama-3.3-70b-instruct',
+    },
+}
 
 
 def parse_json_answer(text):

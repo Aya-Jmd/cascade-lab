@@ -12,14 +12,14 @@ Updated 8 December 2026. Implemented code, exercised integrations and prospectiv
 | G1: provider rows through Relate transports | PASS | Ten genuine rows written over Bolt, read through HTTP and native MCP, then reopened from probe.rl |
 | Fixed-population live orchestration | PASS | Forty separately scheduled persona requests plus one judge per run; completed on Dec 4 (`run-6bc2883aa988`) and all 20 markets on Dec 8 |
 | Model provenance | PASS | Exact runtime IDs verified per persona and judge across both Dec 4 DeepSeek/Kimi and Dec 8 7-vendor SWARM roster (`anthropic`, `deepseek`, `google`, `openai`, `x-ai`, `moonshotai`, `meta`) |
-| G2: prospective model–persona calibration | OPEN | Preregistered evaluator and Dec 8 20-market batch sealed (`docs/PREDICTIONS_DEC8.md`); official market resolutions pending, so prospective accuracy remains unverified |
+| G2: prospective model–persona calibration | OPEN | Preregistered evaluator (now supporting per-persona `model_roster` verification) and Dec 8 20-market batch sealed (`docs/PREDICTIONS_DEC8.md`); `2/20` settled (`2026-12-08T18:11Z`) and `18/20` pending; batch was locally Ed25519-sealed without Rekor receipts, so prospective accuracy remains unestablished |
 | Frozen public snapshot + comments | PASS | Gamma/CLOB capture, stable schema; five selected-market public comments fetched after explicit authorization |
 | Citation validation and graph tracing | PASS | Strict supplied-ID/source validation, independent arithmetic checks and nonempty native/WASM paths |
 | Integrity and tamper rejection | PASS | Hash, Ed25519 signature and fresh graph export agree; candidate tampering invalidates graph/hash/signature/timestamp checks |
 | Independent timestamp | PASS, bounded claim | Hash-only Rekor entry read back; pinned-key signed timestamp and inclusion hashes verified; checkpoint signature not claimed |
-| Outcome scoring | IMPLEMENTED + tested | Conflicting outcomes rejected; Brier arithmetic checked; current live market remains unresolved |
+| Outcome scoring | IMPLEMENTED + tested | Conflicting outcomes rejected; Brier arithmetic checked; `2/20` Dec 8 markets resolved & scored into `run.rl` / `audit.rl` via public Gamma fallback (`18` pending); `run-6bc2883aa988` remains unresolved |
 | Checkpoint/recovery | IMPLEMENTED + tested | One active job; atomic caches, persistent51-request cap, idempotent submission recovery, cancellation and resumption tested |
-| Offline replay | PASS | Fresh no-index installation, three labelled synthetic stores, outbound-socket guard, 25 acceptance checks |
+| Offline replay | PASS | Fresh no-index installation, three labelled synthetic stores, outbound-socket guard, 31 acceptance checks |
 | WASM inspector | PASS | Real Relate worker returns native-matching means, multi-hop paths and zero control peer links |
 | Live dashboard | PASS | Genuine run shown; public timestamp verified; byte mismatch and original restoration verified in browser |
 | Public repository + relate topic | PASS | https://github.com/Aya-Jmd/cascade-lab is public with topic relate |

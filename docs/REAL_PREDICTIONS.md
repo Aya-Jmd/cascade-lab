@@ -52,10 +52,10 @@ Les flèches du SVG vont de la source citée vers son lecteur. Elles représente
 Cliquer **Vérifier les résultats**, ou lancer depuis le projet :
 
 ```powershell
-.\.venv\Scripts\python.exe -m cascade.cli predictions-check 2026-12-08
+.\.venv\Scripts\python.exe -m cascade.cli predictions-check 2026-12-08_1600-to-2026-12-09_1600 --source auto
 ```
 
-Adapter la date au lot existant. La commande utilise la configuration SandBase locale et son plafond. Elle ne lance aucune prévision ni aucun appel Antinuous. Une fermeture seule ou un prix proche de 100 % ne suffisent pas : il faut une réponse de marché fermée, binaire et explicitement résolue. Les réponses finales sont capturées avant l'écriture des résultats dans le graphe. Les signatures et dates doivent passer avant toute évaluation.
+Adapter l'identifiant ou la date au lot existant. Avec `--source auto` (défaut dans l'interface et la CLI), la commande utilise SandBase s'il reste du quota local et bascule sinon vers l'API publique Polymarket Gamma en lecture seule (`--source gamma` pour forcer Gamma sans clé SandBase, `--source sandbase` pour exiger SandBase). Elle ne lance aucune prévision ni aucun appel Antinuous. Une fermeture seule ou un prix proche de 100 % ne suffisent pas : il faut une réponse de marché fermée, binaire et explicitement résolue. Les réponses finales sont capturées avant l'écriture des résultats dans le graphe. Les signatures et dates doivent passer avant toute évaluation.
 
 Le rapport conserve les cas sans prévision, les résolutions en attente et les erreurs de vérification. Il donne les choix corrects et le **score de Brier**, `(probabilité YES - résultat 0 ou 1)²`, dont une valeur plus petite est meilleure. Le prix du marché capturé sert de comparaison. Les réponses API et leurs condensats fournissent une trace d'observation ; ils ne sont pas une attestation signée de Polymarket.
 

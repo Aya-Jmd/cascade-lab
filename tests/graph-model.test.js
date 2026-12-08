@@ -81,3 +81,19 @@ test('prediction logic view connects market, seeds, control, rounds, judge, and 
   assert.ok(positions['market-node'] && positions['judge-node'] && positions['outcome-node']);
   assert.equal(Object.keys(positions).length, view.nodes.length);
 });
+test('multi-seed SWARM graphs lay out 16 seeds in two bounded non-overlapping columns',()=>{
+  const posts=Array.from({length:16},(_,i)=>({id:`news-${i}`,platform:i<6?'X':'News',text:`Seed ${i}`}));
+  const multi={...graph,posts,market:{id:'m',slug:'m',question:'Q?',yes_price:0.4},judge:{id:'judge',model:'haiku',p_yes:0.42,call:'NO',rationale:'r'}};
+  for(const mode of ['flow','logic']){
+    const view=scene(multi,{mode,round:3});
+    const pos=layout(view,mode,3);
+    assert.equal(Object.keys(pos).length, view.nodes.length);
+    for(const p of Object.values(pos))assert.ok(p.x>=0&&p.x<=860&&p.y>=0&&p.y<=620);
+    const seedCoords=posts.map(p=>pos[p.id]);
+    assert.equal(new Set(seedCoords.map(c=>c.x)).size,2);
+    for(let i=0;i<seedCoords.length;i++)for(let j=i+1;j<seedCoords.length;j++){
+      const dy=Math.abs(seedCoords[i].y-seedCoords[j].y), dx=Math.abs(seedCoords[i].x-seedCoords[j].x);
+      assert.ok(dx>=60 || dy>=35);
+    }
+  }
+});

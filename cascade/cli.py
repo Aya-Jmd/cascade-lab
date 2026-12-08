@@ -93,6 +93,7 @@ def main():
     batch_run.add_argument('--confirm-allowance',action='store_true',required=True)
     batch=sub.add_parser('predictions-check',help='Vérifier les résolutions du lot sans nouvelles prévisions IA')
     batch.add_argument('date')
+    batch.add_argument('--source',choices=['auto','gamma','sandbase'],default='auto',help='Source de résolution (auto utilise SandBase si disponible sinon Polymarket Gamma public)')
     batch.add_argument('--require-public-timestamp',action='store_true')
     connect=sub.add_parser('sandbase-connect',help='Configurer SandBase localement; saisie masquée de la clé')
     connect.add_argument('--free-calls',type=int,required=True)
@@ -148,8 +149,14 @@ def main():
         print(json.dumps({'id': state['id'], 'state': state['state'], 'message': state['message'], 'complete': sum(m['state'] == 'complete' for m in state['markets']), 'total': len(state['markets'])}, ensure_ascii=False, indent=2))
     elif args.command=='predictions-check':
         from .prediction_batch import check_results
-        client = _sandbase_client(args.root)
-        print(json.dumps(check_results(args.root,args.date,client=client,require_public_timestamp=args.require_public_timestamp),ensure_ascii=False,indent=2))
+        from .sandbase import stored_key
+        if args.source == 'gamma':
+            client = None
+        elif args.source == 'sandbase':
+            client = _sandbase_client(args.root)
+        else:
+            client = _sandbase_client(args.root) if stored_key(args.root) else None
+        print(json.dumps(check_results(args.root,args.date,client=client,source=args.source,require_public_timestamp=args.require_public_timestamp),ensure_ascii=False,indent=2))
     elif args.command == "web":
         from .server import serve
         serve(args.root, port=args.port, replay=args.replay)

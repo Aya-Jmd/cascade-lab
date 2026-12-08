@@ -8,7 +8,7 @@ function projection(){
  const outcomes=query('MATCH (o:Outcome) RETURN o.y AS y, o.winner AS winner, o.source AS source, o.checked_at AS checked_at LIMIT 1').rows;
  const graph={
   nodes:query('MATCH (d:Decision) RETURN d.id AS id, d.persona AS persona, d.archetype AS archetype, d.group AS cohort, d.round AS round, d.p_yes AS p_yes, d.rationale AS text, d.model AS model, d.runtime_model_verified AS runtime_model_verified ORDER BY round, id LIMIT 500').rows,
-  posts:query('MATCH (s:SocialPost) RETURN s.id AS id, s.text AS text, s.platform AS platform, s.url AS url ORDER BY id LIMIT 100').rows,
+  posts:query('MATCH (s:SocialPost) RETURN s.id AS id, s.text AS text, s.platform AS platform, s.url AS url, s.author AS author ORDER BY id LIMIT 100').rows,
   edges:query('MATCH (d:Decision)-[r:INFLUENCED_BY|SEEDED_BY]->(n) RETURN d.id AS source, n.id AS target, type(r) AS type, r.inferred AS inferred LIMIT 5000').rows,
   market:markets[0]||null,
   judge:judges[0]||null,
@@ -28,7 +28,7 @@ self.onmessage=async({data})=>{try{
    query('CREATE (:Market {id:$id, slug:$slug, question:$question, yes_price:$yes_price, end_date:$end_date})',{id:m.id||m.slug||'market',slug:m.slug||'',question:m.question||'',yes_price:Number(m.yes_price??0.5),end_date:m.end_date||''});
   }
   for(const n of data.graph.nodes)query('CREATE (:Decision {id:$id, persona:$persona, archetype:$archetype, group:$group, round:$round, p_yes:$p_yes, rationale:$text, model:$model, runtime_model_verified:$verified})',{...n,group:n.cohort,model:n.model||'',verified:n.runtime_model_verified===true});
-  for(const n of data.graph.posts)query('CREATE (:SocialPost {id:$id, text:$text, platform:$platform, url:$url})',{...n,url:n.url||''});
+  for(const n of data.graph.posts)query('CREATE (:SocialPost {id:$id, text:$text, platform:$platform, url:$url, author:$author})',{...n,url:n.url||'',author:n.author||''});
   for(const e of data.graph.edges){const type=e.type==='INFLUENCED_BY'?'INFLUENCED_BY':'SEEDED_BY';query(`MATCH (a {id:$source}), (b {id:$target}) CREATE (a)-[:${type} {inferred:false}]->(b)`,e)}
   if(data.graph.judge){
    const j=data.graph.judge;

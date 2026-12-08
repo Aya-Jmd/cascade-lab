@@ -575,5 +575,40 @@
       "forecast_sha256": "f8b00e73e2596d375a852349c73564d913db0e0659c0f99de4f64ee90e03af6d"
     }
   ],
-  "note": "Sanitized prospective batch record. Outcomes remain unsettled; prospective accuracy gate G2 remains OPEN until official resolution checks."
+  "partial_outcome_check": {
+    "checked_at": "2026-12-08T18:11:25.881442Z",
+    "resolution_source_mode": "gamma",
+    "planned": 20,
+    "resolved": 2,
+    "pending": 18,
+    "correct": 2,
+    "hit_rate": 1.0,
+    "mean_judge_brier": 0.09,
+    "mean_swarm_r3_brier": 0.084897,
+    "mean_control_brier": 0.106548,
+    "mean_market_brier": 0.244477,
+    "resolved_rows": [
+      {
+        "slug": "bitcoin-above-50k-on-december-8-2026",
+        "y": 0,
+        "judge_call": "NO",
+        "judge_p_yes": 0.06,
+        "market_p_yes": 0.077,
+        "judge_brier": 0.0036,
+        "market_brier": 0.005929,
+        "correct": true
+      },
+      {
+        "slug": "btc-updown-1d-1796662800",
+        "y": 0,
+        "judge_call": "NO",
+        "judge_p_yes": 0.42,
+        "market_p_yes": 0.695,
+        "judge_brier": 0.1764,
+        "market_brier": 0.483025,
+        "correct": true
+      }
+    ]
+  },
+  "note": "Sanitized prospective batch record. 2/20 Bitcoin contracts (17:00Z window) settled on 2026-12-08T18:11:25Z and 18/20 remain pending; batch uses local Ed25519 seals without Rekor timestamps, so prospective accuracy gate G2 remains OPEN."
 }

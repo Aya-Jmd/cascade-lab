@@ -168,22 +168,30 @@ export function insights(graph, round=3, control=false) {
 
 export function layout(view, mode, round, control=false) {
   const positions={};
+  const twoCols = (view.posts?.length || 0) > 6;
+  const seedRows = twoCols ? Math.ceil(view.posts.length / 2) : (view.posts?.length || 0);
   if (mode === 'logic') {
     if (view.extras?.some(n => n.id === 'market-node')) positions['market-node'] = {x: 68, y: 92};
     if (view.extras?.some(n => n.id === 'judge-node')) positions['judge-node'] = {x: 785, y: 270};
     if (view.extras?.some(n => n.id === 'outcome-node')) positions['outcome-node'] = {x: 785, y: 425};
     view.posts.forEach((n, i) => {
-      positions[n.id] = {x: 68, y: 185 + (i + 0.5) * 355 / Math.max(1, view.posts.length)};
+      const col = twoCols ? i % 2 : 0;
+      const row = twoCols ? Math.floor(i / 2) : i;
+      positions[n.id] = {x: twoCols ? (col === 0 ? 44 : 116) : 68, y: 185 + (row + 0.5) * (twoCols ? 365 : 355) / Math.max(1, seedRows)};
     });
     view.decisions.forEach(n => {
       const idx = Number(n.persona.slice(1)) - 1;
-      const x = n.cohort === 'control' ? 225 : 375 + (n.round - 1) * 130;
+      const x = n.cohort === 'control' ? (twoCols ? 240 : 225) : (twoCols ? 380 : 375) + (n.round - 1) * 130;
       positions[n.id] = {x, y: 95 + idx * 48};
     });
     return positions;
   }
   if(mode==='flow') {
-    view.posts.forEach((n,i)=>positions[n.id]={x:64,y:85+(i+.5)*430/Math.max(1,view.posts.length)});
+    view.posts.forEach((n,i)=>{
+      const col = twoCols ? i % 2 : 0;
+      const row = twoCols ? Math.floor(i / 2) : i;
+      positions[n.id]={x:twoCols ? (col === 0 ? 44 : 116) : 64,y:85+(row+.5)*(twoCols?440:430)/Math.max(1,seedRows)};
+    });
     view.decisions.forEach(n=>positions[n.id]={x:control?425:245+(n.round-1)*240,y:100+(Number(n.persona.slice(1))-1)*47});
   } else {
     const centers={'Leaning NO':{x:170,y:310},'Uncertain':{x:430,y:310},'Leaning YES':{x:690,y:310}};
