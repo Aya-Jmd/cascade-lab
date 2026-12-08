@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "sha256": "f8b00e73e2596d375a852349c73564d913db0e0659c0f99de4f64ee90e03af6d",
+  "signed_at": "2026-12-08T12:05:57.184882Z",
+  "public_key": "RmPEN3J+IAMZPsRwvPGYECRJ6npxAQRGi7HekwxJEk0=",
+  "signature": "RrqbiRzoKOXd/SQI2F1ziJUX3EGy1AN9s0BLBsgOkU3JtZto4a6ROhxxDGNt+RibE5HdLcl8xAqlPQAVkVKlBg==",
+  "algorithm": "Ed25519",
+  "public_timestamp": null,
+  "publication": null,
+  "timing_claim": "No independently verified public timestamp. This signature proves integrity, not pre-outcome publication."
+}

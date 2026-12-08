@@ -610,5 +610,7 @@
       }
     ]
   },
-  "note": "Sanitized prospective batch record. 2/20 Bitcoin contracts (17:00Z window) settled on 2026-12-08T18:11:25Z and 18/20 remain pending; batch uses local Ed25519 seals without Rekor timestamps, so prospective accuracy gate G2 remains OPEN."
+  "note": "Sanitized prospective batch record. All 20 proof bundles are exported in evidence/dec8-swarm-batch/ and match the pre-close SHA-256 digests committed in e7f8ad3 (2026-12-08T12:36:24Z); markets #8-#20 also hold independent Sigstore Rekor receipts (before_scheduled_end=true). 2/20 Bitcoin contracts (17:00Z window) settled on 2026-12-08T18:11:25Z and 18/20 remain pending; prospective accuracy gate G2 remains OPEN.",
+  "evidence_bundle_path": "evidence/dec8-swarm-batch",
+  "rekor_timestamped_markets": 13
 }

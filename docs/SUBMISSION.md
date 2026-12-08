@@ -32,8 +32,8 @@ The core graph relationships are DECIDED, IN_ROUND, ABOUT, INFLUENCED_BY, SEEDED
 - A full Dec 4 live experiment completed forty separate persona runs and one judge (`run-6bc2883aa988`), and a Dec 8 multi-vendor SWARM batch completed all 20 open binary contracts (`audit.rl` + `docs/PREDICTIONS_DEC8.md`) combining X/Twitter trends, public News/Newsletter RSS, Tavily search, and live CLOB books across 7 distinct AI labs (`DeepSeek`, `Anthropic`, `Google`, `OpenAI`, `xAI`, `Moonshot`, `Meta`).
 - Three contrasting synthetic cartridges reproduce graph exploration without accounts.
 - Tampering fails signature, hash and graph comparisons; the original restores them.
-- A real public hash-only timestamp is independently verified against the pinned Rekor key.
-- `141` Python tests (`140` unit/integration + `1` native Relate transport), `11` JS graph tests, and `31` offline acceptance checks pass.
+- A real Dec 4 experiment's digest has a verified public Rekor signed timestamp (`evidence/signed-live-forecast/`), and all 20 Dec 8–9 SWARM forecasts have sanitized verifiable proof bundles published under `evidence/dec8-swarm-batch/` (matching pre-close GitHub commit `e7f8ad3` at `12:36:24Z`, plus 13 independent `before_scheduled_end=true` Rekor receipts for markets #8–#20).
+- `142` Python tests (`141` unit/integration + `1` native Relate transport), `11` JS graph tests, and `31` offline acceptance checks pass.
 
 ## Limits and next steps
 

@@ -2,7 +2,7 @@
 
 Sanitized record of the **20 open binary Polymarket forecasts** generated via SandBase + multi-source intelligence feeds + Relate 1.5.0 for contracts ending between `2026-12-08 16:00` and `2026-12-09 16:00` (`Europe/Paris`).
 
-> **Epistemic notice:** All 20 markets were open at forecast capture (`2026-12-08T11:26Z`–`12:18Z`). As of `2026-12-08T18:11:25Z`, **2/20** Bitcoin contracts (`17:00Z` window) have officially settled via `predictions-check --source gamma` and **18/20** remain pending. Build gate **G2** (prospective calibrated accuracy) stays **OPEN**: this batch was sealed locally with Ed25519 (no Rekor receipt) and 2 same-day BTC contracts are descriptive early data, not a statistically powered evaluation. Raw provider caches, local keys, and private `.rl` cartridges stay gitignored under `PREDICTIONS/` and `data/`.
+> **Epistemic notice:** All 20 markets were open at forecast capture (`2026-12-08T11:26Z`–`12:18Z`), and all 20 canonical SHA-256 digests were committed to GitHub in `e7f8ad3e7dd42053f753b523be4c05995f9bf36c` (GitHub Actions CI `48061363826`, `2026-12-08T12:36:24Z`) hours before any contract ended (`16:15Z` onward). In addition, **13 still-open contracts (#8–#20)** carry independent Sigstore Rekor receipts logged `2026-12-08T18:45:48Z`–`18:46:20Z` (`before_scheduled_end=true`), and all 20 sanitized proof bundles (`predictions.json`, `proof.json`, dossiers, Rekor receipts, and 2 Gamma settlement captures) are published under [`evidence/dec8-swarm-batch/`](../evidence/dec8-swarm-batch/README.md). As of `2026-12-08T18:11:25Z`, **2/20** Bitcoin contracts (`17:00Z` window) have officially settled via `predictions-check --source gamma` and **18/20** remain pending. Build gate **G2** (prospective calibrated accuracy) stays **OPEN**: 2 same-day BTC contracts are descriptive early data, not a statistically powered evaluation. Raw provider caches, local keys, and private `.rl` cartridges stay gitignored under `PREDICTIONS/` and `data/`.
 
 ## Architecture & Anti-Flat-Prediction Design
 
@@ -31,7 +31,7 @@ To eliminate the homogeneous "flat prediction" echo effect (where one model at f
 ## 20 Completed Markets (`2026-12-08_1600-to-2026-12-09_1600`)
 - **Protocol SHA-256:** `e47b602571f3300634e811ccdc6d1891de574033634dcc22ab4e1e618c869a1a`
 - **Window (Paris):** `2026-12-08T16:00:00+01:00` → `2026-12-09T16:00:00+01:00`
-- **Relate `audit.rl`:** `20` verified `Forecast` nodes; each market also seals an independent `run.rl` cartridge, `graph.svg`, and Ed25519 signature (`local-ed25519-only`).
+- **Relate `audit.rl`:** `20` verified `Forecast` nodes (`13` linked to `PublicTimestamp` nodes via `TIMESTAMPED_BY`, `2` linked to `ObservedOutcome` nodes via `SCORED_AGAINST`); each market also seals an independent `run.rl` cartridge, `graph.svg`, and Ed25519 signature, with sanitized verification bundles exported to [`evidence/dec8-swarm-batch/`](../evidence/dec8-swarm-batch/README.md).
 
 | # | Market (`slug`) | End UTC | Mkt YES | Ctrl Mean (Spread) | R3 Mean (Spread) | Judge | SWARM Verdict | Seeds Captured |
 |---:|---|---|---:|---:|---:|---|---|---|
@@ -71,6 +71,6 @@ Checked via `.venv\Scripts\python -m cascade.cli predictions-check 2026-12-08_16
 | `bitcoin-above-50k-on-december-8-2026` | `0` (`NO`) | `7.7%` | `15.5%` / `9.1%` | **NO `6.0%`** (correct) | `0.0036` vs `0.0059` |
 | `btc-updown-1d-1796662800` | `0` (`NO` / `Down`) | `69.5%` | `43.5%` / `40.2%` | **NO `42.0%`** (contrarian flip correct) | `0.1764` vs `0.4830` |
 
-*Caveat:* Both settled contracts belong to the December 8 `17:00Z` Bitcoin window, and this batch uses `--local-only` Ed25519 sealing rather than Rekor public timestamps. Re-run `predictions-check` once the remaining 18 contracts settle (`2026-12-08T17:45Z`–`2026-12-09T12:00Z`).
+*Caveat:* Both settled contracts belong to the December 8 `17:00Z` Bitcoin window, and pre-close existence for #1–#7 rests on the public GitHub push & CI log (`e7f8ad3` / `48061363826` at `2026-12-08T12:36:24Z`) verified against [`evidence/dec8-swarm-batch/`](../evidence/dec8-swarm-batch/README.md), while #8–#20 also carry independent Sigstore Rekor receipts (`before_scheduled_end=true`). Re-run `predictions-check` once the remaining 18 contracts settle (`2026-12-08T17:45Z`–`2026-12-09T12:00Z`).
 
 See [live-batch-validation.json](live-batch-validation.json) for machine-readable per-market metadata and Ed25519 prediction digests.

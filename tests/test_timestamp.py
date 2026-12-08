@@ -38,3 +38,32 @@ def test_tampered_timestamp_and_wrong_prediction_fail():
     tampered=copy.deepcopy(bundle);tampered['entries']['test-uuid']['integratedTime']+=1
     assert not verify_receipt(tampered,digest,key,expected_log_id=None)['verified']
     assert not verify_receipt(bundle,digest,key)['verified']
+
+
+def test_dec8_swarm_evidence_bundles_verify_hashes_signatures_and_rekor_receipts():
+    from pathlib import Path
+    from cascade.proof import verify
+    from cascade.resolution import validate
+    root = Path(__file__).resolve().parents[1]
+    batch_dir = root / 'evidence/dec8-swarm-batch'
+    record = json.loads((root / 'docs/live-batch-validation.json').read_text(encoding='utf-8'))
+    proto = verify(batch_dir / 'protocol')
+    assert proto['valid'] and proto['sha256'] == record['protocol_sha256']
+    rekor_count = 0
+    outcome_count = 0
+    for item in record['markets']:
+        slug = item['slug']
+        folder = batch_dir / slug
+        res = verify(folder)
+        assert res['valid'] and res['hash_valid'] and res['signature_valid']
+        assert res['sha256'] == item['forecast_sha256']
+        assert verify(folder / 'forecast')['valid']
+        if res['public_timestamp_verified']:
+            assert res['timestamp']['inclusion_hashes_valid'] is True
+            assert res['timestamp']['before_scheduled_end'] is True
+            rekor_count += 1
+        if (folder / 'outcome.json').exists():
+            captured = json.loads((folder / 'outcome.json').read_text(encoding='utf-8'))
+            assert validate(captured, slug)['resolved'] is True
+            outcome_count += 1
+    assert rekor_count == 13 and outcome_count == 2
