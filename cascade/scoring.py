@@ -6,23 +6,42 @@ from .graph import Graph
 from .market import GAMMA,get_json,outcome
 from .models import now
 from .proof import verify
+from .resolution import evidence, validate, read_resolution
+from .storage import write_json
 
 
-def resolve(directory):
+def resolve(directory, *, client=None):
     directory=Path(directory)
-    graph=Graph(directory/'run.rl')
+    graph=Graph(directory/'run.rl',read_only=True)
     try:
         prediction=graph.export()
         if prediction['provenance']=='synthetic-fixture':
             raise ValueError('Synthetic cases cannot be resolved through the live API')
         if not verify(directory,graph_predictions=prediction)['valid']:
             raise ValueError('Prediction integrity must pass before resolution scoring')
-        raw=get_json(GAMMA+'/markets/slug/'+prediction['market']['slug'])
-        resolved=outcome(raw)
-        if resolved['resolved']:
-            graph.record_outcome(resolved)
-            (directory/'outcome.json').write_text(json.dumps({'normalized':resolved,'raw_market':raw},indent=2),encoding='utf-8')
-        return {**resolved,'rankings':graph.rankings() if resolved['resolved'] else []}
+        existing=graph.query('MATCH (o:Outcome) RETURN o.y AS y')
+    finally:graph.close()
+    slug=prediction['market']['slug']
+    path=directory/'outcome.json'
+    if path.exists():
+        capture=json.loads(path.read_text(encoding='utf-8'))
+        resolved=validate(capture,slug)
+    else:
+        raw=client.market(slug,include_closed=True) if client else get_json(GAMMA+'/markets/slug/'+slug)
+        capture=evidence(raw,slug,provider='SandBase' if client else 'Polymarket Gamma',request=client.last_request if client else None)
+        resolved=capture['normalized']
+    if not resolved['resolved']:
+        return {**resolved,'rankings':[]}
+    if existing and (len(existing)!=1 or existing[0]['y']!=resolved['y']):
+        raise ValueError('Outcome conflicts with the recorded resolution')
+    # Durable evidence precedes any graph mutation. A crash can be recovered by
+    # reapplying this same confirmed result; no score is accepted without evidence.
+    if not path.exists():write_json(path,capture)
+    graph=Graph(directory/'run.rl')
+    try:
+        graph.record_outcome(resolved)
+        read_resolution(directory,slug,graph.query('MATCH (o:Outcome) RETURN o.y AS y, o.winner AS winner, o.source AS source, o.checked_at AS checked_at'))
+        return {**resolved,'rankings':graph.rankings()}
     finally:graph.close()
 
 
@@ -41,12 +60,15 @@ def calibration(directories):
             if not proof['public_timestamp_verified'] or not proof['timestamp'].get('before_scheduled_end'):
                 unverified.append({'path':str(path),'reason':'independent timing before scheduled end not verified'});continue
             slug=export['market']['slug']
+            try:confirmed=read_resolution(path,slug,resolved)
+            except (ValueError,KeyError,OSError) as error:
+                unverified.append({'path':str(path),'reason':str(error)});continue
             if slug in markets:raise ValueError('Duplicate market would over-count the evaluation')
             markets.append(slug)
             for d in graph.query("MATCH (d:Decision {group:'networked',round:3}),(o:Outcome) RETURN d.archetype AS archetype,d.model AS model,d.p_yes AS p_yes,d.brier AS brier,o.y AS y"):
                 key=(d['archetype'],d['model'])
                 bucket=groups.setdefault(key,{'brier':[],'hits':[],'markets':set()})
-                bucket['brier'].append(d['brier']);bucket['hits'].append(int((d['p_yes']>=.5)==bool(d['y'])));bucket['markets'].add(slug)
+                bucket['brier'].append((d['p_yes']-confirmed['y'])**2);bucket['hits'].append(int((d['p_yes']>=.5)==bool(confirmed['y'])));bucket['markets'].add(slug)
         finally:graph.close()
     rows=[{'archetype':kind,'model':model,'mean_brier':sum(v['brier'])/len(v['brier']),'hit_rate':sum(v['hits'])/len(v['hits']),'decisions':len(v['brier']),'markets':len(v['markets'])} for (kind,model),v in groups.items()]
     rows.sort(key=lambda r:r['mean_brier'])

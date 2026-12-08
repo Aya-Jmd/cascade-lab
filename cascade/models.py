@@ -9,18 +9,96 @@ from urllib.parse import urlparse
 
 ARCHETYPES = ("fundamentals", "sentiment", "contrarian")
 PERSONAS = [
-    {"id": f"p{i:02d}", "name": name, "archetype": kind, "brief": brief}
-    for i, (name, kind, brief) in enumerate([
-        ("The Analyst", "fundamentals", "Prioritize primary sources and the resolution criteria."),
-        ("The Economist", "fundamentals", "Separate mechanism from speculation; inspect base rates."),
-        ("The Researcher", "fundamentals", "Require independent corroboration before changing belief."),
-        ("The Observer", "fundamentals", "Look for disconfirming evidence and source timestamps."),
-        ("The Narrator", "sentiment", "Track which story attracts attention; distinguish reach from truth."),
-        ("The Momentum Reader", "sentiment", "Interpret crowd conviction and recent odds movement."),
-        ("The Community Reader", "sentiment", "Read comments for sentiment and uncertainty."),
-        ("The Skeptic", "contrarian", "Challenge popular explanations and correlated evidence."),
-        ("The Risk Auditor", "contrarian", "Test the opposite thesis and identify shared assumptions."),
-        ("The Independent", "contrarian", "Fade unsupported consensus; explain why with citations."),
+    {
+        "id": f"p{i:02d}",
+        "name": name,
+        "archetype": kind,
+        "brief": brief,
+        "reasoning_pattern": pattern,
+        "evidence_focus": focus,
+        "temperature": temp,
+    }
+    for i, (name, kind, brief, pattern, focus, temp) in enumerate([
+        (
+            "The Analyst",
+            "fundamentals",
+            "Prioritize primary sources and the resolution criteria.",
+            "Contract-clause & trigger auditor: parse exact Polymarket settlement wording, cutoff timestamps, and disqualifying edge cases before forming odds.",
+            "resolution_rules_and_cutoffs",
+            0.25,
+        ),
+        (
+            "The Economist",
+            "fundamentals",
+            "Separate mechanism from speculation; inspect base rates.",
+            "Bayesian base-rate modeler: estimate an outside-view historical probability from event frequency and structural incentives before checking market price.",
+            "historical_base_rates",
+            0.30,
+        ),
+        (
+            "The Researcher",
+            "fundamentals",
+            "Require independent corroboration before changing belief.",
+            "Investigative journalism & newsletter synthesizer: prioritize credible newsletters, beat reporting, and primary releases while discounting unverified social rumor.",
+            "reliable_newsletters_and_reporting",
+            0.35,
+        ),
+        (
+            "The Observer",
+            "fundamentals",
+            "Look for disconfirming evidence and source timestamps.",
+            "Timeline & falsification tracker: check freshest source timestamps for breaking catalysts (injuries, rulings, macro releases) that contradict consensus.",
+            "fresh_timestamps_and_disconfirmation",
+            0.40,
+        ),
+        (
+            "The Narrator",
+            "sentiment",
+            "Track which story attracts attention; distinguish reach from truth.",
+            "Social-trend velocity analyst: map dominant X/Twitter narratives and distinguish real catalyst shifts from empty hype cascades.",
+            "social_media_trends",
+            0.50,
+        ),
+        (
+            "The Momentum Reader",
+            "sentiment",
+            "Interpret crowd conviction and recent odds movement.",
+            "Order-flow & CLOB microstructure reader: analyze bid/ask depth imbalance, spread tightness, and intraday price drift for informed money signals.",
+            "clob_book_and_price_trajectory",
+            0.45,
+        ),
+        (
+            "The Community Reader",
+            "sentiment",
+            "Read comments for sentiment and uncertainty.",
+            "Crowd psychology & trader-forum decoder: evaluate retail conviction, uncertainty, and local commentary gaps across Polymarket and social feeds.",
+            "crowd_chatter_and_sentiment",
+            0.55,
+        ),
+        (
+            "The Skeptic",
+            "contrarian",
+            "Challenge popular explanations and correlated evidence.",
+            "Red-team echo auditor: assume consensus rests on repeated seeds or price anchoring; expose shared assumptions where the majority can be jointly wrong.",
+            "shared_seed_overlap_and_echoes",
+            0.60,
+        ),
+        (
+            "The Risk Auditor",
+            "contrarian",
+            "Test the opposite thesis and identify shared assumptions.",
+            "Asymmetric tail-risk stress-tester: quantify concrete upset paths, draw/variance mechanics, or deadline shocks underpriced by a flat consensus.",
+            "upset_paths_and_tail_risk",
+            0.65,
+        ),
+        (
+            "The Independent",
+            "contrarian",
+            "Fade unsupported consensus; explain why with citations.",
+            "Anti-anchoring contrarian: never mirror market yes_price without an explicit independent derivation; construct the sharpest counter-case against herd drift.",
+            "anti_anchoring_counter_thesis",
+            0.70,
+        ),
     ], 1)
 ]
 
@@ -54,7 +132,7 @@ def numeric(value, name):
         raise ValueError(f"{name} must be a finite number in [0, 1]")
 
 
-def validate_rows(rows, *, group, round_n, peers, seeds, model=None, allowed_sources=None, personas=None):
+def validate_rows(rows, *, group, round_n, peers, seeds, model=None, models=None, allowed_sources=None, personas=None):
     assigned = PERSONAS if personas is None else personas
     if not isinstance(rows, list) or len(rows) != len(assigned):
         raise ValueError(f"Expected exactly {len(assigned)} decision rows")
@@ -81,7 +159,8 @@ def validate_rows(rows, *, group, round_n, peers, seeds, model=None, allowed_sou
             raise ValueError("Rationale must be 10–6000 characters")
         if not isinstance(d["model"], str) or not d["model"].strip():
             raise ValueError("Model is required")
-        if model and d["model"] != model:
+        expected_model = models.get(d["persona"]) if isinstance(models, dict) else model
+        if expected_model and d["model"] != expected_model:
             raise ValueError("Model does not match the locked assignment")
         for key, allowed in [("cited_decision_ids", peers), ("cited_seed_ids", seeds)]:
             ids = d[key]

@@ -35,6 +35,26 @@ class Application:
         self.antinuous_runs = {}
         self.job_lock = threading.RLock()
         self.cancel_events = {}
+        from .prediction_batch import BatchRunner
+        from .sandbase import SandBase, stored_key
+        from .sandbase_provider import DEFAULT_SANDBASE_MODEL
+        self.batch_runner = BatchRunner(self)
+        self.sandbase = None
+        self.sandbase_models = []
+        self.sandbase_model = DEFAULT_SANDBASE_MODEL
+        self.sandbase_judge_model = DEFAULT_SANDBASE_MODEL
+        self.active_provider = 'antinuous'
+        config_path=self.root/'.secrets/sandbase.json'
+        if stored_key(self.root):
+            try:
+                config=json.loads(config_path.read_text(encoding='utf-8')) if config_path.exists() else {}
+                default_cap = 100 if (os.environ.get('SANDBASE_API_KEY') or (self.root/'.secrets/sandbase-api-key.txt').exists()) else 0
+                self.sandbase=SandBase(self.root,free_calls=config.get('free_calls', default_cap))
+                self.sandbase_model = config.get('persona_model', DEFAULT_SANDBASE_MODEL)
+                self.sandbase_judge_model = config.get('judge_model', DEFAULT_SANDBASE_MODEL)
+                self.active_provider = config.get('provider', 'sandbase')
+            except (ValueError,OSError):
+                pass
         for path in (self.root/'data/pending').glob('*/job.json'):
             job=json.loads(path.read_text(encoding='utf-8'))
             if re.fullmatch(r'run-[a-f0-9]{12}',job.get('id','')):
@@ -51,6 +71,10 @@ class Application:
                         continue
                     if (p / "summary.json").exists():
                         result.append(json.loads((p / "summary.json").read_text(encoding="utf-8")))
+        for path in sorted((self.root/'PREDICTIONS').glob('*/*/summary.json')):
+            if any(part.startswith('.') for part in path.relative_to(self.root/'PREDICTIONS').parts):
+                continue
+            result.append(json.loads(path.read_text(encoding='utf-8')))
         return result
 
     def directory(self, run_id):
@@ -60,6 +84,11 @@ class Application:
             candidate = parent / run_id
             if (candidate / "summary.json").exists():
                 return candidate
+        for path in (self.root/'PREDICTIONS').glob('*/*/summary.json'):
+            if any(part.startswith('.') for part in path.relative_to(self.root/'PREDICTIONS').parts):
+                continue
+            if json.loads(path.read_text(encoding='utf-8')).get('id')==run_id:
+                return path.parent
         raise FileNotFoundError("Run not found")
 
     def with_graph(self, run_id, fn):
@@ -72,6 +101,11 @@ class Application:
 
     def connected(self):
         return bool(os.environ.get("ANTINUOUS_ACCESS_TOKEN") or (self.identity.token and time.time()<self.identity.expires_at-10))
+
+    def snapshot(self, slug, rumour='', *, include_comments=False, include_x=False, include_news=False, include_web=False, x_query=None):
+        if self.sandbase:
+            return self.sandbase.snapshot(slug, rumour, include_x=include_x, x_query=x_query, include_news=include_news, include_web=include_web, include_comments=include_comments, include_market_dynamics=True)
+        return fetch_snapshot(slug, rumour, include_comments=include_comments, include_x=include_x, x_query=x_query, include_news=include_news, include_web=include_web)
 
     def evaluation_reports(self):
         reports=[]
@@ -111,11 +145,28 @@ class Application:
     def start_job(self, data):
         if self.replay:
             raise ValueError("Offline replay mode disables network operations")
-        if not self.mapping or not self.connected():
-            raise ValueError("Connect Antinuous and configure its discovered tools first")
+        if self.batch_runner.thread and self.batch_runner.thread.is_alive():
+            raise ValueError('Un lot de prévisions est déjà en cours')
+        provider_kind = data.get("provider") or self.active_provider
+        if provider_kind not in {"antinuous", "sandbase"}:
+            raise ValueError("Unsupported provider")
+        if provider_kind == "antinuous":
+            if not self.mapping or not self.connected():
+                raise ValueError("Connect Antinuous and configure its discovered tools first")
+            persona_model = self.model
+            judge_model = self.judge_model
+        else:
+            if not self.sandbase:
+                raise ValueError("Configure SandBase API key first")
+            persona_model = data.get("model") or self.sandbase_model
+            judge_model = data.get("judge_model") or self.sandbase_judge_model
+            if not persona_model or not judge_model:
+                raise ValueError("Choose SandBase persona and judge model identifiers")
         if not data.get("experimental_acknowledged"):
             raise ValueError("Acknowledge that the model assignments have not been calibrated")
         with self.job_lock:
+            if self.batch_runner.thread and self.batch_runner.thread.is_alive():
+                raise ValueError('Un lot de prévisions est déjà en cours')
             if any(j['state'] in {'running','cancelling'} for j in self.jobs.values()):
                 raise ValueError('A live experiment is already running; wait before starting another')
             if data.get('resume_id'):
@@ -123,11 +174,13 @@ class Application:
                 if job_id not in self.jobs or self.jobs[job_id]['state']=='complete':
                     raise ValueError('No interrupted experiment with that id')
                 job=self.jobs[job_id]
+                provider_kind = job.get('provider', 'antinuous')
                 job.update(state='running',message='Resuming the frozen snapshot and completed persona results')
             else:
                 job_id = "run-" + secrets.token_hex(6)
                 job={"id":job_id,"created_at":now(),"state":"running","message":"Freezing public market snapshot","events":[],
-                     "models":{"persona":self.model,"judge":self.judge_model},"completed_slots":[]}
+                     "provider":provider_kind,"models":{"persona":persona_model,"judge":judge_model},
+                     "model_roster":data.get("model_roster") if isinstance(data.get("model_roster"), dict) else None,"completed_slots":[]}
                 self.jobs[job_id]=job
             self.save_job(job)
             cancellation=threading.Event()
@@ -149,24 +202,49 @@ class Application:
                     from .models import fingerprint
                     if fingerprint({k:v for k,v in snapshot.items() if k!='snapshot_sha256'})!=snapshot['snapshot_sha256']:
                         raise ValueError('Saved snapshot fingerprint does not match')
+                elif data.get('snapshot_run_id'):
+                    source_snap = self.directory(data['snapshot_run_id']) / 'snapshot.json'
+                    snapshot = json.loads(source_snap.read_text(encoding='utf-8'))
+                    from .models import fingerprint
+                    if fingerprint({k:v for k,v in snapshot.items() if k!='snapshot_sha256'})!=snapshot['snapshot_sha256']:
+                        raise ValueError('Source snapshot fingerprint does not match')
+                    snapshot_path.parent.mkdir(parents=True, exist_ok=True)
+                    snapshot_path.write_text(json.dumps(snapshot, indent=2), encoding='utf-8')
                 else:
-                    snapshot = fetch_snapshot(data["slug"], data.get("rumour", ""), include_comments=data.get("include_comments") is True)
+                    snapshot = self.snapshot(
+                        data["slug"],
+                        data.get("rumour", ""),
+                        include_comments=data.get("include_comments") is True,
+                        include_x=data.get("include_x") is True,
+                        include_news=data.get("include_news") is not False,
+                        include_web=data.get("include_web") is True,
+                        x_query=data.get("x_query"),
+                    )
+                    snapshot_path.parent.mkdir(parents=True, exist_ok=True)
                     snapshot_path.write_text(json.dumps(snapshot,indent=2),encoding='utf-8')
-                client = Antinuous(self.identity.access_token)
-                if self.mapping.get("kind") == "native":
-                    from .native_provider import NativeProvider
-                    provider = NativeProvider(client, progress=progress, cache_dir=self.root / "data/provider-calls" / job_id, cancel_event=cancellation)
+                if job.get('provider', 'antinuous') == 'sandbase':
+                    from .sandbase_provider import SandBaseLLMClient, SandBaseProvider
+                    provider = SandBaseProvider(SandBaseLLMClient(root=self.root), progress=progress, cache_dir=self.root / "data/provider-calls" / job_id, cancel_event=cancellation, model_roster=job.get('model_roster'))
+                    provenance = "sandbase-live-uncalibrated"
+                    raw_payload = {"provider": "SandBase", "calls": provider.raw}
                 else:
-                    if cancellation.is_set():
-                        from .native_provider import RunCancelled
-                        raise RunCancelled('Research cancelled')
-                    provider = SwarmProvider(client, self.mapping)
-                rows, judge = orchestrate(snapshot, provider, model=job['models']['persona'], judge_model=job['models']['judge'], on_progress=progress)
+                    client = Antinuous(self.identity.access_token)
+                    if self.mapping.get("kind") == "native":
+                        from .native_provider import NativeProvider
+                        provider = NativeProvider(client, progress=progress, cache_dir=self.root / "data/provider-calls" / job_id, cancel_event=cancellation)
+                    else:
+                        if cancellation.is_set():
+                            from .native_provider import RunCancelled
+                            raise RunCancelled('Research cancelled')
+                        provider = SwarmProvider(client, self.mapping)
+                    provenance = "antinuous-live-uncalibrated"
+                    raw_payload = {"provider": "Antinuous", "calls": provider.raw}
+                rows, judge = orchestrate(snapshot, provider, model=job['models']['persona'], judge_model=job['models']['judge'], model_roster=job.get('model_roster'), on_progress=progress)
                 if cancellation.is_set():
                     from .native_provider import RunCancelled
                     raise RunCancelled('Research cancelled before final persistence')
                 progress("Writing Relate cartridge and signing graph export")
-                persist_run(self.root / "data/runs" / job_id, snapshot, rows, judge, run_id=job_id, provenance="antinuous-live-uncalibrated", raw={"provider": "Antinuous", "calls": provider.raw})
+                persist_run(self.root / "data/runs" / job_id, snapshot, rows, judge, run_id=job_id, provenance=provenance, raw=raw_payload)
                 job.update(state="complete", message="Run complete", run_id=job_id)
             except Exception as e:
                 from .native_provider import RunCancelled
@@ -209,7 +287,18 @@ def serve(root, *, host="127.0.0.1", port=5173, replay=False):
             path = unquote(urlparse(self.path).path)
             try:
                 if path == "/api/state":
-                    return self.send(200, {"csrf": app.csrf, "replay": app.replay, "connected": app.connected(), "configured": bool(app.mapping), "runs": app.runs(), "jobs": list(app.jobs.values())})
+                    return self.send(200, {
+                        "csrf": app.csrf,
+                        "replay": app.replay,
+                        "connected": app.connected(),
+                        "configured": bool(app.mapping),
+                        "active_provider": app.active_provider,
+                        "sandbase": app.sandbase.status() if app.sandbase else {"configured": False},
+                        "sandbase_models": {"persona": app.sandbase_model, "judge": app.sandbase_judge_model},
+                        "runs": app.runs(),
+                        "jobs": list(app.jobs.values()),
+                        "models": {"persona": app.model, "judge": app.judge_model},
+                    })
                 if path == '/api/evaluations':
                     return self.send(200, {'reports':app.evaluation_reports()})
                 if path == "/oauth/callback":
@@ -228,6 +317,30 @@ def serve(root, *, host="127.0.0.1", port=5173, replay=False):
                     if name not in {"run.rl", "snapshot.json", "predictions.json", "proof.json", "antinuous.json", "decisions.json", "rekor.json", "rekor-log-key.pem"}:
                         raise FileNotFoundError()
                     return self.send(200, (app.directory(run_id) / name).read_bytes(), "application/octet-stream")
+                if path == '/api/sandbase/models':
+                    if app.replay:
+                        raise ValueError('Offline replay disables network operations')
+                    from .sandbase_provider import SUGGESTED_SANDBASE_MODELS, SandBaseLLMClient
+                    if not app.sandbase:
+                        return self.send(200, {'models': [{'id': m} for m in SUGGESTED_SANDBASE_MODELS], 'suggested': SUGGESTED_SANDBASE_MODELS, 'live': False})
+                    if not app.sandbase_models:
+                        app.sandbase_models = SandBaseLLMClient(key=app.sandbase.key).models()
+                    return self.send(200, {'models': app.sandbase_models, 'suggested': SUGGESTED_SANDBASE_MODELS, 'live': True})
+                if path == '/api/prediction-batches':
+                    from .prediction_batch import inspect_batches
+                    return self.send(200,{'batches':inspect_batches(app.root),'sandbase':app.sandbase.status() if app.sandbase else {'configured':False}})
+                if path.startswith('/api/prediction-batches/graph/'):
+                    batch_id = path.removeprefix('/api/prediction-batches/graph/').strip('/')
+                    from .prediction_batch import batch_graph, validate_batch_id
+                    return self.send(200, batch_graph(app.root / 'PREDICTIONS' / validate_batch_id(batch_id)))
+                if path.startswith('/api/prediction-batches/file/'):
+                    _,_,_,_,day,slug,name=path.split('/')
+                    from .prediction_batch import validate_batch_id
+                    validate_batch_id(day)
+                    from .models import slug_from_input
+                    slug_from_input(slug)
+                    if name not in {'graph.svg','README.md','predictions.json','proof.json','run.rl','summary.json'}:raise FileNotFoundError()
+                    return self.send(200,(app.root/'PREDICTIONS'/day/slug/name).read_bytes(),'image/svg+xml' if name=='graph.svg' else 'application/octet-stream')
                 if path == "/api/jobs":
                     return self.send(200, list(app.jobs.values()))
                 asset = (web / path.lstrip("/")).resolve()
@@ -277,6 +390,71 @@ def serve(root, *, host="127.0.0.1", port=5173, replay=False):
                     return self.send(200, result)
                 if app.replay:
                     raise ValueError("Offline replay disables all network operations")
+                if path == '/api/sandbase/configure':
+                    from .sandbase import SandBase
+                    from .sandbase_provider import DEFAULT_SANDBASE_MODEL
+                    from .storage import write_json
+                    if data.get('free_allowance_confirmed') is not True and not (app.sandbase and data.get('api_key') is None and 'free_calls' not in data):
+                        raise ValueError('Confirmer le quota gratuit dans SandBase Console')
+                    free_calls = int(data.get('free_calls', app.sandbase.free_calls if app.sandbase else 0))
+                    app.sandbase = SandBase(app.root, data.get('api_key') or (app.sandbase.key if app.sandbase else None), free_calls=free_calls)
+                    if data.get('persona_model'):
+                        app.sandbase_model = str(data['persona_model']).strip()
+                    if data.get('judge_model'):
+                        app.sandbase_judge_model = str(data['judge_model']).strip()
+                    if data.get('provider') in {'antinuous', 'sandbase'}:
+                        app.active_provider = data['provider']
+                    if data.get('persist') is True:
+                        write_json(app.root/'.secrets/sandbase.json', {
+                            'api_key': app.sandbase.key,
+                            'free_calls': app.sandbase.free_calls,
+                            'persona_model': app.sandbase_model or DEFAULT_SANDBASE_MODEL,
+                            'judge_model': app.sandbase_judge_model or DEFAULT_SANDBASE_MODEL,
+                            'provider': app.active_provider,
+                        })
+                    return self.send(200, {**app.sandbase.status(), 'provider': app.active_provider, 'models': {'persona': app.sandbase_model, 'judge': app.sandbase_judge_model}})
+                if path == '/api/prediction-batches/prepare':
+                    from .prediction_batch import prepare, rolling_window
+                    if not app.sandbase:raise ValueError('Connecter SandBase avant la sélection')
+                    provider_kind = data.get('provider') or ('sandbase' if app.active_provider == 'sandbase' or not (app.mapping and app.connected()) else 'antinuous')
+                    if provider_kind == 'antinuous':
+                        if not app.model or not app.judge_model or app.judge_model=='auto':raise ValueError('Configurer deux modèles exacts dans Connexions, sans alias auto')
+                        p_model, j_model = app.model, app.judge_model
+                    else:
+                        p_model = data.get('persona_model') or app.sandbase_model
+                        j_model = data.get('judge_model') or app.sandbase_judge_model
+                        if not p_model or not j_model:
+                            raise ValueError('Configurer les modèles SandBase dans Connexions')
+                    window = rolling_window() if data.get('mode') == 'rolling16' else None
+                    day = None if window is not None else data['date']
+                    return self.send(200, prepare(
+                        app.root, app.sandbase, day, window=window, limit=int(data.get('limit', 20)),
+                        provider=provider_kind, model=p_model, judge_model=j_model,
+                        model_roster=data.get('model_roster') if isinstance(data.get('model_roster'), dict) else None,
+                        include_x=bool(data.get('include_x', True)),
+                        include_news=bool(data.get('include_news', True)),
+                        include_web=bool(data.get('include_web', False)),
+                        include_comments=bool(data.get('include_comments', False)),
+                    ))
+                if path == '/api/prediction-batches/start':
+                    if not app.sandbase:raise ValueError('Connecter SandBase')
+                    return self.send(202, app.batch_runner.start(
+                        data['date'],
+                        publish_hashes=bool(data.get('publish_hashes')),
+                        included_allowance_confirmed=bool(data.get('included_allowance_confirmed')),
+                        local_only=bool(data.get('local_only')),
+                    ))
+                if path == '/api/prediction-batches/cancel':
+                    app.batch_runner.cancel.set()
+                    return self.send(200,{'state':'cancellation-requested'})
+                if path == '/api/prediction-batches/check':
+                    from .prediction_batch import check_results
+                    if not app.sandbase:raise ValueError('Connecter SandBase avant la vérification')
+                    if app.batch_runner.thread and app.batch_runner.thread.is_alive():raise ValueError('Attendre la fin du lot')
+                    return self.send(200, check_results(
+                        app.root, data['date'], client=app.sandbase,
+                        require_public_timestamp=bool(data.get('require_public_timestamp', False)),
+                    ))
                 if path == "/api/connect/start":
                     return self.send(200, app.identity.start(str(data["email"])))
                 if path == "/api/connect/oauth":
@@ -324,7 +502,15 @@ def serve(root, *, host="127.0.0.1", port=5173, replay=False):
                             app.antinuous_runs[ref] = started
                     return self.send(200, result)
                 if path == "/api/snapshot":
-                    snapshot = fetch_snapshot(data["slug"], data.get("rumour", ""), include_comments=data.get("include_comments") is True)
+                    snapshot = app.snapshot(
+                        data["slug"],
+                        data.get("rumour", ""),
+                        include_comments=data.get("include_comments") is True,
+                        include_x=data.get("include_x") is True,
+                        include_news=data.get("include_news") is True,
+                        include_web=data.get("include_web") is True,
+                        x_query=data.get("x_query"),
+                    )
                     target = app.root / "data/snapshots" / (snapshot["market"]["slug"] + ".json")
                     target.parent.mkdir(parents=True, exist_ok=True)
                     target.write_text(json.dumps(snapshot, indent=2), encoding="utf-8")
@@ -335,7 +521,7 @@ def serve(root, *, host="127.0.0.1", port=5173, replay=False):
                         raise ValueError("Synthetic markets have no live Gamma outcome")
                     from .scoring import resolve
                     with app.graph_lock:
-                        return self.send(200,resolve(app.directory(data['run_id'])))
+                        return self.send(200,resolve(app.directory(data['run_id']),client=app.sandbase))
                 if path == "/api/run":
                     return self.send(202, app.start_job(data))
                 if path == '/api/jobs/cancel':

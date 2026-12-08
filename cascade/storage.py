@@ -16,7 +16,18 @@ def write_json(path, value):
             stream.flush()
             import os
             os.fsync(stream.fileno())
-        temporary.replace(path)
+        # Windows readers (including concurrent cache scans) can hold a short-lived
+        # handle without delete sharing. Retry the atomic replacement, never fall
+        # back to truncating an existing checkpoint.
+        import time
+        for attempt in range(6):
+            try:
+                temporary.replace(path)
+                break
+            except PermissionError:
+                if attempt == 5:
+                    raise
+                time.sleep(.01 * 2**attempt)
     finally:
         if temporary and temporary.exists():
             temporary.unlink()

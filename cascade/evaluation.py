@@ -94,6 +94,9 @@ def read_record(directory):
         outcome = graph.query('MATCH (o:Outcome) RETURN o.y AS y')
         if len(outcome) > 1:
             raise ValueError('Ambiguous recorded outcomes')
+        if outcome and export['provenance'] != 'synthetic-fixture':
+            from .resolution import read_resolution
+            read_resolution(directory,export['market']['slug'],outcome)
         review = None
         review_path = directory / 'event-review.json'
         if review_path.exists():

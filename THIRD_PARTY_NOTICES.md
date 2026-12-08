@@ -13,6 +13,6 @@ Cascade Lab's original code is MIT licensed. Dependency licenses remain their ow
 
 Bundled frontend license texts are under `cascade/web/licenses/`. Transitive package notices remain in their installed distributions. `requirements-lock.txt` and `package-lock.json` record versions. The optional official Windows CLI is a local ignored tool, not part of the source package.
 
-Antinuous is accessed only as an external service after authentication; its source is not bundled. Polymarket is the optional market data source. The committed market/persona data are synthetic originals. AlphaSwarm is mentioned only as conceptual context from the older supplied plan; no AlphaSwarm code or frontend was copied.
+Antinuous and SandBase are accessed only as external services after user authentication or key configuration; their sources are not bundled. Polymarket and optional X/Twitter search (via SandBase) are the market and social evidence sources. The committed market/persona data are synthetic originals. AlphaSwarm is mentioned only as conceptual context from the older supplied plan; no AlphaSwarm code or frontend was copied.
 
 Significant AI use: Codex assisted implementation, test design and documentation. The project makes no claim that synthetic rule-generated decisions were produced by an AI research provider.

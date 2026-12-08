@@ -1,8 +1,13 @@
 # Validation evidence
 
-Checked 4 December 2026 on Windows, Python 3.11.5, Relate 1.5.0, Neo4j driver 6.4.1 and Cryptography 51.0.1. Exact dependencies are recorded by requirements-lock.txt and package-lock.json.
+Updated 8 December 2026 (initial Dec 4 verification retained below) on Windows, Python 3.11.5, Relate 1.5.0, Neo4j driver 6.4.1 and Cryptography 51.0.1. Exact dependencies are recorded by `requirements-lock.txt` and `package-lock.json`.
 
-## Local tests and reproducibility
+## December 8 SWARM & SandBase validation
+
+- **Unit, transport, UI, and acceptance suites:** `137` pytest cases (`1` optional native skipped when `CASCADE_RELATE_EXE` unset) + `1` native Bolt/HTTP/MCP transport test (`138` Python tests total), `10` JavaScript graph tests (`npm test`, including the end-to-end **Prediction logic** perspective), and `31` HTTP/offline acceptance checks (`scripts/acceptance.py`). Both `cascade/web/` and the static WASM bundle `docs/index.html` built cleanly.
+- **Anti-flat multi-source SWARM live validation (`docs/PREDICTIONS_DEC8.md`, `docs/live-batch-validation.json`):** Completed all **20 open binary Polymarket forecasts** in the `2026-12-08 16:00 -> 2026-12-09 16:00` Paris window with X trends, public News/Newsletter RSS, Tavily web search, and live CLOB order books (`book=True` on 20/20). All 20 `run.rl` cartridges, `20` `Forecast` nodes in `audit.rl`, SVG graphs, and Ed25519 signatures verified. Outcomes remain pending (`G2` OPEN).
+
+## December 4 baseline & reproducibility details
 
 The AI discussion explorer adds **9 JavaScript graph tests** (`npm test`) for citation boundaries, agreement thresholds, control isolation, temporal replay, seed-path deduplication, downstream propagation, same-persona probability changes and deterministic layouts across all three fixtures. The same command runs in the Windows/Linux CI workflow.
 

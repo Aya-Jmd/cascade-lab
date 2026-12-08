@@ -4,12 +4,13 @@ Open the [browser demo](https://aya-jmd.github.io/cascade-lab/) or the local Mar
 
 Start with **viral fake-out**. In round 3, the sentiment personas cluster near 88% while the others remain below 30%. Click **Who changed their mind most?** to inspect a 20 percentage-point shift. Switch to **Information flow**, then select **Seed 1** to follow its recorded citation paths through all three rounds. This tells a useful story: a cluster can grow confident while repeating the same seed. The synthetic scenario illustrates that mechanism; it does not establish real forecast performance.
 
-## Two perspectives, two meanings
+## Three perspectives, three meanings
 
 | Perspective | Nodes | Relationships | What it establishes |
 | --- | --- | --- | --- |
 | Agreement map | One decision per AI in the selected round | Dashed, calculated links between forecasts within 10 percentage points and on the same side of 50% | Similar numerical forecasts, not a recorded discussion |
 | Information flow | Seed evidence and decisions up to the selected round | Solid arrows from cited evidence or earlier decision to the AI citing it | A validated, self-reported citation; not proof of causal influence |
+| Prediction logic | Frozen Market, SocialPost seeds (X / Polymarket), Control cohort, Rounds 1–3, Final Judge, and Outcome | Solid `SEEDED_BY` / `INFLUENCED_BY` paths plus dashed `WEIGHED` links from Round 3 into the Judge and `RESOLVED_AS` outcome | Complete end-to-end Relate prediction flow for one bet |
 
 The agreement map uses explicit display bands: below 40% is Leaning NO, 40–60% is Uncertain, above 60% is Leaning YES. These are display thresholds, not discovered communities or confidence intervals. Similarity can link nodes across adjacent bands. Node outline colors identify persona type, not truth or performance. Circle labels show YES probability; exact values appear in the inspector.
 

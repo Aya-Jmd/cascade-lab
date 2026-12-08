@@ -2,7 +2,9 @@
 
 **Stress-test a prediction-market forecast. Trace the evidence behind the crowd.**
 
-[Browser demo](https://aya-jmd.github.io/cascade-lab/) · [Validation evidence](docs/VALIDATION.md) · [Build gates](docs/GATES.md) · [Demo script](docs/DEMO.md)
+[Browser demo](https://aya-jmd.github.io/cascade-lab/) · [Dec 8 20-Market SWARM Batch](docs/PREDICTIONS_DEC8.md) · [Validation evidence](docs/VALIDATION.md) · [Build gates](docs/GATES.md) · [Demo script](docs/DEMO.md)
+
+**Real-market SWARM cluster & SandBase integration:** Cascade Lab supports both **Antinuous** (OAuth MCP) and **SandBase** (`SANDBASE_API_KEY` or `.secrets/sandbase-api-key.txt` for Polymarket metadata, real X/Twitter trends via `twitter/web/search-timeline`, web/newsletter search via `tavily/search` and `exa/search`, zero-quota News/Newsletter RSS capture, and OpenAI-compatible multi-vendor LLM rosters across `deepseek/deepseek-v4.1-flash:free` or heterogeneous frontier models). Each run assigns 10 distinct cognitive reasoning lenses and staggered sampling temperatures (`0.25–0.70`) through a 4-phase SWARM discussion loop (`Control -> Brainstorm -> Adversarial Debate -> Re-Brainstorm -> SWARM Arbiter Judge`), seals `run.rl` and `audit.rl` Relate cartridges, and renders an interactive **Prediction logic** graph explorer. See the [real-predictions guide](docs/REAL_PREDICTIONS.md) and [Dec 8 live batch report](docs/PREDICTIONS_DEC8.md).
 
 Cascade Lab asks a practical question: **does a group agree because it has stronger evidence, or because its members repeat one another?** It freezes a public Polymarket snapshot, runs ten matched persona slots through Antinuous, and compares a no-peer control with three networked rounds. Relate stores the decisions, evidence and validated citation paths in portable `.rl` graph cartridges.
 
@@ -54,8 +56,8 @@ A normal experiment uses **40 persona requests plus one judge**. The native adap
 
 | Layer | Implementation | Purpose |
 |---|---|---|
-| Market capture | Public Polymarket Gamma + CLOB APIs | Freeze market rules, prices, order book, history and optional comments |
-| Orchestration | Python 3.11+, Antinuous authenticated MCP | Separate persona/judge requests, bounded polling, provenance, recovery |
+| Market & intelligence capture | SandBase Polymarket + X (`twitter/web/search-timeline`) + Tavily/Exa + public News/Newsletter RSS + CLOB APIs | Freeze rules, order book depth, 24h price history, social trends, newsletters/news, and optional comments |
+| Orchestration | Python 3.11+, SandBase `/v1/chat/completions` (`model_roster`) **or** Antinuous MCP | Multi-vendor SWARM personas (`Control -> Brainstorm -> Debate -> Re-Brainstorm -> Judge`), staggered temperatures, bounded concurrency, caching |
 | Graph database | `relate-db` 1.5.0 | Persistent `.rl` stores, Cypher aggregation and multi-hop traversal |
 | Native transports | Neo4j Python driver + Relate HTTP/MCP | Tested Bolt writes and HTTP/MCP reads against one server-owned store |
 | Application server | Python standard-library HTTP server | Loopback API, OAuth callback, local jobs and bundled assets |
@@ -128,7 +130,7 @@ Open **http://127.0.0.1:5173/**. Installation requires package-network access; i
 6. **Verify predictions:** verify the original, test a tampered byte, restore the original, or upload a candidate export. Download the cartridge and proof files for independent inspection.
 7. **Run library / Browser Cypher lab:** switch experiments or execute Cypher in the isolated WASM engine.
 
-### Start a live Antinuous experiment
+### Start a live experiment (SandBase or Antinuous)
 
 Start without `--replay`:
 
@@ -141,6 +143,16 @@ Start without `--replay`:
 # macOS / Linux
 .venv/bin/python -m cascade.cli web
 ```
+
+#### Option A: SandBase (`SANDBASE_API_KEY`, no Antinuous account required)
+
+Set `SANDBASE_API_KEY` in your environment (or enter it in **Connections → SandBase** / place it in ignored `.secrets/sandbase-api-key.txt`):
+
+1. Open **Connections → SandBase** and verify the key, daily data cap (`free_calls`), and persona/judge models (defaults to free `deepseek/deepseek-v4.1-flash:free`). Click **Fetch live SandBase model catalog** to inspect or compare other models (`deepseek/deepseek-v4-pro`, `moonshotai/kimi-k3.1-pro`, `anthropic/claude-sonnet-5.5`, `openai/gpt-6.2-sol`, `google/gemini-4-hydrogen`).
+2. Choose **New stress test** (or **Prévisions réelles** for a 15–20 bet rolling window batch), select **SandBase**, and toggle **Include real X/Twitter chatter** (`twitter/web/search-timeline`) to populate `SocialPost` seeds.
+3. To compare models on the exact same frozen Polymarket + X snapshot, pick an existing run under **Reuse frozen snapshot** (or pass the frozen `snapshot.json` to `cascade.cli run`).
+
+#### Option B: Antinuous (OAuth PKCE)
 
 1. Open **Connections → Connect Antinuous**, then complete the official sign-in. OAuth uses authorization-code + PKCE and requests `openid` only. Tokens stay in server memory; no offline access or refresh grant is requested.
 2. Verify the connection and validate the native adapter. The exercised persona model is `deepseek-v4.1-flash-1017`; judge `auto` resolved to `kimi-k3.1` in the recorded experiment. Provider availability may change. Runtime model metadata is recorded separately from the requested alias.
@@ -176,8 +188,11 @@ Run CLI commands using the virtual-environment Python. On macOS/Linux substitute
 
 ```powershell
 .venv\Scripts\python -m cascade.cli verify evidence/signed-live-forecast
-.venv\Scripts\python -m cascade.cli snapshot <market-slug> --out data/snapshot.json
-.venv\Scripts\python -m cascade.cli snapshot <market-slug> --comments --out data/snapshot.json
+.venv\Scripts\python -m cascade.cli snapshot <market-slug> --provider sandbase --x --news --out data/snapshot.json
+.venv\Scripts\python -m cascade.cli run <market-slug-or-snapshot.json> --provider sandbase --x --news --model-roster data/swarm-roster.json --out data/runs/my-run
+.venv\Scripts\python -m cascade.cli predictions-prepare --rolling16 --limit 20 --provider sandbase --x --news --model-roster data/swarm-roster.json
+.venv\Scripts\python -m cascade.cli predictions-run <batch-id> --local-only --confirm-allowance
+.venv\Scripts\python -m cascade.cli predictions-check <batch-id>
 .venv\Scripts\python -m cascade.cli resolve data/runs/<run-id>
 .venv\Scripts\python -m cascade.cli calibrate data/runs/<resolved-run-1> data/runs/<resolved-run-2> data/runs/<resolved-run-3> --out personas.lock.json
 ```
@@ -197,7 +212,8 @@ Normal replay, analysis and verification publish nothing. Live raw comments, acc
 - **Genuine protocol probe:** ten Antinuous rows on fictional input passed validation, Bolt write, HTTP/MCP read and persistent reopening. This was one batch probe, not ten independent persona requests.
 - **Full live integration:** 40 distinct persona run references, verified runtime DeepSeek IDs and one Kimi judge; 74 graph nodes and 143 seed/peer citation links. A sanitized report is in [docs/live-run-validation.json](docs/live-run-validation.json). The full raw live cartridge stays local.
 - **Public integrity proof:** the [Rekor record](https://rekor.sigstore.dev/api/v1/log/entries/108e9186e8c5677a94209d7bda764064b2cd3e3714d64fc2706138e0ef8883c43daf8a422a870f91) logged digest `0e5abb289fde1463438aeaf64c900458416f1c05e7e4cdf565dbb5ade5d700d1` at **2026-12-04 07:13:48 UTC**. Verification checks the pinned-key signed timestamp, artifact signature, digest and inclusion hashes. Checkpoint signature and author identity are not established. Timestamp-before-scheduled-end is not forecast skill.
-- **Reproducibility:** **92 local tests and 25 offline acceptance checks passed**, including native Bolt/HTTP/MCP transport, evaluation eligibility and failure recovery. Details are recorded in [the validation report](docs/VALIDATION.md). Inspection uses enforced read-only Relate connections and preserves cartridge bytes. GitHub Actions checks Linux and Windows; its native transport case is explicitly skipped unless the optional CLI is supplied. [Inspect workflow results](https://github.com/Aya-Jmd/cascade-lab/actions/workflows/verify.yml).
+- **Dec 8 20-Market Multi-Source SWARM Batch (`PREDICTIONS_DEC8`):** Completed all **20 open binary contracts** ending between `2026-12-08 16:00` and `2026-12-09 16:00` Paris across sports, crypto, social activity, macro central banking, and weather using a 7-vendor heterogeneous `model_roster`, staggered temperatures (`0.25–0.70`), X trends, News/Newsletter RSS, Tavily search, and live CLOB books (`20` Relate `Forecast` nodes in `audit.rl`, `20` signed `run.rl` cartridges + SVG citation graphs). See [docs/PREDICTIONS_DEC8.md](docs/PREDICTIONS_DEC8.md) and [docs/live-batch-validation.json](docs/live-batch-validation.json). Prospective accuracy gate **G2** stays **OPEN** until official resolutions settle.
+- **Reproducibility:** **137 pytest suite tests + 1 native Relate Bolt/HTTP/MCP transport test (`138` total), 10 JavaScript graph tests, and 31 HTTP/offline acceptance checks passed** after the SWARM upgrade. Details are recorded in [the validation report](docs/VALIDATION.md). Inspection uses enforced read-only Relate connections and preserves cartridge bytes. GitHub Actions checks Linux and Windows; its native transport case is explicitly skipped unless the optional CLI is supplied. [Inspect workflow results](https://github.com/Aya-Jmd/cascade-lab/actions/workflows/verify.yml).
 
 Herding lift is final swarm minus no-peer control. A flip crosses 0.5 between consecutive rounds. Fragility labels use disclosed heuristics: absolute lift ≥15pp plus type spread >20pp or >60% of flips from sentiment personas; type spread <12pp produces the cross-type-consensus label. These are simulation diagnostics, not identified real-world causal effects or calibrated trade signals.
 

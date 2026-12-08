@@ -1,16 +1,18 @@
 # Build gates
 
-Verified 4 December 2026. Implemented code, exercised integrations and prospective evaluation are different kinds of evidence.
+Updated 8 December 2026. Implemented code, exercised integrations and prospective evaluation are different kinds of evidence.
 
 | Gate | Status | Evidence / remaining work |
 |---|---|---|
-| Persistent Relate schema | PASS | Three synthetic cartridges; genuine ten-row probe; completed real-market cartridge |
+| Persistent Relate schema | PASS | Three synthetic cartridges; genuine ten-row probe; Dec 4 Antinuous cartridge; 20 Dec 8 SWARM `run.rl` cartridges + `audit.rl` batch store |
+| SandBase Polymarket + X/Web/LLM integration | PASS | Verified `polymarket/markets`, `polymarket/markets-slug`, `twitter/web/search-timeline`, `tavily/search`, `exa/search`, and 7-vendor heterogeneous `/v1/chat/completions` SWARM `model_roster` |
+| Anti-flat SWARM multi-phase orchestration | PASS | 10 distinct cognitive lenses (`T=0.25–0.70`), `Control -> Brainstorm -> Adversarial Debate -> Re-Brainstorm -> Judge`, public RSS News/Newsletter feeds; live spread widened from 0.0 pp (`smoke-fcb-mnc`) to 15–17 pp (`swarm-fcb-mnc`) and up to 52 pp across 20 batch markets |
 | Antinuous OAuth + MCP discovery | PASS | Standard authorization-code + PKCE, openid only; authenticated tool discovery |
 | G1a: ten valid provider rows | PASS | Genuine Antinuous response on explicitly fictional protocol-test input; requested auto, resolved DeepSeek V4.1 Flash |
 | G1: provider rows through Relate transports | PASS | Ten genuine rows written over Bolt, read through HTTP and native MCP, then reopened from probe.rl |
-| Fixed-population live orchestration | PASS | Forty separately scheduled persona requests plus one judge; ten no-peer control decisions and three ten-persona networked rounds |
-| Model provenance | PASS | Forty persona runtime IDs deepseek-v4.1-flash-1017; judge runtime kimi-k3.1; requested aliases stored separately |
-| G2: prospective model–persona calibration | OPEN | Preregistered evaluator, strict timing/model gates, event-group intervals and reliability bins implemented/tested; no eligible resolved evaluation set yet |
+| Fixed-population live orchestration | PASS | Forty separately scheduled persona requests plus one judge per run; completed on Dec 4 (`run-6bc2883aa988`) and all 20 markets on Dec 8 |
+| Model provenance | PASS | Exact runtime IDs verified per persona and judge across both Dec 4 DeepSeek/Kimi and Dec 8 7-vendor SWARM roster (`anthropic`, `deepseek`, `google`, `openai`, `x-ai`, `moonshotai`, `meta`) |
+| G2: prospective model–persona calibration | OPEN | Preregistered evaluator and Dec 8 20-market batch sealed (`docs/PREDICTIONS_DEC8.md`); official market resolutions pending, so prospective accuracy remains unverified |
 | Frozen public snapshot + comments | PASS | Gamma/CLOB capture, stable schema; five selected-market public comments fetched after explicit authorization |
 | Citation validation and graph tracing | PASS | Strict supplied-ID/source validation, independent arithmetic checks and nonempty native/WASM paths |
 | Integrity and tamper rejection | PASS | Hash, Ed25519 signature and fresh graph export agree; candidate tampering invalidates graph/hash/signature/timestamp checks |

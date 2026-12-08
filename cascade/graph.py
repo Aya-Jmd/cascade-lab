@@ -64,18 +64,19 @@ class Graph:
         q("CREATE (:Rumour {id:'rumour', text:$text})", {"text": snapshot.get("rumour", "")})
         q("MATCH (r:Rumour), (m:Market) CREATE (r)-[:ABOUT]->(m)")
         for post in snapshot["posts"]:
-            q("CREATE (s:SocialPost {id:$id, text:$text, url:$url, platform:$platform, embedding:vector($embedding, 64, FLOAT32)})",
-              {**post, "embedding": embedding(post["text"])})
+            q("CREATE (s:SocialPost {id:$id, text:$text, url:$url, platform:$platform, author:$author, embedding:vector($embedding, 64, FLOAT32)})",
+              {**post, "author": post.get("author", ""), "embedding": embedding(post["text"])})
         for group in ("control", "networked"):
             for p in PERSONAS:
-                q("CREATE (:Persona {id:$id, persona:$persona, name:$name, archetype:$archetype, group:$group})",
-                  {"id": f"{group}-{p['id']}", "persona": p["id"], "name": p["name"], "archetype": p["archetype"], "group": group})
+                q("CREATE (:Persona {id:$id, persona:$persona, name:$name, archetype:$archetype, group:$group, reasoning_pattern:$reasoning_pattern, evidence_focus:$evidence_focus})",
+                  {"id": f"{group}-{p['id']}", "persona": p["id"], "name": p["name"], "archetype": p["archetype"], "group": group,
+                   "reasoning_pattern": p.get("reasoning_pattern", p["brief"]), "evidence_focus": p.get("evidence_focus", "")})
         for n in range(4):
             q("CREATE (:Round {id:$id, n:$n})", {"id": f"r{n}", "n": n})
         for d in decisions:
             q("CREATE (:Decision {id:$id, persona:$persona, archetype:$archetype, group:$group, round:$round, model:$model, requested_model:$requested_model, runtime_model_verified:$runtime_verified, provider_run_ref:$provider_run_ref, action:$action, p_yes:$p_yes, confidence:$confidence, rationale:$rationale, embedding:vector($embedding, 64, FLOAT32)})",
               {**d, "id": d["decision_id"], "embedding": embedding(d["rationale"]), "requested_model":d.get("requested_model",d["model"]),
-               "runtime_verified":d.get("runtime_model_verified",False), "provider_run_ref":d.get("antinuous_run_ref","")})
+               "runtime_verified":d.get("runtime_model_verified",False), "provider_run_ref":d.get("provider_run_ref") or d.get("antinuous_run_ref","")})
             q("MATCH (p:Persona {id:$pid}), (d:Decision {id:$id}), (r:Round {id:$rid}), (m:Market) CREATE (p)-[:DECIDED]->(d), (d)-[:IN_ROUND]->(r), (d)-[:ABOUT]->(m)",
               {"pid": f"{d['group']}-{d['persona']}", "id": d["decision_id"], "rid": f"r{d['round']}"})
             for seed in d["cited_seed_ids"]:
@@ -146,9 +147,21 @@ class Graph:
 
     def network(self):
         decisions = self.query("MATCH (d:Decision) RETURN d.id AS id, d.persona AS persona, d.archetype AS archetype, d.group AS cohort, d.round AS round, d.p_yes AS p_yes, d.rationale AS text, d.model AS model, d.runtime_model_verified AS runtime_model_verified, d.confidence AS confidence ORDER BY round, id")
-        posts = self.query("MATCH (s:SocialPost) RETURN s.id AS id, s.text AS text, s.platform AS platform, s.url AS url")
+        posts = self.query("MATCH (s:SocialPost) RETURN s.id AS id, s.text AS text, s.platform AS platform, s.url AS url, s.author AS author")
         edges = self.query("MATCH (d:Decision)-[r:INFLUENCED_BY|SEEDED_BY]->(n) RETURN d.id AS source, n.id AS target, type(r) AS type, r.inferred AS inferred")
-        return {"nodes": decisions, "posts": posts, "edges": edges}
+        markets = self.query("MATCH (m:Market) RETURN m.id AS id, m.slug AS slug, m.question AS question, m.yes_price AS yes_price, m.snapshot_at AS snapshot_at, m.end_date AS end_date, m.closed AS closed")
+        judges = self.query("MATCH (j:Judge) RETURN j.id AS id, j.judge_model AS model, j.requested_model AS requested_model, j.runtime_model_verified AS runtime_model_verified, j.final_p_yes AS p_yes, j.call AS call, j.rationale AS rationale")
+        outcomes = self.query("MATCH (o:Outcome) RETURN o.y AS y, o.winner AS winner, o.source AS source, o.checked_at AS checked_at")
+        weighed = self.query("MATCH (j:Judge)-[r:WEIGHED]->(d:Decision) RETURN j.id AS source, d.id AS target, type(r) AS type")
+        return {
+            "nodes": decisions,
+            "posts": posts,
+            "edges": edges,
+            "market": markets[0] if markets else None,
+            "judge": judges[0] if judges else None,
+            "outcome": outcomes[0] if outcomes else None,
+            "weighed": weighed,
+        }
 
     def trace(self, question):
         # Lexical vector retrieval and Cypher traversal are executed in Relate.
@@ -171,7 +184,7 @@ class Graph:
         return self.query("MATCH (d:Decision), (o:Outcome) WITH d, o RETURN d.archetype AS archetype, d.group AS cohort, avg(d.brier) AS brier, avg(CASE WHEN (d.p_yes >= 0.5) = (o.y = 1) THEN 1.0 ELSE 0.0 END) AS hit_rate, count(*) AS n ORDER BY brier")
 
     def record_outcome(self, resolved):
-        if not resolved.get('resolved') or resolved.get('y') not in (0,1):
+        if resolved.get('resolved') is not True or type(resolved.get('y')) is not int or resolved['y'] not in (0,1):
             raise ValueError('Only a confirmed binary outcome can be scored')
         existing=self.query('MATCH (o:Outcome) RETURN o.y AS y')
         if existing and any(r['y']!=resolved['y'] for r in existing):

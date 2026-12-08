@@ -6,6 +6,7 @@ __pycache__/
 .secrets/
 .tools/
 data/
+PREDICTIONS/
 output/
 .cache/
 node_modules/
@@ -18,3 +19,4 @@ relate-*-spec.txt
 docs/relate-wasm-api.md
 scripts/install_target.py
 scripts/sync_target.py
+PROMPTS/

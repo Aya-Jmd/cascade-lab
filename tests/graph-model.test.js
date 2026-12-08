@@ -64,11 +64,20 @@ test('earlier replay rounds never leak future citation counts',()=>{
 test('all three fixtures yield deterministic finite layouts with bounded nodes',()=>{
   for(const fixture of ['viral-fakeout','durable-consensus','polarised-stalemate']){
     const g=JSON.parse(readFileSync(new URL(`../artifacts/${fixture}/browser-graph.json`,import.meta.url))).graph;
-    for(const mode of ['flow','agreement'])for(const round of [1,2,3]){
+    for(const mode of ['flow','agreement','logic'])for(const round of [1,2,3]){
       const view=scene(g,{mode,round}), positions=layout(view,mode,round);
       assert.deepEqual(positions,layout(view,mode,round));
       for(const p of Object.values(positions))assert.ok(Number.isFinite(p.x)&&p.x>=0&&p.x<=860&&Number.isFinite(p.y)&&p.y>=0&&p.y<=620);
       assert.equal(Object.keys(positions).length,view.nodes.length);
     }
   }
+});
+test('prediction logic view connects market, seeds, control, rounds, judge, and outcome',()=>{
+  const enriched={...graph,market:{id:'m',slug:'m',question:'Q?',yes_price:0.4,end_date:'2026-12-09T12:00:00Z'},judge:{id:'judge',model:'deepseek',p_yes:0.75,call:'YES',rationale:'r'},outcome:{y:1,winner:'Yes'}};
+  const view=scene(enriched,{mode:'logic'});
+  const positions=layout(view,'logic',3);
+  assert.ok(view.edges.some(e=>e.type==='WEIGHED' && e.source==='judge-node'));
+  assert.ok(view.edges.some(e=>e.type==='RESOLVED_AS' && e.source==='outcome-node'));
+  assert.ok(positions['market-node'] && positions['judge-node'] && positions['outcome-node']);
+  assert.equal(Object.keys(positions).length, view.nodes.length);
 });
