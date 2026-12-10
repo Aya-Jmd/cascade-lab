@@ -6,6 +6,10 @@ This folder holds the official **Neo4j Browser 2025.8.0** release, unmodified, u
 
 Three files are ours: `index.html`, which starts the app in place of its own start page, `release.json` and this README.
 
+## The Google API key in this folder is Neo4j's public key
+
+Secret scanners flag a Google API key (`AIzaSyA1…GHV4`) in [`app-dc9ac29cc23843aa487c.js`](app-dc9ac29cc23843aa487c.js). It is not a leaked secret and does not belong to this project. Neo4j publishes it [in the Neo4j Browser source code](https://github.com/neo4j/neo4j-browser/blob/2025.8.0/src/shared/modules/settings/settingsDuck.ts#L82) and ships it in every copy of the app, where it identifies their optional Browser Sync service. This page blocks connections to that service, so the key is never used here.
+
 ## How it works
 
 Neo4j Browser normally talks to a database server over a network connection, using the Bolt protocol. Here there is no server:
