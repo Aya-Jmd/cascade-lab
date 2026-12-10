@@ -1,5 +1,4 @@
 import init, {RelateDb} from '@relate/relate-wasm';
-import wasmUrl from '@relate/relate-wasm/relate_bg.wasm?url';
 let db;
 function query(statement,parameters=null){const result=JSON.parse(db.execute(statement,parameters?JSON.stringify(parameters):null));if(result.error)throw Error(typeof result.error==='string'?result.error:JSON.stringify(result.error));return result}
 function projection(){
@@ -22,7 +21,7 @@ function projection(){
 }
 self.onmessage=async({data})=>{try{
  if(data.type==='load'){
-  await init({module_or_path:wasmUrl});if(db)db.free();db=new RelateDb();
+  await init({module_or_path:data.engine});if(db)db.free();db=new RelateDb();
   if(data.graph.market){
    const m=data.graph.market;
    query('CREATE (:Market {id:$id, slug:$slug, question:$question, yes_price:$yes_price, end_date:$end_date})',{id:m.id||m.slug||'market',slug:m.slug||'',question:m.question||'',yes_price:Number(m.yes_price??0.5),end_date:m.end_date||''});
