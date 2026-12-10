@@ -91,6 +91,30 @@ def full_graph(graph):
     return {'nodes': nodes, 'relationships': [{'from': keys[e['a']], 'type': e['type'], 'to': keys[e['b']], 'properties': e['properties']} for e in edges]}
 
 
+def literal(value):
+    if isinstance(value, dict):
+        return '{' + ', '.join(f'`{k}`: {literal(v)}' for k, v in value.items()) + '}'
+    if isinstance(value, list):
+        return '[' + ', '.join(map(literal, value)) + ']'
+    return json.dumps(value, ensure_ascii=False)
+
+
+def cypher_script(full, title):
+    """A script that recreates the graph in any Neo4j database."""
+    lines = [f'// Cascade Lab: {title}', '// Run this in an EMPTY Neo4j database. Running it twice creates the graph twice.']
+    labels = {node['key']: node['label'] for node in full['nodes']}
+    for label in sorted(set(labels.values())):
+        rows = [{'key': n['key'], 'p': n['properties']} for n in full['nodes'] if n['label'] == label]
+        lines.append(f'UNWIND {literal(rows)} AS row CREATE (n:{label}) SET n = row.p, n._key = row.key;')
+    groups = {}
+    for r in full['relationships']:
+        groups.setdefault((labels[r['from']], r['type'], labels[r['to']]), []).append({'a': r['from'], 'b': r['to'], 'p': r['properties']})
+    for (a, kind, b), rows in groups.items():
+        lines.append(f'UNWIND {literal(rows)} AS row MATCH (a:{a} {{_key: row.a}}), (b:{b} {{_key: row.b}}) CREATE (a)-[r:{kind}]->(b) SET r = row.p;')
+    lines.append('MATCH (n) WHERE n._key IS NOT NULL REMOVE n._key;')
+    return '\n'.join(lines) + '\n'
+
+
 def write_json(path, value, **options):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, ensure_ascii=False, **options), encoding='utf-8', newline='\n')
@@ -114,6 +138,7 @@ def main(viewer_only=False):
         slug = network['market']['slug']
         write_json(VIEWER/f'{slug}.json', network, separators=(',', ':'))
         write_json(VIEWER/f'neo4j/{slug}.json', full, separators=(',', ':'))
+        (target/'graph.cypher').write_text(cypher_script(full, network['market']['question']), encoding='utf-8', newline='\n')
         index.append({'id': slug, 'title': network['market']['question'], 'provenance': export['provenance'],
                       'store': target.relative_to(ROOT).as_posix()+'/run.rl'})
         print(slug, len(full['nodes']), len(full['relationships']))
