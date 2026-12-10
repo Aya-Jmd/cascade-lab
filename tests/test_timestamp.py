@@ -41,6 +41,7 @@ def test_tampered_timestamp_and_wrong_prediction_fail():
 
 
 def test_dec8_swarm_evidence_bundles_verify_hashes_signatures_and_rekor_receipts():
+    from datetime import datetime
     from pathlib import Path
     from cascade.proof import verify
     from cascade.resolution import validate
@@ -51,6 +52,7 @@ def test_dec8_swarm_evidence_bundles_verify_hashes_signatures_and_rekor_receipts
     assert proto['valid'] and proto['sha256'] == record['protocol_sha256']
     rekor_count = 0
     outcome_count = 0
+    readme = (batch_dir / 'README.md').read_text(encoding='utf-8')
     for item in record['markets']:
         slug = item['slug']
         folder = batch_dir / slug
@@ -65,5 +67,11 @@ def test_dec8_swarm_evidence_bundles_verify_hashes_signatures_and_rekor_receipts
         if (folder / 'outcome.json').exists():
             captured = json.loads((folder / 'outcome.json').read_text(encoding='utf-8'))
             assert validate(captured, slug)['resolved'] is True
+            market = captured['raw_market']
+            closed = datetime.fromisoformat(market['closedTime'][:19] + '+00:00')
+            if res['public_timestamp_verified']:
+                assert res['timestamp']['integrated_time'] < closed.timestamp()
+            row = next(line for line in readme.splitlines() if f"https://polymarket.com/event/{market['events'][0]['slug']})" in line)
+            assert closed.strftime('**%d Dec %H:%M**') in row
             outcome_count += 1
-    assert rekor_count == 13 and outcome_count == 2
+    assert rekor_count == 13 and outcome_count == 20

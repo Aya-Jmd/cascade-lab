@@ -2,7 +2,7 @@
 
 Sanitized record of the **20 open binary Polymarket forecasts** generated via SandBase + multi-source intelligence feeds + Relate 1.5.0 for contracts ending between `2026-12-08 16:00` and `2026-12-09 16:00` (`Europe/Paris`).
 
-> **Epistemic notice:** All 20 markets were open at forecast capture (`2026-12-08T11:26Z`–`12:18Z`), and all 20 canonical SHA-256 digests were committed to GitHub in `e7f8ad3e7dd42053f753b523be4c05995f9bf36c` (GitHub Actions CI `48061363826`, `2026-12-08T12:36:24Z`) hours before any contract ended (`16:15Z` onward). In addition, **13 still-open contracts (#8–#20)** carry independent Sigstore Rekor receipts logged `2026-12-08T18:45:48Z`–`18:46:20Z` (`before_scheduled_end=true`), and all 20 sanitized proof bundles (`predictions.json`, `proof.json`, dossiers, Rekor receipts, and 2 Gamma settlement captures) are published under [`evidence/dec8-swarm-batch/`](../evidence/dec8-swarm-batch/README.md). As of `2026-12-08T18:11:25Z`, **2/20** Bitcoin contracts (`17:00Z` window) have officially settled via `predictions-check --source gamma` and **18/20** remain pending. Build gate **G2** (prospective calibrated accuracy) stays **OPEN**: 2 same-day BTC contracts are descriptive early data, not a statistically powered evaluation. Raw provider caches, local keys, and private `.rl` cartridges stay gitignored under `PREDICTIONS/` and `data/`.
+> **Epistemic notice:** All 20 markets were open at forecast capture (`2026-12-08T11:26Z`–`12:18Z`), and all 20 canonical SHA-256 digests were committed to GitHub in `e7f8ad3e7dd42053f753b523be4c05995f9bf36c` (GitHub Actions CI `48061363826`, `2026-12-08T12:36:24Z`) hours before any contract ended (`16:15Z` onward). In addition, **13 still-open contracts (#8–#20)** carry independent Sigstore Rekor receipts logged `2026-12-08T18:45:48Z`–`18:46:20Z` (`before_scheduled_end=true`), and all 20 sanitized proof bundles (`predictions.json`, `proof.json`, dossiers, Rekor receipts, and 20 Gamma settlement captures) are published under [`evidence/dec8-swarm-batch/`](../evidence/dec8-swarm-batch/README.md). All **20/20** contracts have settled (checked `2026-12-10T07:17:44Z`). Build gate **G2** (prospective calibrated accuracy) stays **OPEN**: 20 partly related contracts are descriptive data, not a statistically powered evaluation. Public copies of the `.rl` graphs are in the same folder; raw provider caches and local keys stay private.
 
 ## Architecture & Anti-Flat-Prediction Design
 
@@ -31,7 +31,7 @@ To eliminate the homogeneous "flat prediction" echo effect (where one model at f
 ## 20 Completed Markets (`2026-12-08_1600-to-2026-12-09_1600`)
 - **Protocol SHA-256:** `e47b602571f3300634e811ccdc6d1891de574033634dcc22ab4e1e618c869a1a`
 - **Window (Paris):** `2026-12-08T16:00:00+01:00` → `2026-12-09T16:00:00+01:00`
-- **Relate `audit.rl`:** `20` verified `Forecast` nodes (`13` linked to `PublicTimestamp` nodes via `TIMESTAMPED_BY`, `2` linked to `ObservedOutcome` nodes via `SCORED_AGAINST`); each market also seals an independent `run.rl` cartridge, `graph.svg`, and Ed25519 signature, with sanitized verification bundles exported to [`evidence/dec8-swarm-batch/`](../evidence/dec8-swarm-batch/README.md).
+- **Relate `audit.rl`:** `20` verified `Forecast` nodes (`13` linked to `PublicTimestamp` nodes via `TIMESTAMPED_BY`, `20` linked to `ObservedOutcome` nodes via `SCORED_AGAINST`); each market also seals an independent `run.rl` cartridge, `graph.svg`, and Ed25519 signature, with sanitized verification bundles exported to [`evidence/dec8-swarm-batch/`](../evidence/dec8-swarm-batch/README.md).
 
 | # | Market (`slug`) | End UTC | Mkt YES | Ctrl Mean (Spread) | R3 Mean (Spread) | Judge | SWARM Verdict | Seeds Captured |
 |---:|---|---|---:|---:|---:|---|---|---|
@@ -60,17 +60,35 @@ To eliminate the homogeneous "flat prediction" echo effect (where one model at f
 Every completed market stores its full epistemic graph inside `run.rl` (`Market`, `Persona` with `reasoning_pattern`, `SocialPost`, `Source`, `Round`, `Decision`, `Judge`) connected via `DECIDED`, `IN_ROUND`, `ABOUT`, `SEEDED_BY`, `INFLUENCED_BY`, `CITES`, `WEIGHED`, and (once settled) `RESOLVED_AS`.
 The interactive **Prediction logic** view in Cascade Lab (`ui/src/DiscussionGraph.jsx`) and batch **Relate Graph (`audit.rl`)** panel (`ui/src/PredictionBatch.jsx`) render these relationships directly from read-only Cypher queries.
 
-## Early Official Outcome Check (`2026-12-08T18:11:25Z`)
-Checked via `.venv\Scripts\python -m cascade.cli predictions-check 2026-12-08_1600-to-2026-12-09_1600 --source gamma` (read-only Polymarket Gamma API fallback after SandBase reached its `100/100` daily data cap):
-- **Settled so far:** `2 / 20` (`18` pending official resolution)
-- **Judge hits:** `2 / 2` (`100%` vs `1 / 2` for frozen market `>= 0.5`)
-- **Descriptive mean Brier (`n = 2` same-day BTC contracts):** Judge `0.0900` · SWARM R3 `0.0849` · Control `0.1065` · Frozen Market `0.2445`
+## Final results (`2026-12-10T07:17:44Z`)
+Read from the public Polymarket Gamma API with `predictions-check --source gamma`:
+- **Settled:** `20 / 20`
+- **Correct calls:** judge `17 / 20`, frozen market price `17 / 20`. The judge answered NO every time, so always answering NO would also score `17 / 20`.
+- **Mean Brier score (lower is better):** SWARM R3 `0.1680` · Judge `0.1711` · Control `0.1741` · Frozen market `0.1887`
 
-| Market (`slug`) | Outcome (`y`) | Frozen Market (`p_yes`) | Control / R3 Mean | SWARM Judge (`call`) | Judge Brier vs Market Brier |
-|---|---:|---:|---:|---|---:|
-| `bitcoin-above-50k-on-december-8-2026` | `0` (`NO`) | `7.7%` | `15.5%` / `9.1%` | **NO `6.0%`** (correct) | `0.0036` vs `0.0059` |
-| `btc-updown-1d-1796662800` | `0` (`NO` / `Down`) | `69.5%` | `43.5%` / `40.2%` | **NO `42.0%`** (contrarian flip correct) | `0.1764` vs `0.4830` |
+| # | Market (`slug`) | Result | Frozen market | Control / R3 mean | Judge | Judge Brier vs market |
+|---:|---|---|---:|---:|---|---:|
+| 1 | `itsb-asc-sta-2026-12-08-sta` | NO | 20.5% | 22.1% / 21.5% | NO 21.0% ✅ | `0.0441` vs `0.0420` |
+| 2 | `bitcoin-above-50k-on-december-8-2026` | NO | 7.7% | 15.4% / 9.0% | NO 6.0% ✅ | `0.0036` vs `0.0059` |
+| 3 | `btc-updown-1d-1796662800` | NO | 69.5% | 43.5% / 40.2% | NO 42.0% ✅ | `0.1764` vs `0.4830` |
+| 4 | `elon-musk-of-tweets-december-1-december-8-2026-540-559` | NO | 0.1% | 1.6% / 0.6% | NO 0.1% ✅ | `0.0000` vs `0.0000` |
+| 5 | `ucl-vf-fey-2026-12-08-fey` | NO | 31.5% | 29.7% / 29.2% | NO 29.0% ✅ | `0.0841` vs `0.0992` |
+| 6 | `ucl-vil-sf-2026-12-08-sf` | NO | 5.5% | 5.5% / 4.2% | NO 4.0% ✅ | `0.0016` vs `0.0030` |
+| 7 | `itsb-sam-mod-2026-12-08-mod` | NO | 44.5% | 40.9% / 37.2% | NO 38.0% ✅ | `0.1444` vs `0.1980` |
+| 8 | `elc-bbr-nor-2026-12-08-nor` | NO | 46.5% | 42.4% / 41.3% | NO 42.0% ✅ | `0.1764` vs `0.2162` |
+| 9 | `elc-wre-cha-2026-12-08-wre` | YES | 55.5% | 52.4% / 48.6% | NO 47.0% ❌ | `0.2809` vs `0.1980` |
+| 10 | `elc-whu-mid-2026-12-08-exact-score-0-2` | YES | 4.5% | 3.7% / 4.6% | NO 4.0% ❌ | `0.9216` vs `0.9120` |
+| 11 | `ucl-aek1-gal-2026-12-08-gal` | NO | 34.5% | 38.3% / 35.7% | NO 35.0% ✅ | `0.1225` vs `0.1190` |
+| 12 | `ucl-ast-psg-2026-12-08-psg` | NO | 47.5% | 43.4% / 44.3% | NO 45.0% ✅ | `0.2025` vs `0.2256` |
+| 13 | `ucl-bay-slp-2026-12-08-slp` | YES | 5.5% | 4.6% / 4.9% | NO 4.0% ❌ | `0.9216` vs `0.8930` |
+| 14 | `ucl-fcb-mnc-2026-12-08-draw` | NO | 21.5% | 19.9% / 22.4% | NO 21.0% ✅ | `0.0441` vs `0.0462` |
+| 15 | `ucl-mnu-rbl-2026-12-08-mnu` | NO | 47.5% | 45.2% / 43.0% | NO 44.0% ✅ | `0.1936` vs `0.2256` |
+| 16 | `ucl-nap-bru-2026-12-08-draw` | NO | 22.5% | 25.8% / 23.4% | NO 23.5% ✅ | `0.0552` vs `0.0506` |
+| 17 | `ucl-rom-spo-2026-12-08-spo` | NO | 15.5% | 19.8% / 17.4% | NO 16.0% ✅ | `0.0256` vs `0.0240` |
+| 18 | `will-the-bank-of-canada-make-no-change-to-the-target-for-the-overnight-rate-at-the-december-interest-rate-announcement-20260908230600014` | NO | 4.5% | 10.2% / 6.2% | NO 4.5% ✅ | `0.0020` vs `0.0021` |
+| 19 | `lowest-temperature-in-nyc-on-december-9-2026-44-45f` | NO | 9.0% | 9.0% / 8.2% | NO 9.0% ✅ | `0.0081` vs `0.0081` |
+| 20 | `lowest-temperature-in-seoul-on-december-9-2026-0c` | NO | 15.0% | 11.4% / 12.1% | NO 12.0% ✅ | `0.0144` vs `0.0225` |
 
-*Caveat:* Both settled contracts belong to the December 8 `17:00Z` Bitcoin window, and pre-close existence for #1–#7 rests on the public GitHub push & CI log (`e7f8ad3` / `48061363826` at `2026-12-08T12:36:24Z`) verified against [`evidence/dec8-swarm-batch/`](../evidence/dec8-swarm-batch/README.md), while #8–#20 also carry independent Sigstore Rekor receipts (`before_scheduled_end=true`). Re-run `predictions-check` once the remaining 18 contracts settle (`2026-12-08T17:45Z`–`2026-12-09T12:00Z`).
+*Caveat:* these differences are descriptive. Twenty bets, several on the same evening or asset, cannot establish skill. Timestamps for #1-#7 rest on the public GitHub record (`e7f8ad3`, CI run `48061363826` started `2026-12-08T12:36:24Z`); #8-#20 also carry Rekor receipts. Closing times and links are in the [evidence table](../evidence/dec8-swarm-batch/README.md).
 
 See [live-batch-validation.json](live-batch-validation.json) for machine-readable per-market metadata and Ed25519 prediction digests.

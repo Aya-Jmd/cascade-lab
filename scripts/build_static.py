@@ -20,4 +20,4 @@ for folder in ['assets','licenses']:
             if old.is_file() and old.name not in expected and re.fullmatch(r'.+-[A-Za-z0-9_-]{8}\.(js|css|wasm)',old.name):old.unlink()
     shutil.copytree(build/folder,docs/folder,dirs_exist_ok=True)
 (docs/'.nojekyll').write_text('',encoding='utf-8')
-print('Static Relate WASM demo built at docs/index.html. It embeds only the three labelled synthetic graph projections.')
+print('Static Relate WASM demo built at docs/index.html. It embeds three labelled synthetic graphs; real predictions load from docs/graphs (scripts/publish_graphs.py).')

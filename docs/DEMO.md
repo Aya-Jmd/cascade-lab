@@ -1,17 +1,30 @@
-# Ninety-second demonstration
+# Demo video script (about 100 seconds)
 
-Use claims supported by the completed gates. Record your own screen and narration. Do not label fixture decisions as Antinuous outputs.
+The rules allow up to 2 minutes. Record your own screen and voice. Start from the [Galatasaray graph](https://aya-jmd.github.io/cascade-lab/?graph=ucl-aek1-gal-2026-12-08-gal), already loaded.
 
-0–12 s: Open the viral fake-out. “When a crowd moves a prediction market, is it independent evidence or one repeated story? Cascade Lab traces the difference.” Point out the synthetic replay label unless using an actual completed live run.
+**0-15 s. The problem.** Show the graph.
+"Ten AIs agree on a prediction. Is that strong evidence, or one article repeated ten times? Cascade Lab finds out."
 
-12–30 s: Show market reference, independent control, swarm and herding contrast. Explain that ten matched persona slots see the same frozen evidence; the control never sees peer reasons. Three networked rounds each see only earlier-round decisions.
+**15-35 s. The graph.** Stay on **Information flow** and replay the rounds.
+"This is a real prediction: will Galatasaray win? Sources are on the left. Ten AIs answer, then read and challenge each other over three rounds. Every arrow is a citation stored in Relate."
 
-30–52 s: Open Agreement map, then click “Who changed their mind most?” Read its before/after probability and rationale. Switch to Information flow and select the shared seed. “Dashed lines mean similar forecasts. Solid arrows follow recorded citations through Relate. These AIs can agree while repeating the same seed.” Replay the rounds to show the change.
+**35-60 s. The finding.** Scroll to the Cypher workbench and press **Run Cypher** on **Hidden influence**. Point at the first row.
+"This BBC article stands behind all ten final answers, but none of them cites it. You only see that by following the relationships. Across our 20 real predictions, more than half of the influence is hidden like this."
 
-52–65 s: Switch to durable consensus and then polarised stalemate. Explain why one average can hide distinct archetypes. These are illustrative mechanisms, not evidence of profitable trading.
+**60-75 s. Explore.** Click the BBC source, then pick another prediction from the list.
+"Every prediction is its own Relate file. This is the real database, running in the browser."
 
-65–82 s: Open the genuine run's Verify page. Show hash, signature, current graph match and the verified public Rekor timestamp. Click “Test a tampered byte.” Show mismatch, then restore original verification. “The signature detects modification. The public log attests to this digest before the scheduled end; it does not prove forecasting accuracy.”
+**75-90 s. Trust.** Open the [evidence table](../evidence/dec8-swarm-batch/README.md) and click one **view in Rekor** link.
+"Each prediction's hash was public before its bet's scheduled end, and every bet links to its result."
 
-82–95 s: Download the `.rl` cartridge. Show one Cypher query and the offline launch command. “One portable graph, every decision and citation, reproducible without accounts.”
+**90-100 s. Close.** Show the README.
+"Cascade Lab: is it consensus, or an echo? Built on Relate."
 
-Antinuous has now been verified through a genuine ten-row integration probe and a complete forty-persona-plus-judge market experiment. Use that real run for the main demonstration, then clearly label the three contrasting cases as synthetic. The browser-only inspector can also serve as a working account-free demo. Never show tokens, account email, claim codes or private account pages in a recording. No video has been recorded or uploaded yet.
+## Keep it accurate
+
+- Say "recorded influence" or "citations", not "proof that one AI copied another".
+- Do not claim the predictions beat the market. The judge got 17 of 20, the same as the market price, and answered NO every time.
+- Call **viral fake-out**, **durable consensus** and **polarised stalemate** fictional examples.
+- Never show tokens, account emails or private account pages.
+
+No video has been recorded yet.

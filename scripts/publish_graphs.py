@@ -1,0 +1,107 @@
+"""Rebuild private run.rl cartridges as public copies, and export them for the browser viewer.
+
+Every node and relationship is kept. Third-party text is not republished: X posts and
+Polymarket comments become a pointer to their source, web excerpts are cut to their title,
+and personal profile pages lose their text, author and address. Each copy is written to a
+new file, so removed text cannot survive in the store's history.
+
+Usage: python scripts/publish_graphs.py   (needs the ignored PREDICTIONS/ and data/ folders)
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from cascade.graph import Graph
+from cascade.proof import verify
+
+BATCH = ROOT/'PREDICTIONS/2026-12-08_1600-to-2026-12-09_1600'
+PUBLIC_BATCH = ROOT/'evidence/dec8-swarm-batch'
+DEC4 = ROOT/'data/runs/run-6bc2883aa988'
+PUBLIC_DEC4 = ROOT/'evidence/signed-live-forecast'
+VIEWER = ROOT/'docs/graphs'
+PROFILE = re.compile(r'^https?://([\w-]+\.)?linkedin\.com/', re.I)
+WITHHELD = 'Personal profile page returned by web search. Withheld from the public copy.'
+
+
+def public_post(post):
+    """Return the publishable version of one SocialPost node."""
+    post = dict(post)
+    url, text = post.get('url') or '', post.get('text') or ''
+    if PROFILE.match(url):
+        return {**post, 'text': WITHHELD, 'author': '', 'url': ''}
+    if post['platform'] == 'X':
+        return {**post, 'text': f"X post by @{post['author']}. Text not republished; open the source link to read it."}
+    if post['id'].startswith('comment-'):
+        return {**post, 'text': 'Public Polymarket comment. Text not republished; see the market page.', 'author': ''}
+    if post['id'].startswith('web-') or len(text) > 250:
+        text = text.split(' — ')[0]
+    return {**post, 'text': text[:250]}
+
+
+def public_copy(source, target):
+    original = Graph(source, read_only=True)
+    try:
+        nodes = original.query('MATCH (n) RETURN elementId(n) AS e, labels(n)[0] AS label, properties(n) AS p')
+        edges = original.query('MATCH (a)-[r]->(b) RETURN elementId(a) AS a, elementId(b) AS b, type(r) AS type, properties(r) AS p')
+    finally:
+        original.close()
+    if target.exists():
+        target.unlink()
+    graph = Graph(target)
+    try:
+        keys, profiles = {}, 0
+        for label in sorted({n['label'] for n in nodes if 'id' in n['p']}):
+            graph.query(f'CREATE CONSTRAINT {label.lower()}_id IF NOT EXISTS FOR (n:{label}) REQUIRE n.id IS UNIQUE', write=True)
+        for node in nodes:
+            p = dict(node['p'])
+            if node['label'] == 'SocialPost':
+                p = public_post(p)
+            if node['label'] == 'Source' and PROFILE.match(p['url']):
+                profiles += 1
+                p = {'id': f'withheld-profile-{profiles}', 'url': ''}
+            if 'provider_run_ref' in p:
+                p['provider_run_ref'] = ''
+            keys[node['e']] = (node['label'], p.get('id'))
+            graph.query(f"CREATE (n:{node['label']}) SET n=$p", {'p': p}, write=True)
+        for edge in edges:
+            (la, a), (lb, b) = keys[edge['a']], keys[edge['b']]
+            # Outcome is the only node without an id, and a run has at most one.
+            match = f'MATCH (a:{la} {{id:$a}}), (b:{lb}' + (' {id:$b})' if b is not None else ')')
+            graph.query(f"{match} CREATE (a)-[r:{edge['type']}]->(b) SET r=$p", {'a': a, 'b': b, 'p': edge['p']}, write=True)
+        counts = [graph.query(q)[0]['c'] for q in ('MATCH (n) RETURN count(n) AS c', 'MATCH ()-[r]->() RETURN count(r) AS c')]
+    finally:
+        graph.close()
+    if counts != [len(nodes), len(edges)]:
+        raise ValueError(f'{target}: expected {len(nodes)} nodes and {len(edges)} relationships, wrote {counts}')
+    return counts
+
+
+def main():
+    runs = [(BATCH/item['slug'], PUBLIC_BATCH/item['slug'])
+            for item in json.loads((ROOT/'docs/live-batch-validation.json').read_text(encoding='utf-8'))['markets']]
+    runs.append((DEC4, PUBLIC_DEC4))
+    VIEWER.mkdir(parents=True, exist_ok=True)
+    index = []
+    for source, target in runs:
+        counts = public_copy(source/'run.rl', target/'run.rl')
+        graph = Graph(target/'run.rl', read_only=True)
+        try:
+            network, export = graph.network(), graph.export()
+        finally:
+            graph.close()
+        if not verify(target, graph_predictions=export)['graph_match']:
+            raise ValueError(f'{target}: public graph does not match the signed predictions')
+        slug = network['market']['slug']
+        (VIEWER/f'{slug}.json').write_text(json.dumps(network, ensure_ascii=False, separators=(',', ':')), encoding='utf-8', newline='\n')
+        index.append({'id': slug, 'title': network['market']['question'], 'provenance': export['provenance'],
+                      'store': target.relative_to(ROOT).as_posix()+'/run.rl'})
+        print(slug, counts)
+    (VIEWER/'index.json').write_text(json.dumps(index, ensure_ascii=False, indent=1)+'\n', encoding='utf-8', newline='\n')
+    print('audit', public_copy(BATCH/'audit.rl', PUBLIC_BATCH/'audit.rl'))
+
+
+if __name__ == '__main__':
+    main()

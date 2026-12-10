@@ -2,48 +2,66 @@
 
 ## Title
 
-Cascade Lab: connected conviction
+Cascade Lab: consensus or echo?
 
 ## One-line pitch
 
-A Relate-native stress test that traces which evidence and peer decisions drive a prediction-market swarm.
+When a group of AIs agrees, is it strong evidence or an echo? Cascade Lab uses Relate to trace every opinion back to its source.
 
 ## Inspiration
 
-A rising market price can hide a shared assumption. We wanted a way to inspect the evidence chain behind conviction and compare it with a matched group that never sees peer reasons.
+It is now common to ask several AIs the same question and trust the answer when they agree. But ten matching answers can all rest on one article that spread from AI to AI. The answers alone cannot show that. The relationships between them can.
 
 ## What it does
 
-Cascade Lab freezes a Polymarket snapshot (directly via Gamma/CLOB or via SandBase) with optional real X/Twitter search posts (`twitter/web/search-timeline`) and public Polymarket comments, then runs ten persona slots through Antinuous or SandBase's OpenAI-compatible LLM gateway (including free `deepseek/deepseek-v4.1-flash:free` or selectable frontier models for side-by-side comparison on the same frozen snapshot). Ten separate no-peer control requests establish a baseline. Three networked rounds then receive only earlier-round reasons, with explicit IDs they can cite. A separate judge weighs the final round. Relate stores the decisions, models, sources and influence edges in one portable `.rl` cartridge, and batch evaluations maintain an `audit.rl` ledger across markets.
+Cascade Lab gives ten AI personas a real Polymarket question and the same sources: news, newsletters, X posts and market data. They answer once alone, then over three rounds in which they read and challenge each other. Every answer records the sources and the earlier answers it relied on, and a separate judge makes the final call.
 
-The dashboard compares cohort conviction, groups shifts by persona type, renders the full end-to-end **Prediction logic** Relate graph (`Market + X/Comment Seeds -> Control / Rounds 1-3 -> Judge WEIGHED -> Outcome`) alongside Agreement map and Information flow, and highlights exact paths returned by graph queries. A shared-evidence audit measures unique seed reach and overlapping final-decision pairs, making repeated evidence visible even when the group agrees. A second Relate engine runs in a browser Web Worker so judges can execute Cypher over three labelled replay scenarios (or local cartridges when served locally) without Antinuous accounts.
+Relate stores all of this as one graph per prediction. Following the links from a final answer, through the answers it cites, to the original sources shows where a consensus really comes from.
 
-Canonical prediction exports are hashed and signed. A real experiment's digest has a verified public Rekor signed timestamp. Only the digest, signature and public key were published to that log.
+**What we found in 20 real predictions:** the final answers cite a source themselves 734 times. Following citations between AIs reveals 1,544 source-to-answer links, so more than half (52%) of the recorded influence is invisible without the graph. In one prediction, a BBC article stands behind all 10 final answers, and none of them cites it.
+
+All 20 graphs open in the browser demo with one click, with no account or install.
+
+## How it uses Relate
+
+- **Mode:** single file. Each prediction is one `run.rl`; `audit.rl` links the batch to its timestamps and results. A prediction is a sealed record, so one file can be signed, shared, verified and replayed on its own.
+- **What connects to what:** `Persona -DECIDED-> Decision -INFLUENCED_BY-> Decision -SEEDED_BY-> SocialPost`, plus `CITES`, `IN_ROUND`, `ABOUT`, `WEIGHED` (judge) and `RESOLVED_AS` (result).
+- **Multi-hop traversal** finds hidden influence and shared sources.
+- **Vector search plus traversal** finds the sources related to a question, then the answers they reached. The vectors are lexical hashes, not a semantic model.
+- **WebAssembly** runs real Cypher in the browser demo.
+- **MCP** gives AI agents two read-only tools over a prediction graph.
+- **Bolt and HTTP** are tested against the Relate server with the Neo4j Python driver.
+
+## Who it helps
+
+Anyone deciding how much to trust a multi-agent answer: people building agent systems, analysts and researchers. Instead of "8 of 10 agents agree", they can see whether those eight rest on different evidence or on the same article.
 
 ## How we built it
 
-Original Python orchestration and React UI; embedded Relate 1.5.0; a tested Bolt/HTTP/MCP adapter; Relate WASM; Antinuous's authenticated MCP run protocol; SandBase Polymarket + X/Twitter (`twitter/web/search-timeline`) + `/v1/chat/completions` provider (`SANDBASE_API_KEY`); Polymarket public Gamma/CLOB data; Ed25519 integrity proofs; and a hash-only Rekor verifier with a pinned log key.
+Python orchestration and a React interface, with embedded Relate 1.5.0 and Relate WebAssembly. The 20 predictions of 8 December used models from seven vendors (Anthropic, DeepSeek, Google, Meta, Moonshot, OpenAI, xAI) through SandBase. An earlier prediction used Antinuous.
 
-The core graph relationships are DECIDED, IN_ROUND, ABOUT, INFLUENCED_BY, SEEDED_BY, CITES, WEIGHED and RESOLVED_AS. Cohort metrics, citation centrality, scoring and influence paths are queried from Relate itself.
+## Can the predictions be trusted?
 
-## What is demonstrated
+Each prediction is hashed and signed, and its hash was public before the bet's scheduled end: 13 in the Sigstore Rekor log, 7 in a GitHub commit. Anyone can check this with one command, and the repository links every bet to its Polymarket page.
 
-- A genuine ten-row Antinuous protocol test passed Bolt write, HTTP/MCP read and persistent reopening.
-- A full Dec 4 live experiment completed forty separate persona runs and one judge (`run-6bc2883aa988`), and a Dec 8 multi-vendor SWARM batch completed all 20 open binary contracts (`audit.rl` + `docs/PREDICTIONS_DEC8.md`) combining X/Twitter trends, public News/Newsletter RSS, Tavily search, and live CLOB books across 7 distinct AI labs (`DeepSeek`, `Anthropic`, `Google`, `OpenAI`, `xAI`, `Moonshot`, `Meta`).
-- Three contrasting synthetic cartridges reproduce graph exploration without accounts.
-- Tampering fails signature, hash and graph comparisons; the original restores them.
-- A real Dec 4 experiment's digest has a verified public Rekor signed timestamp (`evidence/signed-live-forecast/`), and all 20 Dec 8–9 SWARM forecasts have sanitized verifiable proof bundles published under `evidence/dec8-swarm-batch/` (matching pre-close GitHub commit `e7f8ad3` at `12:36:24Z`, plus 13 independent `before_scheduled_end=true` Rekor receipts for markets #8–#20).
-- `142` Python tests (`141` unit/integration + `1` native Relate transport), `11` JS graph tests, and `31` offline acceptance checks pass.
+## Limits
 
-## Limits and next steps
+- Citations are reported by the AIs, and all ten receive the same sources. They show recorded influence and overlap, not proven causation.
+- We do not claim forecasting skill. The judge got 17 of 20 right, the same as the market price, and it answered NO every time. Always answering NO would also score 17.
+- In the public graphs, the text of X posts and comments is replaced by links to the source.
+- The project does not trade or connect to a wallet.
 
-Herding lift is a model-simulation contrast, not an identified real-world causal effect. Lexical hash-vector retrieval is disclosed; no semantic embedding model is claimed. Separately scheduled calls can still share model biases. Model–persona calibration and prospective predictive skill remain unverified. The project has no trading or wallet functionality.
+## What's next
 
-The next step is a prospective, timestamped resolved-market evaluation across multiple model/persona pairs. A preregistered evaluator now checks model/timing eligibility, compares paired Brier losses against the frozen market baseline, groups related events for uncertainty and reports calibration bins. The required prospective resolved evidence set does not yet exist.
+Test whether predictions built on independent sources beat those built on one shared source, using a larger set of registered, timestamped predictions.
+
+## Running it, and API keys
+
+The browser demo and the local replay need no key. Live predictions need a SandBase key, entered in **Connections → SandBase** or set as `SANDBASE_API_KEY`. Defaults and model choices are in the README.
 
 ## Tools and AI disclosure
 
-Relate, Antinuous, SandBase, Polymarket public APIs, React, Vite, Lucide, Neo4j Python driver, Cryptography and Sigstore Rekor. Codex and Gemini assisted implementation, tests and documentation. No AlphaSwarm source or frontend was copied; the older plan supplied conceptual background only. Third-party licenses and original-work attribution are in the repository.
+Relate, Antinuous, SandBase, Polymarket public APIs, React, Vite, Lucide, Neo4j Python driver, Cryptography and Sigstore Rekor. Codex, Gemini and Claude assisted implementation, tests and documentation. No AlphaSwarm source or frontend was copied; the older plan supplied conceptual background only. Third-party licenses and original-work attribution are in the repository.
 
 ## Final fields to confirm
 

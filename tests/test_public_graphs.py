@@ -1,0 +1,59 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from cascade.graph import Graph
+from cascade.proof import verify
+from scripts.publish_graphs import WITHHELD, public_post
+
+ROOT = Path(__file__).resolve().parents[1]
+INDEX = json.loads((ROOT/'docs/graphs/index.json').read_text(encoding='utf-8'))
+HIDDEN = (ROOT/'queries/hidden_influence.cypher').read_text(encoding='utf-8').strip().rstrip(';')
+
+
+@pytest.mark.parametrize('item', INDEX, ids=lambda item: item['id'][:40])
+def test_public_graph_matches_signed_prediction_and_withholds_third_party_text(item):
+    store = ROOT/item['store']
+    graph = Graph(store, read_only=True)
+    try:
+        result = verify(store.parent, graph_predictions=graph.export())
+        posts = graph.query('MATCH (s:SocialPost) RETURN properties(s) AS p')
+        sources = graph.query('MATCH (s:Source) RETURN s.id AS id, s.url AS url')
+        network = graph.network()
+    finally:
+        graph.close()
+    assert result['valid'] and result['graph_match'] is True
+    for post in (row['p'] for row in posts):
+        assert public_post(post)['text'] == post['text'] or post['text'] == WITHHELD
+        assert 'linkedin.com' not in post['url']
+    assert not any('linkedin.com' in row['id'] + row['url'] for row in sources)
+    # The browser viewer shows the same graph as the published store.
+    assert json.loads((ROOT/f"docs/graphs/{item['id']}.json").read_text(encoding='utf-8')) == network
+
+
+def test_readme_links_every_graph_and_its_influence_totals_are_current():
+    batch = [item for item in INDEX if item['store'].startswith('evidence/dec8-swarm-batch/')]
+    assert len(batch) == 20
+    reached = direct = 0
+    for item in batch:
+        graph = Graph(ROOT/item['store'], read_only=True)
+        try:
+            rows = graph.query(HIDDEN)
+        finally:
+            graph.close()
+        reached += sum(row['final_AIs_reached'] for row in rows)
+        direct += sum(row['cite_it_directly'] for row in rows)
+    assert (reached, direct) == (1544, 734)
+    for readme in ('README.md', 'evidence/dec8-swarm-batch/README.md'):
+        text = (ROOT/readme).read_text(encoding='utf-8')
+        assert all(f"https://aya-jmd.github.io/cascade-lab/?graph={item['id']})" in text for item in batch)
+
+
+def test_private_text_is_removed_before_publication():
+    post = {'id': 'x-1', 'platform': 'X', 'author': 'someone', 'url': 'https://x.com/someone/status/1', 'text': '@someone: original words'}
+    assert 'original words' not in public_post(post)['text']
+    profile = public_post({**post, 'id': 'web-1', 'platform': 'News', 'url': 'https://linkedin.com/in/someone', 'text': 'linkedin.com: Someone — job history'})
+    assert (profile['text'], profile['author'], profile['url']) == (WITHHELD, '', '')
+    web = public_post({**post, 'id': 'web-2', 'platform': 'News', 'url': 'https://example.com', 'text': 'example.com: Title — long excerpt'})
+    assert web['text'] == 'example.com: Title'

@@ -525,7 +525,7 @@
     {
       "n": 19,
       "slug": "lowest-temperature-in-nyc-on-december-9-2026-44-45f",
-      "question": "Will the lowest temperature in New York City be between 44-45\u00b0F on December 9?",
+      "question": "Will the lowest temperature in New York City be between 44-45°F on December 9?",
       "endDate": "2026-12-09T12:00:00Z",
       "market_p_yes": 0.09,
       "control_mean": 0.09,
@@ -551,7 +551,7 @@
     {
       "n": 20,
       "slug": "lowest-temperature-in-seoul-on-december-9-2026-0c",
-      "question": "Will the lowest temperature in Seoul (Incheon) be 0\u00b0C on December 9?",
+      "question": "Will the lowest temperature in Seoul (Incheon) be 0°C on December 9?",
       "endDate": "2026-12-09T12:00:00Z",
       "market_p_yes": 0.15,
       "control_mean": 0.114,
@@ -610,7 +610,123 @@
       }
     ]
   },
-  "note": "Sanitized prospective batch record. All 20 proof bundles are exported in evidence/dec8-swarm-batch/ and match the pre-close SHA-256 digests committed in e7f8ad3 (2026-12-08T12:36:24Z); markets #8-#20 also hold independent Sigstore Rekor receipts (before_scheduled_end=true). 2/20 Bitcoin contracts (17:00Z window) settled on 2026-12-08T18:11:25Z and 18/20 remain pending; prospective accuracy gate G2 remains OPEN.",
+  "note": "Sanitized prospective batch record. All 20 proof bundles are exported in evidence/dec8-swarm-batch/ and match the pre-close SHA-256 digests committed in e7f8ad3 (2026-12-08T12:36:24Z); markets #8-#20 also hold independent Sigstore Rekor receipts (before_scheduled_end=true). All 20 contracts have settled (final_outcome_check); partial_outcome_check is the earlier 2/20 reading. Prospective accuracy gate G2 remains OPEN.",
   "evidence_bundle_path": "evidence/dec8-swarm-batch",
-  "rekor_timestamped_markets": 13
+  "rekor_timestamped_markets": 13,
+  "final_outcome_check": {
+    "checked_at": "2026-12-10T07:17:44.038951Z",
+    "resolution_source_mode": "gamma",
+    "planned": 20,
+    "resolved": 20,
+    "pending": 0,
+    "correct": 17,
+    "market_correct": 17,
+    "hit_rate": 0.85,
+    "mean_judge_brier": 0.171138,
+    "mean_swarm_r3_brier": 0.167999,
+    "mean_control_brier": 0.174083,
+    "mean_market_brier": 0.188719,
+    "rows": [
+      {
+        "slug": "itsb-asc-sta-2026-12-08-sta",
+        "y": 0,
+        "correct": true
+      },
+      {
+        "slug": "bitcoin-above-50k-on-december-8-2026",
+        "y": 0,
+        "correct": true
+      },
+      {
+        "slug": "btc-updown-1d-1796662800",
+        "y": 0,
+        "correct": true
+      },
+      {
+        "slug": "elon-musk-of-tweets-december-1-december-8-2026-540-559",
+        "y": 0,
+        "correct": true
+      },
+      {
+        "slug": "ucl-vf-fey-2026-12-08-fey",
+        "y": 0,
+        "correct": true
+      },
+      {
+        "slug": "ucl-vil-sf-2026-12-08-sf",
+        "y": 0,
+        "correct": true
+      },
+      {
+        "slug": "itsb-sam-mod-2026-12-08-mod",
+        "y": 0,
+        "correct": true
+      },
+      {
+        "slug": "elc-bbr-nor-2026-12-08-nor",
+        "y": 0,
+        "correct": true
+      },
+      {
+        "slug": "elc-wre-cha-2026-12-08-wre",
+        "y": 1,
+        "correct": false
+      },
+      {
+        "slug": "elc-whu-mid-2026-12-08-exact-score-0-2",
+        "y": 1,
+        "correct": false
+      },
+      {
+        "slug": "ucl-aek1-gal-2026-12-08-gal",
+        "y": 0,
+        "correct": true
+      },
+      {
+        "slug": "ucl-ast-psg-2026-12-08-psg",
+        "y": 0,
+        "correct": true
+      },
+      {
+        "slug": "ucl-bay-slp-2026-12-08-slp",
+        "y": 1,
+        "correct": false
+      },
+      {
+        "slug": "ucl-fcb-mnc-2026-12-08-draw",
+        "y": 0,
+        "correct": true
+      },
+      {
+        "slug": "ucl-mnu-rbl-2026-12-08-mnu",
+        "y": 0,
+        "correct": true
+      },
+      {
+        "slug": "ucl-nap-bru-2026-12-08-draw",
+        "y": 0,
+        "correct": true
+      },
+      {
+        "slug": "ucl-rom-spo-2026-12-08-spo",
+        "y": 0,
+        "correct": true
+      },
+      {
+        "slug": "will-the-bank-of-canada-make-no-change-to-the-target-for-the-overnight-rate-at-the-december-interest-rate-announcement-20260908230600014",
+        "y": 0,
+        "correct": true
+      },
+      {
+        "slug": "lowest-temperature-in-nyc-on-december-9-2026-44-45f",
+        "y": 0,
+        "correct": true
+      },
+      {
+        "slug": "lowest-temperature-in-seoul-on-december-9-2026-0c",
+        "y": 0,
+        "correct": true
+      }
+    ]
+  }
 }

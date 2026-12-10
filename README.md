@@ -1,28 +1,139 @@
 # Cascade Lab
 
-**Stress-test a prediction-market forecast. Trace the evidence behind the crowd.**
+**When a group of AIs agrees, is it strong evidence or an echo? Cascade Lab traces every opinion back to its source.**
 
-[Browser demo](https://aya-jmd.github.io/cascade-lab/) · [Dec 8 20-Market SWARM Batch](docs/PREDICTIONS_DEC8.md) · [Validation evidence](docs/VALIDATION.md) · [Build gates](docs/GATES.md) · [Demo script](docs/DEMO.md)
+[Try it in your browser](https://aya-jmd.github.io/cascade-lab/) · [20 real predictions](#20-real-predictions-20-graphs) · [How it uses Relate](#how-it-uses-relate) · [Run it locally](#launch-locally) · [Proofs](evidence/dec8-swarm-batch/README.md)
 
-**Real-market SWARM cluster & SandBase integration:** Cascade Lab supports both **Antinuous** (OAuth MCP) and **SandBase** (`SANDBASE_API_KEY` or `.secrets/sandbase-api-key.txt` for Polymarket metadata, real X/Twitter trends via `twitter/web/search-timeline`, web/newsletter search via `tavily/search` and `exa/search`, zero-quota News/Newsletter RSS capture, and OpenAI-compatible multi-vendor LLM rosters across `deepseek/deepseek-v4.1-flash:free` or heterogeneous frontier models). Each run assigns 10 distinct cognitive reasoning lenses and staggered sampling temperatures (`0.25–0.70`) through a 4-phase SWARM discussion loop (`Control -> Brainstorm -> Adversarial Debate -> Re-Brainstorm -> SWARM Arbiter Judge`), seals `run.rl` and `audit.rl` Relate cartridges, and renders an interactive **Prediction logic** graph explorer. See the [real-predictions guide](docs/REAL_PREDICTIONS.md) and [Dec 8 live batch report](docs/PREDICTIONS_DEC8.md).
+[![Sources on the left, then three rounds of AI answers, joined by recorded citations](docs/assets/influence-graph.png)](https://aya-jmd.github.io/cascade-lab/?graph=ucl-aek1-gal-2026-12-08-gal)
 
-Cascade Lab asks a practical question: **does a group agree because it has stronger evidence, or because its members repeat one another?** It freezes a public Polymarket snapshot, runs ten matched persona slots through Antinuous, and compares a no-peer control with three networked rounds. Relate stores the decisions, evidence and validated citation paths in portable `.rl` graph cartridges.
+## Use case
 
-The dashboard shows forecast conviction, disagreement, flips, shared evidence and the exact paths behind each result. Prediction exports are signed; an optional hash-only public timestamp lets someone verify when a digest was logged. This is an experimental research platform: prospective predictive accuracy and model–persona calibration remain unproven. It does not place bets or connect a wallet.
+People increasingly ask several AIs the same question and trust the answer when they agree. But ten matching answers can all rest on one article that spread from AI to AI. A list of answers cannot show that. A graph can.
+
+Cascade Lab gives ten AI personas a real [Polymarket](https://polymarket.com) question and the same sources. They answer once alone, then over three rounds in which they read and challenge each other. Every answer records which sources and which earlier answers it relied on. A separate judge makes the final call.
+
+It is for anyone who has to decide how much to trust a multi-agent answer: people building agent systems, analysts and researchers.
+
+### What the graph shows that the answers do not
+
+Across our 20 real predictions, we counted how often a source stands behind a final answer:
+
+| | Source-to-answer links |
+|---|---:|
+| The final answer cites the source itself | 734 |
+| Found by also following citations between AIs | **1,544** |
+
+**More than half (52%) of the recorded influence is invisible unless you follow the relationships.** In the [Galatasaray prediction](https://aya-jmd.github.io/cascade-lab/?graph=ucl-aek1-gal-2026-12-08-gal), a BBC article stands behind all 10 final answers, yet none of them cites it.
+
+This is one Cypher query, [hidden_influence.cypher](queries/hidden_influence.cypher):
+
+```cypher
+MATCH (d:Decision {group:'networked', round:3})
+      -[:INFLUENCED_BY*0..2]->(origin:Decision)-[:SEEDED_BY]->(s:SocialPost)
+RETURN s.id AS seed, s.author AS author,
+       count(DISTINCT d) AS final_AIs_reached,
+       count(DISTINCT CASE WHEN origin.id = d.id THEN d.id END) AS cite_it_directly
+ORDER BY final_AIs_reached DESC, cite_it_directly
+```
+
+Citations are reported by the AIs themselves, and all ten receive the same sources. They show overlap and recorded influence, not proof that one AI caused another's answer.
+
+## 20 real predictions, 20 graphs
+
+Click **view graph** to explore a prediction in your browser. It runs on Relate, with nothing to install. Then press **Run Cypher** to see its hidden influence.
+
+| # | Bet (opens Polymarket) | Our call | Result | Graph (Relate by Neo4j) |
+|---:|---|---|---|---|
+| 1 | [Will SS Juve Stabia win on 2026-12-08?](https://polymarket.com/event/itsb-asc-sta-2026-12-08) | NO (21% yes) | No ✅ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=itsb-asc-sta-2026-12-08-sta) |
+| 2 | [Will the price of Bitcoin be above $50,000 on December 8?](https://polymarket.com/event/bitcoin-above-on-december-8-2026) | NO (6% yes) | No ✅ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=bitcoin-above-50k-on-december-8-2026) |
+| 3 | [Bitcoin Up or Down on December 8?](https://polymarket.com/event/btc-updown-1d-1796662800) | NO (42% yes) | Down ✅ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=btc-updown-1d-1796662800) |
+| 4 | [Will Elon Musk post 540-559 tweets from December 1 to December 8, 2026?](https://polymarket.com/event/elon-musk-of-tweets-december-1-december-8-2026) | NO (0.1% yes) | No ✅ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=elon-musk-of-tweets-december-1-december-8-2026-540-559) |
+| 5 | [Will Feyenoord Rotterdam win on 2026-12-08?](https://polymarket.com/event/ucl-vf-fey-2026-12-08) | NO (29% yes) | No ✅ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=ucl-vf-fey-2026-12-08-fey) |
+| 6 | [Will Sabah FK win on 2026-12-08?](https://polymarket.com/event/ucl-vil-sf-2026-12-08) | NO (4% yes) | No ✅ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=ucl-vil-sf-2026-12-08-sf) |
+| 7 | [Will Modena FC 2018 win on 2026-12-08?](https://polymarket.com/event/itsb-sam-mod-2026-12-08) | NO (38% yes) | No ✅ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=itsb-sam-mod-2026-12-08-mod) |
+| 8 | [Will Norwich City FC win on 2026-12-08?](https://polymarket.com/event/elc-bbr-nor-2026-12-08) | NO (42% yes) | No ✅ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=elc-bbr-nor-2026-12-08-nor) |
+| 9 | [Will Wrexham AFC win on 2026-12-08?](https://polymarket.com/event/elc-wre-cha-2026-12-08) | NO (47% yes) | Yes ❌ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=elc-wre-cha-2026-12-08-wre) |
+| 10 | [Exact Score: West Ham United FC 0 - 2 Middlesbrough FC?](https://polymarket.com/event/elc-whu-mid-2026-12-08-exact-score) | NO (4% yes) | Yes ❌ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=elc-whu-mid-2026-12-08-exact-score-0-2) |
+| 11 | [Will Galatasaray SK win on 2026-12-08?](https://polymarket.com/event/ucl-aek1-gal-2026-12-08) | NO (35% yes) | No ✅ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=ucl-aek1-gal-2026-12-08-gal) |
+| 12 | [Will Paris Saint-Germain FC win on 2026-12-08?](https://polymarket.com/event/ucl-ast-psg-2026-12-08) | NO (45% yes) | No ✅ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=ucl-ast-psg-2026-12-08-psg) |
+| 13 | [Will SK Slavia Praha win on 2026-12-08?](https://polymarket.com/event/ucl-bay-slp-2026-12-08) | NO (4% yes) | Yes ❌ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=ucl-bay-slp-2026-12-08-slp) |
+| 14 | [Will FC Barcelona vs. Manchester City FC end in a draw?](https://polymarket.com/event/ucl-fcb-mnc-2026-12-08) | NO (21% yes) | No ✅ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=ucl-fcb-mnc-2026-12-08-draw) |
+| 15 | [Will Manchester United FC win on 2026-12-08?](https://polymarket.com/event/ucl-mnu-rbl-2026-12-08) | NO (44% yes) | No ✅ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=ucl-mnu-rbl-2026-12-08-mnu) |
+| 16 | [Will SSC Napoli vs. Club Brugge KV end in a draw?](https://polymarket.com/event/ucl-nap-bru-2026-12-08) | NO (23.5% yes) | No ✅ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=ucl-nap-bru-2026-12-08-draw) |
+| 17 | [Will Sporting CP win on 2026-12-08?](https://polymarket.com/event/ucl-rom-spo-2026-12-08) | NO (16% yes) | No ✅ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=ucl-rom-spo-2026-12-08-spo) |
+| 18 | [Will the Bank of Canada make no change to the target for the overnight rate at the December interest rate announcement?](https://polymarket.com/event/bank-of-canada-decision-in-december-20260908230600011) | NO (4.5% yes) | No ✅ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=will-the-bank-of-canada-make-no-change-to-the-target-for-the-overnight-rate-at-the-december-interest-rate-announcement-20260908230600014) |
+| 19 | [Will the lowest temperature in New York City be between 44-45°F on December 9?](https://polymarket.com/event/lowest-temperature-in-nyc-on-december-9-2026) | NO (9% yes) | No ✅ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=lowest-temperature-in-nyc-on-december-9-2026-44-45f) |
+| 20 | [Will the lowest temperature in Seoul (Incheon) be 0°C on December 9?](https://polymarket.com/event/lowest-temperature-in-seoul-on-december-9-2026) | NO (12% yes) | No ✅ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=lowest-temperature-in-seoul-on-december-9-2026-0c) |
+
+17 of 20 calls were correct. The market price also got 17, and so would always answering NO, which is what the judge did every time. **We claim traceable predictions, not forecasting skill.**
+
+Each prediction's hash was public before its bet's scheduled end: 13 in the Rekor public log and 7 in a GitHub commit. The [evidence table](evidence/dec8-swarm-batch/README.md) gives every timestamp and closing time. An earlier prediction, [Xi Jinping out before 2027?](https://aya-jmd.github.io/cascade-lab/?graph=xi-jinping-out-before-2027), is still open.
+
+## How it uses Relate
+
+- **Mode:** single file. Each prediction is one `run.rl`, and `audit.rl` links a batch of predictions to their results.
+- **Why this mode:** a prediction is a sealed record. One file can be signed, shared, verified and replayed on its own, and a problem in one run cannot touch another.
+- **What the graph models:** who decided what, in which round, based on which sources and which earlier answers.
+
+```mermaid
+graph LR
+    Persona -->|DECIDED| Decision
+    Decision -->|IN_ROUND| Round
+    Decision -->|ABOUT| Market
+    Decision -->|INFLUENCED_BY| EarlierDecision[Earlier decision]
+    Decision -->|SEEDED_BY| SocialPost[Source given to the AIs]
+    Decision -->|CITES| Source[Cited URL]
+    Judge -->|WEIGHED| Decision
+    Market -->|RESOLVED_AS| Outcome
+```
+
+Relate computes the results; it is not just storage:
+
+| Relate feature | What it does here | Where |
+|---|---|---|
+| Embedded database (Python) | Stores each prediction and computes scores, opinion changes and influence | [cascade/graph.py](cascade/graph.py) |
+| Multi-hop traversal | Follows `INFLUENCED_BY` links from a final answer back to its original sources | [`evidence_audit`](cascade/graph.py) |
+| Vector search + graph | Finds sources related to a question, then traces the answers they reached | [`trace`](cascade/graph.py) |
+| WebAssembly | Runs real Cypher in the browser demo | [ui/src/inspector-worker.js](ui/src/inspector-worker.js) |
+| MCP | Gives AI agents two read-only tools, `trace_influence` and `scorecard` | [cascade/forensics.py](cascade/forensics.py) |
+| Bolt and HTTP | Tested against the Relate server with the Neo4j Python driver | [tests/test_transports.py](tests/test_transports.py) |
+
+### Where the data lives
+
+| Relate store | Contents |
+|---|---|
+| `evidence/dec8-swarm-batch/<bet>/run.rl` | 20 real predictions |
+| `evidence/dec8-swarm-batch/audit.rl` | All 20 forecasts, linked to timestamps and results |
+| `evidence/signed-live-forecast/run.rl` | The earlier prediction from 4 December |
+| `artifacts/<scenario>/run.rl` | Three fictional examples |
+
+The real graphs are public copies: every node and relationship is kept, but the text of X posts and comments is replaced by links. [Details](evidence/dec8-swarm-batch/README.md).
+
+### Open a graph in Neo4j Browser
+
+With the [Relate CLI](https://relatedb.ai/docs/get-started/install) installed, serve any graph read-only:
+
+```bash
+relate serve -d :memory: --load evidence/dec8-swarm-batch/ucl-aek1-gal-2026-12-08-gal/run.rl --bolt 17687 --bolt-identity Neo4j/5.26.0 --auth neo4j:cascade123
+```
+
+Open https://browser.neo4j.io, connect to `bolt://127.0.0.1:17687` with user `neo4j` and password `cascade123`, and run:
+
+```cypher
+MATCH p=(:Decision)-[:INFLUENCED_BY]->(:Decision) RETURN p
+```
 
 ## Try the browser demo
 
-The [account-free demo](https://aya-jmd.github.io/cascade-lab/) runs **real Relate WebAssembly in your browser**. No API key or Python service is needed.
+The [demo](https://aya-jmd.github.io/cascade-lab/) needs no account, API key or Python.
 
-1. Select **viral fake-out**, **durable consensus** or **polarised stalemate**.
-2. Explore **Agreement map**: who shares a forecast, and how many similar pairs share seed evidence?
-3. Click **Who changed their mind most?**, then follow its rationale and cited peers in **Information flow**.
-4. Replay the three rounds, select a seed to follow its readers, and compare the no-peer control.
-5. Run the Cypher recipes below the visual graph to inspect the scorecard and highlight returned IDs.
+1. Pick a real prediction from the list, or one of three fictional examples: **viral fake-out**, **durable consensus** or **polarised stalemate**.
+2. **Information flow** shows sources on the left and the three rounds of answers. Click a source to see who cited it.
+3. **Agreement map** shows who shares a forecast, and how many similar pairs share a source.
+4. Click **Who changed their mind most?**, replay the rounds, or compare with the group that answered alone.
+5. Run the Cypher recipes below the graph, or write your own.
 
-These three scenarios are explicitly synthetic. They demonstrate working graph computation and reproducibility, not real forecast performance. The browser rebuilds exported graph projections; it does not parse the native `.rl` binary.
-
-The [visual graph guide](docs/GRAPH_EXPLORER.md) explains the perspectives, node inspection, search, replay, zoom and SVG export. Solid arrows show recorded citation flow. Dashed links show calculated forecast similarity; they are never presented as conversations or saved as evidence. This custom Relate explorer takes inspiration from Neo4j Bloom's interaction style.
+The browser rebuilds each graph from an export of its `.rl` file; it does not read the file itself. Solid arrows are recorded citations. Dashed links are calculated similarity, not conversations. See the [visual graph guide](docs/GRAPH_EXPLORER.md).
 
 ## Pipeline
 
@@ -52,7 +163,7 @@ The control and networked cohorts use the same ten persona briefs and frozen mar
 
 A normal experiment uses **40 persona requests plus one judge**. The native adapter runs at most four requests concurrently, validates every response, retries a persona at most once for validation failures, and caps one job at 51 calls across restarts and resumption. Completed results and the frozen snapshot are checkpointed locally. Only one experiment runs per server. The native adapter supports cancellation, durable request limits and idempotent recovery from ambiguous submissions.
 
-## Stack and Relate architecture
+## Stack
 
 | Layer | Implementation | Purpose |
 |---|---|---|
@@ -66,20 +177,6 @@ A normal experiment uses **40 persona requests plus one judge**. The native adap
 | Integrity | SHA-256, Ed25519, Cryptography | Canonical integer-ppm prediction exports and tamper detection |
 | Public timestamp | Sigstore Rekor hashedrekord | Digest/signature/public-key publication; pinned-key receipt verification |
 | Verification | pytest, offline socket guard, GitHub Actions | Backend, integrity, replay and frontend-build checks |
-
-Relate is the computation layer, not a passive event log. Cohort means, threshold flips, incoming citation counts, Brier scores, lexical retrieval and influence traversals are queried from the graph itself.
-
-```mermaid
-graph LR
-    Persona -->|DECIDED| Decision
-    Decision -->|IN_ROUND| Round
-    Decision -->|ABOUT| Market
-    Decision -->|INFLUENCED_BY| EarlierDecision[Earlier decision]
-    Decision -->|SEEDED_BY| SocialPost[Seed evidence]
-    Decision -->|CITES| Source
-    Judge -->|WEIGHED| Decision
-    Market -->|RESOLVED_AS| Outcome
-```
 
 The default uses embedded Relate behind one loopback-only application API. A mandatory external database server is unnecessary for replay. Optional native transport support was verified separately. Retrieval uses disclosed **64-dimensional lexical hash vectors**, not semantic model embeddings. Citation centrality is an incoming-edge count, not PageRank.
 
@@ -178,8 +275,8 @@ artifacts/<scenario>/         three labelled synthetic experiments
   proof.json                  SHA-256 + Ed25519 signature and public key
   browser-graph.json          projection used by the WASM demo
 evidence/antinuous-g1/         genuine provider protocol + transport probe
-evidence/signed-live-forecast/ real forecast/proof/timestamp, without raw comments
-evidence/dec8-swarm-batch/     20 sanitized Dec 8-9 SWARM proof bundles (+ 13 Rekor receipts)
+evidence/signed-live-forecast/ real forecast, graph, proof and timestamp (no comment text)
+evidence/dec8-swarm-batch/     20 real predictions: graphs, proofs, results (+ 13 Rekor receipts)
 data/                         ignored live snapshots, progress and raw results
 docs/                         static demo, validation and submission materials
 .github/workflows/            automated checks
@@ -211,10 +308,10 @@ Normal replay, analysis and verification publish nothing. Live raw comments, acc
 ## What has actually been verified
 
 - **Genuine protocol probe:** ten Antinuous rows on fictional input passed validation, Bolt write, HTTP/MCP read and persistent reopening. This was one batch probe, not ten independent persona requests.
-- **Full live integration:** 40 distinct persona run references, verified runtime DeepSeek IDs and one Kimi judge; 74 graph nodes and 143 seed/peer citation links. A sanitized report is in [docs/live-run-validation.json](docs/live-run-validation.json). The full raw live cartridge stays local.
+- **Full live integration:** 40 distinct persona run references, verified runtime DeepSeek IDs and one Kimi judge; 74 graph nodes and 143 seed/peer citation links. A sanitized report is in [docs/live-run-validation.json](docs/live-run-validation.json). The [public graph](evidence/signed-live-forecast/run.rl) omits the comment text.
 - **Public integrity proof:** the [Rekor record](https://rekor.sigstore.dev/api/v1/log/entries/108e9186e8c5677a94209d7bda764064b2cd3e3714d64fc2706138e0ef8883c43daf8a422a870f91) logged digest `0e5abb289fde1463438aeaf64c900458416f1c05e7e4cdf565dbb5ade5d700d1` at **2026-12-04 07:13:48 UTC**. Verification checks the pinned-key signed timestamp, artifact signature, digest and inclusion hashes. Checkpoint signature and author identity are not established. Timestamp-before-scheduled-end is not forecast skill.
-- **Dec 8 20-Market Multi-Source SWARM Batch (`PREDICTIONS_DEC8`):** Completed all **20 open binary contracts** ending between `2026-12-08 16:00` and `2026-12-09 16:00` Paris across sports, crypto, social activity, macro central banking, and weather using a 7-vendor heterogeneous `model_roster`, staggered temperatures (`0.25–0.70`), X trends, News/Newsletter RSS, Tavily search, and live CLOB books (`20` Relate `Forecast` nodes in `audit.rl`, `20` signed `run.rl` cartridges + SVG citation graphs). Sanitized proof bundles for all 20 contracts are published in [evidence/dec8-swarm-batch/](evidence/dec8-swarm-batch/README.md) (matching pre-close GitHub commit `e7f8ad3` at `2026-12-08T12:36:24Z`, plus **13** independent Sigstore Rekor receipts with `before_scheduled_end=true` for contracts #8–#20). As of `2026-12-08T18:11:25Z`, `2/20` Bitcoin contracts settled (`bitcoin-above-50k-on-december-8-2026` `y=0`, `btc-updown-1d-1796662800` `y=0`; Judge `2/2` correct, `mean_brier=0.0900` vs `mean_market_brier=0.2445`; `18` pending). See [docs/PREDICTIONS_DEC8.md](docs/PREDICTIONS_DEC8.md) and [docs/live-batch-validation.json](docs/live-batch-validation.json). Prospective accuracy gate **G2** stays **OPEN** until full independent-event evaluation settles.
-- **Reproducibility:** **141 pytest suite tests + 1 native Relate Bolt/HTTP/MCP transport test (`142` total), 11 JavaScript graph tests, and 31 HTTP/offline acceptance checks passed** after the SWARM upgrade. Details are recorded in [the validation report](docs/VALIDATION.md). Inspection uses enforced read-only Relate connections and preserves cartridge bytes. GitHub Actions checks Linux and Windows; its native transport case is explicitly skipped unless the optional CLI is supplied. [Inspect workflow results](https://github.com/Aya-Jmd/cascade-lab/actions/workflows/verify.yml).
+- **20 real predictions, 8-9 December:** seven AI vendors, ten personas, 40 answers and one judge per bet, with sources from X, news, newsletters and web search. All 20 bets have settled: judge 17/20, market price 17/20. Mean Brier score (lower is better): judge `0.171`, market `0.189`, AIs answering alone `0.174`, AIs after discussion `0.168`. This is 20 partly related bets, too few to show skill, so gate **G2** stays **OPEN**. See the [batch report](docs/PREDICTIONS_DEC8.md).
+- **Reproducibility:** **164 pytest tests + 1 native Relate Bolt/HTTP/MCP transport test (`165` total), 11 JavaScript graph tests, and 31 HTTP/offline acceptance checks passed** on 10 December. Details are recorded in [the validation report](docs/VALIDATION.md). Inspection uses enforced read-only Relate connections and preserves cartridge bytes. GitHub Actions checks Linux and Windows; its native transport case is explicitly skipped unless the optional CLI is supplied. [Inspect workflow results](https://github.com/Aya-Jmd/cascade-lab/actions/workflows/verify.yml).
 
 Herding lift is final swarm minus no-peer control. A flip crosses 0.5 between consecutive rounds. Fragility labels use disclosed heuristics: absolute lift ≥15pp plus type spread >20pp or >60% of flips from sentiment personas; type spread <12pp produces the cross-type-consensus label. These are simulation diagnostics, not identified real-world causal effects or calibrated trade signals.
 
@@ -238,6 +335,6 @@ If the port is occupied, choose another `--port`. If a market URL fails, use its
 
 ## Original work and attribution
 
-Original Python orchestration, React UI, persona briefs and fixtures were built in December 2026 with Codex assistance. The supplied Antinuous plan guided the architecture; no AlphaSwarm source, frontend or personas were copied. Relate (Apache-2.0), React/Vite (MIT), Lucide (ISC), Neo4j driver (Apache-2.0), Cryptography (Apache-2.0/BSD), Antinuous and public Polymarket APIs are disclosed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Bundled browser licenses are included.
+Original Python orchestration, React UI, persona briefs and fixtures were built in December 2026 with assistance from Codex, Gemini and Claude. The supplied Antinuous plan guided the architecture; no AlphaSwarm source, frontend or personas were copied. Relate (Apache-2.0), React/Vite (MIT), Lucide (ISC), Neo4j driver (Apache-2.0), Cryptography (Apache-2.0/BSD), Antinuous and public Polymarket APIs are disclosed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Bundled browser licenses are included.
 
 The [official hackathon rules](https://relate.devpost.com/rules) require meaningful Relate use, public source with topic `relate`, setup/demo instructions and third-party/AI disclosure. The Devpost draft is [docs/SUBMISSION.md](docs/SUBMISSION.md); no entry has been submitted. Prospective model–persona evaluation remains open.
