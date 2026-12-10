@@ -5,7 +5,8 @@ Polymarket comments become a pointer to their source, web excerpts are cut to th
 and personal profile pages lose their text, author and address. Each copy is written to a
 new file, so removed text cannot survive in the store's history.
 
-Usage: python scripts/publish_graphs.py   (needs the ignored PREDICTIONS/ and data/ folders)
+Usage: python scripts/publish_graphs.py            (needs the ignored PREDICTIONS/ and data/ folders)
+       python scripts/publish_graphs.py --viewer   (only re-exports the published graphs)
 """
 import json
 import re
@@ -79,29 +80,47 @@ def public_copy(source, target):
     return counts
 
 
-def main():
+def full_graph(graph):
+    """Every node and relationship for Neo4j Browser. Embeddings are numbers for search, not for reading."""
+    nodes = graph.query('MATCH (n) RETURN elementId(n) AS key, labels(n)[0] AS label, properties(n) AS properties')
+    keys = {node['key']: i for i, node in enumerate(nodes)}
+    for i, node in enumerate(nodes):
+        node['key'] = i
+        node['properties'] = {k: v for k, v in node['properties'].items() if k != 'embedding' and v not in (None, '')}
+    edges = graph.query('MATCH (a)-[r]->(b) RETURN elementId(a) AS a, type(r) AS type, elementId(b) AS b, properties(r) AS properties')
+    return {'nodes': nodes, 'relationships': [{'from': keys[e['a']], 'type': e['type'], 'to': keys[e['b']], 'properties': e['properties']} for e in edges]}
+
+
+def write_json(path, value, **options):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, ensure_ascii=False, **options), encoding='utf-8', newline='\n')
+
+
+def main(viewer_only=False):
     runs = [(BATCH/item['slug'], PUBLIC_BATCH/item['slug'])
             for item in json.loads((ROOT/'docs/live-batch-validation.json').read_text(encoding='utf-8'))['markets']]
     runs.append((DEC4, PUBLIC_DEC4))
-    VIEWER.mkdir(parents=True, exist_ok=True)
     index = []
     for source, target in runs:
-        counts = public_copy(source/'run.rl', target/'run.rl')
+        if not viewer_only:
+            public_copy(source/'run.rl', target/'run.rl')
         graph = Graph(target/'run.rl', read_only=True)
         try:
-            network, export = graph.network(), graph.export()
+            network, export, full = graph.network(), graph.export(), full_graph(graph)
         finally:
             graph.close()
         if not verify(target, graph_predictions=export)['graph_match']:
             raise ValueError(f'{target}: public graph does not match the signed predictions')
         slug = network['market']['slug']
-        (VIEWER/f'{slug}.json').write_text(json.dumps(network, ensure_ascii=False, separators=(',', ':')), encoding='utf-8', newline='\n')
+        write_json(VIEWER/f'{slug}.json', network, separators=(',', ':'))
+        write_json(VIEWER/f'neo4j/{slug}.json', full, separators=(',', ':'))
         index.append({'id': slug, 'title': network['market']['question'], 'provenance': export['provenance'],
                       'store': target.relative_to(ROOT).as_posix()+'/run.rl'})
-        print(slug, counts)
-    (VIEWER/'index.json').write_text(json.dumps(index, ensure_ascii=False, indent=1)+'\n', encoding='utf-8', newline='\n')
-    print('audit', public_copy(BATCH/'audit.rl', PUBLIC_BATCH/'audit.rl'))
+        print(slug, len(full['nodes']), len(full['relationships']))
+    write_json(VIEWER/'index.json', index, indent=1)
+    if not viewer_only:
+        public_copy(BATCH/'audit.rl', PUBLIC_BATCH/'audit.rl')
 
 
 if __name__ == '__main__':
-    main()
+    main(viewer_only='--viewer' in sys.argv[1:])

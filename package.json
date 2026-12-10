@@ -6,7 +6,7 @@
   "scripts": {
     "build": "vite build",
     "dev": "vite --host 127.0.0.1",
-    "test": "node --test tests/graph-model.test.js"
+    "test": "node --test tests/graph-model.test.js tests/bolt-server.test.js"
   },
   "dependencies": {
     "@relate/relate-wasm": "^1.5.0",

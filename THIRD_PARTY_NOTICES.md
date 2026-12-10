@@ -5,6 +5,7 @@ Cascade Lab's original code is MIT licensed. Dependency licenses remain their ow
 | Component | Role | License / source |
 |---|---|---|
 | Relate 1.5.0 / relate-db / @relate/relate-wasm | Persistent native graph and browser graph engine | Apache-2.0; https://github.com/relatedb/relate |
+| Neo4j Browser 2025.8.0 | Graph explorer in the online demo, unmodified, in `docs/neo4j/` | GPL-3.0; https://github.com/neo4j/neo4j-browser/tree/2025.8.0 |
 | Neo4j Python driver 6.4.1 | Optional Bolt transport | Apache-2.0; https://github.com/neo4j/neo4j-python-driver |
 | React / React DOM | User interface | MIT; https://github.com/facebook/react |
 | Vite | Frontend build | MIT; https://github.com/vitejs/vite |
@@ -15,4 +16,6 @@ Bundled frontend license texts are under `cascade/web/licenses/`. Transitive pac
 
 Antinuous and SandBase are accessed only as external services after user authentication or key configuration; their sources are not bundled. Polymarket and optional X/Twitter search (via SandBase) are the market and social evidence sources. The committed market/persona data are synthetic originals. AlphaSwarm is mentioned only as conceptual context from the older supplied plan; no AlphaSwarm code or frontend was copied.
 
-Significant AI use: Codex assisted implementation, test design and documentation. The project makes no claim that synthetic rule-generated decisions were produced by an AI research provider.
+`docs/neo4j/` is a separate program under its own GPL-3.0 licence, included with its licence texts. The MIT licence covers Cascade Lab's own code, including the page and the Bolt server that connect to it.
+
+Significant AI use: Codex, Gemini and Claude assisted implementation, test design and documentation. The project makes no claim that synthetic rule-generated decisions were produced by an AI research provider.

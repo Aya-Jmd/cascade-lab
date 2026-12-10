@@ -1,0 +1,14 @@
+{
+  "name": "Neo4j Browser",
+  "version": "2025.8.0",
+  "license": "GPL-3.0",
+  "release": "https://github.com/neo4j/neo4j-browser/releases/download/2025.8.0/neo4j-browser-2025.8.0.tgz",
+  "sha256": "4ed8ca29a27519a79f7013258acbcb020649a7fef354e1e157c1dc8f0a83cef2",
+  "source": "https://github.com/neo4j/neo4j-browser/tree/2025.8.0",
+  "scripts": [
+    "ui-libs-dc9ac29cc23843aa487c.bundle.js",
+    "cypher-editor-dc9ac29cc23843aa487c.bundle.js",
+    "vendor-dc9ac29cc23843aa487c.bundle.js",
+    "app-dc9ac29cc23843aa487c.js"
+  ]
+}

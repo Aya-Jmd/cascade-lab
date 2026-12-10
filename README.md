@@ -23,7 +23,7 @@ Across our 20 real predictions, we counted how often a source stands behind a fi
 | The final answer cites the source itself | 734 |
 | Found by also following citations between AIs | **1,544** |
 
-**More than half (52%) of the recorded influence is invisible unless you follow the relationships.** In the [Galatasaray prediction](https://aya-jmd.github.io/cascade-lab/?graph=ucl-aek1-gal-2026-12-08-gal), a BBC article stands behind all 10 final answers, yet none of them cites it.
+**More than half (52%) of the recorded influence is invisible unless you follow the relationships.** In the [Galatasaray prediction](https://aya-jmd.github.io/cascade-lab/browser.html?graph=ucl-aek1-gal-2026-12-08-gal), a BBC article stands behind all 10 final answers, yet none of them cites it.
 
 This is one Cypher query, [hidden_influence.cypher](queries/hidden_influence.cypher):
 
@@ -40,30 +40,32 @@ Citations are reported by the AIs themselves, and all ten receive the same sourc
 
 ## 20 real predictions, 20 graphs
 
-Click **view graph** to explore a prediction in your browser. It runs on Relate, with nothing to install. Then press **Run Cypher** to see its hidden influence.
+Click **Neo4j Browser** to explore a prediction with all of Neo4j Browser's tools: write Cypher, expand nodes, see tables and query plans. It runs on a Relate database inside the page, with no account, server or install. It opens on that prediction's most hidden source; the **★ Favorites** panel has more ready-made queries.
 
-| # | Bet (opens Polymarket) | Our call | Result | Graph (Relate by Neo4j) |
+[![A BBC article and the 18 AI answers it reached, in Neo4j Browser](docs/assets/neo4j-browser.png)](https://aya-jmd.github.io/cascade-lab/browser.html?graph=ucl-aek1-gal-2026-12-08-gal)
+
+| # | Bet (opens Polymarket) | Our call | Result | View the graph |
 |---:|---|---|---|---|
-| 1 | [Will SS Juve Stabia win on 2026-12-08?](https://polymarket.com/event/itsb-asc-sta-2026-12-08) | NO (21% yes) | No ✅ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=itsb-asc-sta-2026-12-08-sta) |
-| 2 | [Will the price of Bitcoin be above $50,000 on December 8?](https://polymarket.com/event/bitcoin-above-on-december-8-2026) | NO (6% yes) | No ✅ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=bitcoin-above-50k-on-december-8-2026) |
-| 3 | [Bitcoin Up or Down on December 8?](https://polymarket.com/event/btc-updown-1d-1796662800) | NO (42% yes) | Down ✅ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=btc-updown-1d-1796662800) |
-| 4 | [Will Elon Musk post 540-559 tweets from December 1 to December 8, 2026?](https://polymarket.com/event/elon-musk-of-tweets-december-1-december-8-2026) | NO (0.1% yes) | No ✅ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=elon-musk-of-tweets-december-1-december-8-2026-540-559) |
-| 5 | [Will Feyenoord Rotterdam win on 2026-12-08?](https://polymarket.com/event/ucl-vf-fey-2026-12-08) | NO (29% yes) | No ✅ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=ucl-vf-fey-2026-12-08-fey) |
-| 6 | [Will Sabah FK win on 2026-12-08?](https://polymarket.com/event/ucl-vil-sf-2026-12-08) | NO (4% yes) | No ✅ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=ucl-vil-sf-2026-12-08-sf) |
-| 7 | [Will Modena FC 2018 win on 2026-12-08?](https://polymarket.com/event/itsb-sam-mod-2026-12-08) | NO (38% yes) | No ✅ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=itsb-sam-mod-2026-12-08-mod) |
-| 8 | [Will Norwich City FC win on 2026-12-08?](https://polymarket.com/event/elc-bbr-nor-2026-12-08) | NO (42% yes) | No ✅ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=elc-bbr-nor-2026-12-08-nor) |
-| 9 | [Will Wrexham AFC win on 2026-12-08?](https://polymarket.com/event/elc-wre-cha-2026-12-08) | NO (47% yes) | Yes ❌ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=elc-wre-cha-2026-12-08-wre) |
-| 10 | [Exact Score: West Ham United FC 0 - 2 Middlesbrough FC?](https://polymarket.com/event/elc-whu-mid-2026-12-08-exact-score) | NO (4% yes) | Yes ❌ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=elc-whu-mid-2026-12-08-exact-score-0-2) |
-| 11 | [Will Galatasaray SK win on 2026-12-08?](https://polymarket.com/event/ucl-aek1-gal-2026-12-08) | NO (35% yes) | No ✅ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=ucl-aek1-gal-2026-12-08-gal) |
-| 12 | [Will Paris Saint-Germain FC win on 2026-12-08?](https://polymarket.com/event/ucl-ast-psg-2026-12-08) | NO (45% yes) | No ✅ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=ucl-ast-psg-2026-12-08-psg) |
-| 13 | [Will SK Slavia Praha win on 2026-12-08?](https://polymarket.com/event/ucl-bay-slp-2026-12-08) | NO (4% yes) | Yes ❌ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=ucl-bay-slp-2026-12-08-slp) |
-| 14 | [Will FC Barcelona vs. Manchester City FC end in a draw?](https://polymarket.com/event/ucl-fcb-mnc-2026-12-08) | NO (21% yes) | No ✅ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=ucl-fcb-mnc-2026-12-08-draw) |
-| 15 | [Will Manchester United FC win on 2026-12-08?](https://polymarket.com/event/ucl-mnu-rbl-2026-12-08) | NO (44% yes) | No ✅ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=ucl-mnu-rbl-2026-12-08-mnu) |
-| 16 | [Will SSC Napoli vs. Club Brugge KV end in a draw?](https://polymarket.com/event/ucl-nap-bru-2026-12-08) | NO (23.5% yes) | No ✅ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=ucl-nap-bru-2026-12-08-draw) |
-| 17 | [Will Sporting CP win on 2026-12-08?](https://polymarket.com/event/ucl-rom-spo-2026-12-08) | NO (16% yes) | No ✅ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=ucl-rom-spo-2026-12-08-spo) |
-| 18 | [Will the Bank of Canada make no change to the target for the overnight rate at the December interest rate announcement?](https://polymarket.com/event/bank-of-canada-decision-in-december-20260908230600011) | NO (4.5% yes) | No ✅ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=will-the-bank-of-canada-make-no-change-to-the-target-for-the-overnight-rate-at-the-december-interest-rate-announcement-20260908230600014) |
-| 19 | [Will the lowest temperature in New York City be between 44-45°F on December 9?](https://polymarket.com/event/lowest-temperature-in-nyc-on-december-9-2026) | NO (9% yes) | No ✅ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=lowest-temperature-in-nyc-on-december-9-2026-44-45f) |
-| 20 | [Will the lowest temperature in Seoul (Incheon) be 0°C on December 9?](https://polymarket.com/event/lowest-temperature-in-seoul-on-december-9-2026) | NO (12% yes) | No ✅ | [view graph](https://aya-jmd.github.io/cascade-lab/?graph=lowest-temperature-in-seoul-on-december-9-2026-0c) |
+| 1 | [Will SS Juve Stabia win on 2026-12-08?](https://polymarket.com/event/itsb-asc-sta-2026-12-08) | NO (21% yes) | No ✅ | [Neo4j Browser](https://aya-jmd.github.io/cascade-lab/browser.html?graph=itsb-asc-sta-2026-12-08-sta) · [simple view](https://aya-jmd.github.io/cascade-lab/?graph=itsb-asc-sta-2026-12-08-sta) |
+| 2 | [Will the price of Bitcoin be above $50,000 on December 8?](https://polymarket.com/event/bitcoin-above-on-december-8-2026) | NO (6% yes) | No ✅ | [Neo4j Browser](https://aya-jmd.github.io/cascade-lab/browser.html?graph=bitcoin-above-50k-on-december-8-2026) · [simple view](https://aya-jmd.github.io/cascade-lab/?graph=bitcoin-above-50k-on-december-8-2026) |
+| 3 | [Bitcoin Up or Down on December 8?](https://polymarket.com/event/btc-updown-1d-1796662800) | NO (42% yes) | Down ✅ | [Neo4j Browser](https://aya-jmd.github.io/cascade-lab/browser.html?graph=btc-updown-1d-1796662800) · [simple view](https://aya-jmd.github.io/cascade-lab/?graph=btc-updown-1d-1796662800) |
+| 4 | [Will Elon Musk post 540-559 tweets from December 1 to December 8, 2026?](https://polymarket.com/event/elon-musk-of-tweets-december-1-december-8-2026) | NO (0.1% yes) | No ✅ | [Neo4j Browser](https://aya-jmd.github.io/cascade-lab/browser.html?graph=elon-musk-of-tweets-december-1-december-8-2026-540-559) · [simple view](https://aya-jmd.github.io/cascade-lab/?graph=elon-musk-of-tweets-december-1-december-8-2026-540-559) |
+| 5 | [Will Feyenoord Rotterdam win on 2026-12-08?](https://polymarket.com/event/ucl-vf-fey-2026-12-08) | NO (29% yes) | No ✅ | [Neo4j Browser](https://aya-jmd.github.io/cascade-lab/browser.html?graph=ucl-vf-fey-2026-12-08-fey) · [simple view](https://aya-jmd.github.io/cascade-lab/?graph=ucl-vf-fey-2026-12-08-fey) |
+| 6 | [Will Sabah FK win on 2026-12-08?](https://polymarket.com/event/ucl-vil-sf-2026-12-08) | NO (4% yes) | No ✅ | [Neo4j Browser](https://aya-jmd.github.io/cascade-lab/browser.html?graph=ucl-vil-sf-2026-12-08-sf) · [simple view](https://aya-jmd.github.io/cascade-lab/?graph=ucl-vil-sf-2026-12-08-sf) |
+| 7 | [Will Modena FC 2018 win on 2026-12-08?](https://polymarket.com/event/itsb-sam-mod-2026-12-08) | NO (38% yes) | No ✅ | [Neo4j Browser](https://aya-jmd.github.io/cascade-lab/browser.html?graph=itsb-sam-mod-2026-12-08-mod) · [simple view](https://aya-jmd.github.io/cascade-lab/?graph=itsb-sam-mod-2026-12-08-mod) |
+| 8 | [Will Norwich City FC win on 2026-12-08?](https://polymarket.com/event/elc-bbr-nor-2026-12-08) | NO (42% yes) | No ✅ | [Neo4j Browser](https://aya-jmd.github.io/cascade-lab/browser.html?graph=elc-bbr-nor-2026-12-08-nor) · [simple view](https://aya-jmd.github.io/cascade-lab/?graph=elc-bbr-nor-2026-12-08-nor) |
+| 9 | [Will Wrexham AFC win on 2026-12-08?](https://polymarket.com/event/elc-wre-cha-2026-12-08) | NO (47% yes) | Yes ❌ | [Neo4j Browser](https://aya-jmd.github.io/cascade-lab/browser.html?graph=elc-wre-cha-2026-12-08-wre) · [simple view](https://aya-jmd.github.io/cascade-lab/?graph=elc-wre-cha-2026-12-08-wre) |
+| 10 | [Exact Score: West Ham United FC 0 - 2 Middlesbrough FC?](https://polymarket.com/event/elc-whu-mid-2026-12-08-exact-score) | NO (4% yes) | Yes ❌ | [Neo4j Browser](https://aya-jmd.github.io/cascade-lab/browser.html?graph=elc-whu-mid-2026-12-08-exact-score-0-2) · [simple view](https://aya-jmd.github.io/cascade-lab/?graph=elc-whu-mid-2026-12-08-exact-score-0-2) |
+| 11 | [Will Galatasaray SK win on 2026-12-08?](https://polymarket.com/event/ucl-aek1-gal-2026-12-08) | NO (35% yes) | No ✅ | [Neo4j Browser](https://aya-jmd.github.io/cascade-lab/browser.html?graph=ucl-aek1-gal-2026-12-08-gal) · [simple view](https://aya-jmd.github.io/cascade-lab/?graph=ucl-aek1-gal-2026-12-08-gal) |
+| 12 | [Will Paris Saint-Germain FC win on 2026-12-08?](https://polymarket.com/event/ucl-ast-psg-2026-12-08) | NO (45% yes) | No ✅ | [Neo4j Browser](https://aya-jmd.github.io/cascade-lab/browser.html?graph=ucl-ast-psg-2026-12-08-psg) · [simple view](https://aya-jmd.github.io/cascade-lab/?graph=ucl-ast-psg-2026-12-08-psg) |
+| 13 | [Will SK Slavia Praha win on 2026-12-08?](https://polymarket.com/event/ucl-bay-slp-2026-12-08) | NO (4% yes) | Yes ❌ | [Neo4j Browser](https://aya-jmd.github.io/cascade-lab/browser.html?graph=ucl-bay-slp-2026-12-08-slp) · [simple view](https://aya-jmd.github.io/cascade-lab/?graph=ucl-bay-slp-2026-12-08-slp) |
+| 14 | [Will FC Barcelona vs. Manchester City FC end in a draw?](https://polymarket.com/event/ucl-fcb-mnc-2026-12-08) | NO (21% yes) | No ✅ | [Neo4j Browser](https://aya-jmd.github.io/cascade-lab/browser.html?graph=ucl-fcb-mnc-2026-12-08-draw) · [simple view](https://aya-jmd.github.io/cascade-lab/?graph=ucl-fcb-mnc-2026-12-08-draw) |
+| 15 | [Will Manchester United FC win on 2026-12-08?](https://polymarket.com/event/ucl-mnu-rbl-2026-12-08) | NO (44% yes) | No ✅ | [Neo4j Browser](https://aya-jmd.github.io/cascade-lab/browser.html?graph=ucl-mnu-rbl-2026-12-08-mnu) · [simple view](https://aya-jmd.github.io/cascade-lab/?graph=ucl-mnu-rbl-2026-12-08-mnu) |
+| 16 | [Will SSC Napoli vs. Club Brugge KV end in a draw?](https://polymarket.com/event/ucl-nap-bru-2026-12-08) | NO (23.5% yes) | No ✅ | [Neo4j Browser](https://aya-jmd.github.io/cascade-lab/browser.html?graph=ucl-nap-bru-2026-12-08-draw) · [simple view](https://aya-jmd.github.io/cascade-lab/?graph=ucl-nap-bru-2026-12-08-draw) |
+| 17 | [Will Sporting CP win on 2026-12-08?](https://polymarket.com/event/ucl-rom-spo-2026-12-08) | NO (16% yes) | No ✅ | [Neo4j Browser](https://aya-jmd.github.io/cascade-lab/browser.html?graph=ucl-rom-spo-2026-12-08-spo) · [simple view](https://aya-jmd.github.io/cascade-lab/?graph=ucl-rom-spo-2026-12-08-spo) |
+| 18 | [Will the Bank of Canada make no change to the target for the overnight rate at the December interest rate announcement?](https://polymarket.com/event/bank-of-canada-decision-in-december-20260908230600011) | NO (4.5% yes) | No ✅ | [Neo4j Browser](https://aya-jmd.github.io/cascade-lab/browser.html?graph=will-the-bank-of-canada-make-no-change-to-the-target-for-the-overnight-rate-at-the-december-interest-rate-announcement-20260908230600014) · [simple view](https://aya-jmd.github.io/cascade-lab/?graph=will-the-bank-of-canada-make-no-change-to-the-target-for-the-overnight-rate-at-the-december-interest-rate-announcement-20260908230600014) |
+| 19 | [Will the lowest temperature in New York City be between 44-45°F on December 9?](https://polymarket.com/event/lowest-temperature-in-nyc-on-december-9-2026) | NO (9% yes) | No ✅ | [Neo4j Browser](https://aya-jmd.github.io/cascade-lab/browser.html?graph=lowest-temperature-in-nyc-on-december-9-2026-44-45f) · [simple view](https://aya-jmd.github.io/cascade-lab/?graph=lowest-temperature-in-nyc-on-december-9-2026-44-45f) |
+| 20 | [Will the lowest temperature in Seoul (Incheon) be 0°C on December 9?](https://polymarket.com/event/lowest-temperature-in-seoul-on-december-9-2026) | NO (12% yes) | No ✅ | [Neo4j Browser](https://aya-jmd.github.io/cascade-lab/browser.html?graph=lowest-temperature-in-seoul-on-december-9-2026-0c) · [simple view](https://aya-jmd.github.io/cascade-lab/?graph=lowest-temperature-in-seoul-on-december-9-2026-0c) |
 
 17 of 20 calls were correct. The market price also got 17, and so would always answering NO, which is what the judge did every time. **We claim traceable predictions, not forecasting skill.**
 
@@ -94,7 +96,8 @@ Relate computes the results; it is not just storage:
 | Embedded database (Python) | Stores each prediction and computes scores, opinion changes and influence | [cascade/graph.py](cascade/graph.py) |
 | Multi-hop traversal | Follows `INFLUENCED_BY` links from a final answer back to its original sources | [`evidence_audit`](cascade/graph.py) |
 | Vector search + graph | Finds sources related to a question, then traces the answers they reached | [`trace`](cascade/graph.py) |
-| WebAssembly | Runs real Cypher in the browser demo | [ui/src/inspector-worker.js](ui/src/inspector-worker.js) |
+| WebAssembly | Runs the database inside the web page, for both graph views | [ui/src/neo4j/engine-worker.js](ui/src/neo4j/engine-worker.js) |
+| Neo4j tools | Connects the real Neo4j Browser to that in-page database, through a small Bolt server we wrote | [How it works](docs/neo4j/README.md) |
 | MCP | Gives AI agents two read-only tools, `trace_influence` and `scorecard` | [cascade/forensics.py](cascade/forensics.py) |
 | Bolt and HTTP | Tested against the Relate server with the Neo4j Python driver | [tests/test_transports.py](tests/test_transports.py) |
 
@@ -111,7 +114,9 @@ The real graphs are public copies: every node and relationship is kept, but the 
 
 ### Open a graph in Neo4j Browser
 
-With the [Relate CLI](https://relatedb.ai/docs/get-started/install) installed, serve any graph read-only:
+**Online:** use the **Neo4j Browser** links in the [table above](#20-real-predictions-20-graphs), or [start here](https://aya-jmd.github.io/cascade-lab/browser.html). [How it works](docs/neo4j/README.md).
+
+**From the `.rl` file on your computer:** with the [Relate CLI](https://relatedb.ai/docs/get-started/install) installed, serve any graph read-only:
 
 ```bash
 relate serve -d :memory: --load evidence/dec8-swarm-batch/ucl-aek1-gal-2026-12-08-gal/run.rl --bolt 17687 --bolt-identity Neo4j/5.26.0 --auth neo4j:cascade123
@@ -127,11 +132,13 @@ MATCH p=(:Decision)-[:INFLUENCED_BY]->(:Decision) RETURN p
 
 The [demo](https://aya-jmd.github.io/cascade-lab/) needs no account, API key or Python.
 
-1. Pick a real prediction from the list, or one of three fictional examples: **viral fake-out**, **durable consensus** or **polarised stalemate**.
+1. Pick a real prediction from the list, or one of three fictional examples: **viral fake-out**, **durable consensus** or **polarised stalemate**. Real predictions also have an **Open in Neo4j Browser** button.
 2. **Information flow** shows sources on the left and the three rounds of answers. Click a source to see who cited it.
 3. **Agreement map** shows who shares a forecast, and how many similar pairs share a source.
 4. Click **Who changed their mind most?**, replay the rounds, or compare with the group that answered alone.
 5. Run the Cypher recipes below the graph, or write your own.
+
+The first visit downloads the database engine (about 3 MB).
 
 The browser rebuilds each graph from an export of its `.rl` file; it does not read the file itself. Solid arrows are recorded citations. Dashed links are calculated similarity, not conversations. See the [visual graph guide](docs/GRAPH_EXPLORER.md).
 
@@ -279,6 +286,7 @@ evidence/signed-live-forecast/ real forecast, graph, proof and timestamp (no com
 evidence/dec8-swarm-batch/     20 real predictions: graphs, proofs, results (+ 13 Rekor receipts)
 data/                         ignored live snapshots, progress and raw results
 docs/                         static demo, validation and submission materials
+docs/neo4j/                   official Neo4j Browser release (GPL-3.0), used by the demo
 .github/workflows/            automated checks
 ```
 
@@ -311,7 +319,7 @@ Normal replay, analysis and verification publish nothing. Live raw comments, acc
 - **Full live integration:** 40 distinct persona run references, verified runtime DeepSeek IDs and one Kimi judge; 74 graph nodes and 143 seed/peer citation links. A sanitized report is in [docs/live-run-validation.json](docs/live-run-validation.json). The [public graph](evidence/signed-live-forecast/run.rl) omits the comment text.
 - **Public integrity proof:** the [Rekor record](https://rekor.sigstore.dev/api/v1/log/entries/108e9186e8c5677a94209d7bda764064b2cd3e3714d64fc2706138e0ef8883c43daf8a422a870f91) logged digest `0e5abb289fde1463438aeaf64c900458416f1c05e7e4cdf565dbb5ade5d700d1` at **2026-12-04 07:13:48 UTC**. Verification checks the pinned-key signed timestamp, artifact signature, digest and inclusion hashes. Checkpoint signature and author identity are not established. Timestamp-before-scheduled-end is not forecast skill.
 - **20 real predictions, 8-9 December:** seven AI vendors, ten personas, 40 answers and one judge per bet, with sources from X, news, newsletters and web search. All 20 bets have settled: judge 17/20, market price 17/20. Mean Brier score (lower is better): judge `0.171`, market `0.189`, AIs answering alone `0.174`, AIs after discussion `0.168`. This is 20 partly related bets, too few to show skill, so gate **G2** stays **OPEN**. See the [batch report](docs/PREDICTIONS_DEC8.md).
-- **Reproducibility:** **164 pytest tests + 1 native Relate Bolt/HTTP/MCP transport test (`165` total), 11 JavaScript graph tests, and 31 HTTP/offline acceptance checks passed** on 10 December. Details are recorded in [the validation report](docs/VALIDATION.md). Inspection uses enforced read-only Relate connections and preserves cartridge bytes. GitHub Actions checks Linux and Windows; its native transport case is explicitly skipped unless the optional CLI is supplied. [Inspect workflow results](https://github.com/Aya-Jmd/cascade-lab/actions/workflows/verify.yml).
+- **Reproducibility:** **165 pytest tests + 1 native Relate Bolt/HTTP/MCP transport test (`166` total), 14 JavaScript tests, and 31 HTTP/offline acceptance checks passed** on 10 December. Details are recorded in [the validation report](docs/VALIDATION.md). Inspection uses enforced read-only Relate connections and preserves cartridge bytes. GitHub Actions checks Linux and Windows; its native transport case is explicitly skipped unless the optional CLI is supplied. [Inspect workflow results](https://github.com/Aya-Jmd/cascade-lab/actions/workflows/verify.yml).
 
 Herding lift is final swarm minus no-peer control. A flip crosses 0.5 between consecutive rounds. Fragility labels use disclosed heuristics: absolute lift ≥15pp plus type spread >20pp or >60% of flips from sentiment personas; type spread <12pp produces the cross-type-consensus label. These are simulation diagnostics, not identified real-world causal effects or calibrated trade signals.
 

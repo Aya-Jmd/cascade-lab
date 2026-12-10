@@ -11,6 +11,8 @@ subprocess.run([npm,'run','build','--','--outDir','../output/static-build','--ba
 build=ROOT/'output/static-build'
 docs=ROOT/'docs'
 shutil.copy2(build/'inspector.html',docs/'index.html')
+shutil.copy2(build/'browser.html',docs/'browser.html')
+shutil.copy2(build/'neo4j/index.html',docs/'neo4j/index.html')
 for folder in ['assets','licenses']:
     destination=(docs/folder).resolve()
     if not destination.is_relative_to(docs.resolve()):raise ValueError('Generated assets escaped docs/')

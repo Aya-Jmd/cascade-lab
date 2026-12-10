@@ -20,7 +20,7 @@ Relate stores all of this as one graph per prediction. Following the links from 
 
 **What we found in 20 real predictions:** the final answers cite a source themselves 734 times. Following citations between AIs reveals 1,544 source-to-answer links, so more than half (52%) of the recorded influence is invisible without the graph. In one prediction, a BBC article stands behind all 10 final answers, and none of them cites it.
 
-All 20 graphs open in the browser demo with one click, with no account or install.
+All 20 graphs open in the real Neo4j Browser with one click, with no account, server or install: the database runs inside the web page.
 
 ## How it uses Relate
 
@@ -28,7 +28,8 @@ All 20 graphs open in the browser demo with one click, with no account or instal
 - **What connects to what:** `Persona -DECIDED-> Decision -INFLUENCED_BY-> Decision -SEEDED_BY-> SocialPost`, plus `CITES`, `IN_ROUND`, `ABOUT`, `WEIGHED` (judge) and `RESOLVED_AS` (result).
 - **Multi-hop traversal** finds hidden influence and shared sources.
 - **Vector search plus traversal** finds the sources related to a question, then the answers they reached. The vectors are lexical hashes, not a semantic model.
-- **WebAssembly** runs real Cypher in the browser demo.
+- **WebAssembly** runs the database inside the web page.
+- **Neo4j Browser, with no server:** we host the unmodified open-source Neo4j Browser and connect it to the in-page Relate database through a small Bolt server we wrote. Judges can write Cypher, expand nodes and read query plans on every prediction.
 - **MCP** gives AI agents two read-only tools over a prediction graph.
 - **Bolt and HTTP** are tested against the Relate server with the Neo4j Python driver.
 
@@ -61,7 +62,7 @@ The browser demo and the local replay need no key. Live predictions need a SandB
 
 ## Tools and AI disclosure
 
-Relate, Antinuous, SandBase, Polymarket public APIs, React, Vite, Lucide, Neo4j Python driver, Cryptography and Sigstore Rekor. Codex, Gemini and Claude assisted implementation, tests and documentation. No AlphaSwarm source or frontend was copied; the older plan supplied conceptual background only. Third-party licenses and original-work attribution are in the repository.
+Relate, Neo4j Browser 2025.8.0 (GPL-3.0, unmodified), Antinuous, SandBase, Polymarket public APIs, React, Vite, Lucide, Neo4j Python driver, Cryptography and Sigstore Rekor. Codex, Gemini and Claude assisted implementation, tests and documentation. No AlphaSwarm source or frontend was copied; the older plan supplied conceptual background only. Third-party licenses and original-work attribution are in the repository.
 
 ## Final fields to confirm
 

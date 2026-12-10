@@ -32,6 +32,6 @@ The three story shortcuts identify the most cited revealed decision, largest cur
 
 The local dashboard queries its persistent `.rl` cartridge through the backend's read-only graph connection. The browser demo rebuilds a bounded synthetic projection in actual Relate WebAssembly, then queries that running database to populate the visual explorer. Cypher queries returning decision or seed IDs highlight matching nodes. The browser does not open the native `.rl` file directly.
 
-The design takes inspiration from [Neo4j Bloom's visual exploration](https://neo4j.com/blog/news/introducing-neo4j-bloom-graph-data-visualization-for-everyone/). This is a custom React/SVG interface backed by Relate, not a bundled or licensed Bloom client. It requires no additional visualization service or paid account.
+The design takes inspiration from [Neo4j Bloom's visual exploration](https://neo4j.com/blog/news/introducing-neo4j-bloom-graph-data-visualization-for-everyone/). This simple view is a custom React/SVG interface backed by Relate, not a bundled or licensed Bloom client. Real predictions can also be opened in the actual [Neo4j Browser](https://aya-jmd.github.io/cascade-lab/browser.html). It requires no additional visualization service or paid account.
 
 Graph exploration is read-only. Experimental Cypher edits in the separate browser workbench remain local to its sandbox and are discarded when switching cartridges. Neither graph view places a bet or contacts anyone.

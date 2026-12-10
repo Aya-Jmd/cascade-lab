@@ -3,3 +3,5 @@
 *.wasm binary
 # Prediction signatures cover exact bytes; never rewrite their line endings.
 **/predictions.json -text
+# Third-party release files stay byte-for-byte as published.
+docs/neo4j/** -text

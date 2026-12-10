@@ -5,7 +5,7 @@ import pytest
 
 from cascade.graph import Graph
 from cascade.proof import verify
-from scripts.publish_graphs import WITHHELD, public_post
+from scripts.publish_graphs import WITHHELD, full_graph, public_post
 
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = json.loads((ROOT/'docs/graphs/index.json').read_text(encoding='utf-8'))
@@ -20,7 +20,8 @@ def test_public_graph_matches_signed_prediction_and_withholds_third_party_text(i
         result = verify(store.parent, graph_predictions=graph.export())
         posts = graph.query('MATCH (s:SocialPost) RETURN properties(s) AS p')
         sources = graph.query('MATCH (s:Source) RETURN s.id AS id, s.url AS url')
-        network = graph.network()
+        network, full = graph.network(), full_graph(graph)
+        counts = [graph.query(q)[0]['c'] for q in ('MATCH (n) RETURN count(n) AS c', 'MATCH ()-[r]->() RETURN count(r) AS c')]
     finally:
         graph.close()
     assert result['valid'] and result['graph_match'] is True
@@ -30,6 +31,9 @@ def test_public_graph_matches_signed_prediction_and_withholds_third_party_text(i
     assert not any('linkedin.com' in row['id'] + row['url'] for row in sources)
     # The browser viewer shows the same graph as the published store.
     assert json.loads((ROOT/f"docs/graphs/{item['id']}.json").read_text(encoding='utf-8')) == network
+    # Neo4j Browser receives every node and relationship.
+    assert json.loads((ROOT/f"docs/graphs/neo4j/{item['id']}.json").read_text(encoding='utf-8')) == full
+    assert [len(full['nodes']), len(full['relationships'])] == counts
 
 
 def test_readme_links_every_graph_and_its_influence_totals_are_current():
@@ -47,7 +51,8 @@ def test_readme_links_every_graph_and_its_influence_totals_are_current():
     assert (reached, direct) == (1544, 734)
     for readme in ('README.md', 'evidence/dec8-swarm-batch/README.md'):
         text = (ROOT/readme).read_text(encoding='utf-8')
-        assert all(f"https://aya-jmd.github.io/cascade-lab/?graph={item['id']})" in text for item in batch)
+        for page in ('', 'browser.html'):
+            assert all(f"https://aya-jmd.github.io/cascade-lab/{page}?graph={item['id']})" in text for item in batch)
 
 
 def test_private_text_is_removed_before_publication():
@@ -57,3 +62,11 @@ def test_private_text_is_removed_before_publication():
     assert (profile['text'], profile['author'], profile['url']) == (WITHHELD, '', '')
     web = public_post({**post, 'id': 'web-2', 'platform': 'News', 'url': 'https://example.com', 'text': 'example.com: Title — long excerpt'})
     assert web['text'] == 'example.com: Title'
+
+
+def test_neo4j_browser_release_is_complete_and_licensed():
+    folder = ROOT/'docs/neo4j'
+    release = json.loads((folder/'release.json').read_text(encoding='utf-8'))
+    assert release['license'] == 'GPL-3.0' and 'GNU GENERAL PUBLIC LICENSE' in (folder/'LICENSE').read_text(encoding='utf-8')
+    assert all((folder/name).is_file() for name in release['scripts'])
+    assert list(folder.glob('bolt-worker-*.js'))
