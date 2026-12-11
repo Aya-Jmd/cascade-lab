@@ -9,6 +9,17 @@ from urllib.request import Request, urlopen
 from .models import PERSONAS, embedding
 
 
+# Same statement as queries/hidden_influence.cypher (pinned by a test).
+HIDDEN_INFLUENCE = """
+MATCH (d:Decision {group:'networked', round:3})
+      -[:INFLUENCED_BY*0..2]->(origin:Decision)-[:SEEDED_BY]->(s:SocialPost)
+RETURN s.id AS seed, s.author AS author,
+       count(DISTINCT d) AS final_AIs_reached,
+       count(DISTINCT CASE WHEN origin.id = d.id THEN d.id END) AS cite_it_directly
+ORDER BY final_AIs_reached DESC, cite_it_directly
+"""
+
+
 class Graph:
     """One graph owner: embedded by default; Bolt writes + HTTP reads in server mode."""
 
@@ -144,6 +155,23 @@ class Graph:
                 'inherited_only': sum(bool(footprint[k]) and not direct[k] for k in footprint),
                 'shared_seed_pairs': sum(bool(a & b) for a, b in pairs), 'total_pairs': len(pairs),
                 'interpretation': 'Unique final-decision pairs sharing at least one recorded seed path, up to two peer hops. Repeated paths count once. Shared seeds indicate overlap, not independent corroboration or proven causation. Market context and uncited reasoning are outside this seed-path measure.'}
+
+    def check_consensus(self):
+        """How much of the final agreement is visible from direct citations, and what stands behind it."""
+        rows = sorted(self.query(HIDDEN_INFLUENCE), key=lambda r: (-(r['final_AIs_reached']-r['cite_it_directly']), -r['final_AIs_reached'], r['seed']))
+        answers = self.query("MATCH (d:Decision {group:'networked', round:3}) RETURN count(d) AS n, sum(CASE WHEN d.p_yes >= 0.5 THEN 1 ELSE 0 END) AS yes")[0]
+        audit = self.evidence_audit()
+        direct, reached = sum(r['cite_it_directly'] for r in rows), sum(r['final_AIs_reached'] for r in rows)
+        path = None
+        if rows and rows[0]['final_AIs_reached'] > rows[0]['cite_it_directly']:
+            path = self.query("MATCH path=(d:Decision {group:'networked', round:3})-[:INFLUENCED_BY*1..2]->(:Decision)-[:SEEDED_BY]->(s:SocialPost {id:$id}) RETURN [n IN nodes(path) | n.id] AS ids ORDER BY size(ids), ids LIMIT 1", {'id': rows[0]['seed']})[0]['ids']
+        return {'question': self.query('MATCH (m:Market) RETURN m.question AS q')[0]['q'],
+                'final_answers': answers['n'], 'answers_leaning_yes': answers['yes'], 'answers_leaning_no': answers['n']-answers['yes'],
+                'source_links_cited_directly': direct, 'source_links_including_other_AIs': reached,
+                'hidden_share': round(1-direct/reached, 4) if reached else None,
+                'answer_pairs_sharing_a_source': audit['shared_seed_pairs'], 'answer_pairs': audit['total_pairs'],
+                'sources': rows, 'example_hidden_path': path,
+                'interpretation': 'Citations are reported by the AIs. Shared sources show overlap and recorded influence, not causation, and agreement that rests on the same sources is not independent corroboration.'}
 
     def network(self):
         decisions = self.query("MATCH (d:Decision) RETURN d.id AS id, d.persona AS persona, d.archetype AS archetype, d.group AS cohort, d.round AS round, d.p_yes AS p_yes, d.rationale AS text, d.model AS model, d.runtime_model_verified AS runtime_model_verified, d.confidence AS confidence ORDER BY round, id")

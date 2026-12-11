@@ -86,7 +86,7 @@ class SandBaseLLMClient:
     def __init__(self, key=None, *, root=None, base_url=BASE_URL, opener=None, timeout_seconds=65):
         self.key = (key or (stored_key(root) if root is not None else '')).strip()
         if not self.key:
-            raise ValueError('Connecter une clé SandBase (SANDBASE_API_KEY ou .secrets/sandbase-api-key.txt)')
+            raise ValueError('Connect a SandBase key (SANDBASE_API_KEY or .secrets/sandbase-api-key.txt)')
         self.base_url = base_url.rstrip('/')
         self.opener = opener or urlopen
         self.timeout_seconds = timeout_seconds
@@ -101,7 +101,7 @@ class SandBaseLLMClient:
             with self.opener(request, timeout=20) as response:
                 payload = json.load(response)
         except HTTPError as error:
-            raise RuntimeError(f'SandBase models HTTP {error.code}; réponse masquée pour protéger les identifiants') from None
+            raise RuntimeError(f'SandBase models HTTP {error.code}; response hidden to protect credentials') from None
         except URLError:
             raise RuntimeError('SandBase models endpoint inaccessible') from None
         items = payload.get('data', payload) if isinstance(payload, dict) else payload
@@ -143,7 +143,7 @@ class SandBaseLLMClient:
                     last_error = RuntimeError(f'SandBase LLM HTTP {error.code}')
                     time.sleep(min(12.0, 2.0 * (2 ** attempt)))
                     continue
-                raise RuntimeError(f'SandBase LLM HTTP {error.code}; réponse masquée pour protéger les identifiants') from None
+                raise RuntimeError(f'SandBase LLM HTTP {error.code}; response hidden to protect credentials') from None
             except URLError as error:
                 if not isinstance(getattr(error, 'reason', None), socket.gaierror) and attempt < 3:
                     last_error = RuntimeError(f'SandBase LLM connection error: {type(error).__name__}')

@@ -39,7 +39,7 @@ def reservation_lock(root):
                 import fcntl
                 fcntl.flock(stream,fcntl.LOCK_EX|fcntl.LOCK_NB)
         except OSError:
-            raise ValueError('Budget SandBase utilisé par un autre processus; aucun appel envoyé') from None
+            raise ValueError('SandBase budget is in use by another process; no call was sent') from None
         try:yield
         finally:
             stream.seek(0)
@@ -90,9 +90,9 @@ class SandBase:
         self.root = Path(root)
         self.key = key or stored_key(root)
         if not isinstance(self.key, str) or not self.key.strip():
-            raise ValueError('Connecter une clé SandBase dans Connexions')
+            raise ValueError('Connect a SandBase key in Connections')
         if type(free_calls) is not int or not 0 <= free_calls <= 100:
-            raise ValueError('Le budget gratuit SandBase doit être un entier entre 0 et 100')
+            raise ValueError('The SandBase free-call budget must be an integer from 0 to 100')
         self.free_calls = free_calls
         self.opener = opener or urlopen
         self.last_request = None
@@ -112,18 +112,18 @@ class SandBase:
             return {'day_utc': day, 'calls': 0}
         value = json.loads(path.read_text(encoding='utf-8'))
         if not isinstance(value, dict) or type(value.get('calls')) is not int or value['calls'] < 0 or not isinstance(value.get('day_utc'), str):
-            raise ValueError('Budget SandBase illisible : aucun appel ne sera envoyé')
+            raise ValueError('SandBase budget file is unreadable; no call will be sent')
         if value['day_utc'] > day:
-            raise ValueError('La date du budget SandBase est dans le futur')
+            raise ValueError('The SandBase budget date is in the future')
         return value if value['day_utc'] == day else {'day_utc': day, 'calls': 0}
 
     def call(self, name, parameters):
         if name not in self.ALLOWED:
-            raise ValueError('Ce connecteur autorise uniquement la lecture des marchés Polymarket, X et la recherche web')
+            raise ValueError('This connector only allows reading Polymarket markets, X and web search')
         with LOCK, reservation_lock(self.root):
             ledger = self._ledger()
             if ledger['calls'] >= self.free_calls:
-                raise ValueError('Budget SandBase atteint ou quota gratuit non confirmé. Aucun appel envoyé.')
+                raise ValueError('SandBase budget reached or free quota not confirmed. No call was sent.')
             ledger['calls'] += 1
             write_json(self.root/'data/sandbase-budget.json', ledger)
         body = canonical(parameters)
@@ -140,23 +140,23 @@ class SandBase:
                 if error.code in {429, 502, 503, 504} and attempt < 3:
                     time.sleep(min(15.0, 2.5 * (2 ** attempt)))
                     continue
-                raise RuntimeError(f'SandBase HTTP {error.code}; réponse masquée pour protéger les identifiants') from None
+                raise RuntimeError(f'SandBase HTTP {error.code}; response hidden to protect credentials') from None
             except URLError as error:
                 if not isinstance(getattr(error, 'reason', None), socket.gaierror) and attempt < 3:
                     time.sleep(min(15.0, 2.5 * (2 ** attempt)))
                     continue
-                raise RuntimeError('SandBase inaccessible; appel réservé non remboursé localement') from None
+                raise RuntimeError('SandBase inaccessible; the reserved call still counts against the local budget') from None
             except (TimeoutError, OSError):
                 if attempt < 3:
                     time.sleep(min(15.0, 2.5 * (2 ** attempt)))
                     continue
-                raise RuntimeError('SandBase inaccessible; appel réservé non remboursé localement') from None
+                raise RuntimeError('SandBase inaccessible; the reserved call still counts against the local budget') from None
         try:
             result = payload['outputs'][0]['data']
             if isinstance(result, str):
                 result = json.loads(result)
         except (KeyError, IndexError, TypeError, json.JSONDecodeError):
-            raise ValueError('Format de réponse SandBase inattendu') from None
+            raise ValueError('Unexpected SandBase response format') from None
         self.last_request = {'provider': 'SandBase', 'endpoint': name, 'parameters': parameters,
                              'started_at': started, 'received_at': now(),
                              'response_sha256': hashlib.sha256(canonical(result)).hexdigest()}
@@ -166,7 +166,7 @@ class SandBase:
         clean = {k: v for k, v in parameters.items() if k != 'closed'}
         result = self.call('polymarket/markets', clean)
         if not isinstance(result, list) or any(not isinstance(m, dict) for m in result):
-            raise ValueError('SandBase doit retourner une liste de marchés')
+            raise ValueError('SandBase must return a list of markets')
         return result
 
     def market(self, slug, *, include_closed=False):
@@ -178,26 +178,26 @@ class SandBase:
             rows = self.markets(slug=[slug], limit=2)
         exact = [m for m in rows if isinstance(m, dict) and m.get('slug') == slug]
         if len(exact) != 1:
-            raise ValueError('Marché SandBase absent ou ambigu')
+            raise ValueError('SandBase market is missing or ambiguous')
         if not include_closed and exact[0].get('closed') is True:
-            raise ValueError('Le marché SandBase est déjà fermé')
+            raise ValueError('The SandBase market is already closed')
         return exact[0]
 
     def search_twitter(self, query, *, search_type='Top', limit=8, cursor=None):
         query = str(query or '').strip()
         if not query:
-            raise ValueError('Requête X/Twitter vide')
+            raise ValueError('Empty X/Twitter query')
         if search_type not in {'Top', 'Latest', 'Media', 'People', 'Lists'}:
-            raise ValueError('search_type X/Twitter invalide')
+            raise ValueError('Invalid X/Twitter search_type')
         if type(limit) is not int or not 1 <= limit <= 20:
-            raise ValueError('limit X/Twitter doit être entre 1 et 20')
+            raise ValueError('X/Twitter limit must be from 1 to 20')
         params = {'keyword': query, 'search_type': search_type}
         if cursor:
             params['cursor'] = str(cursor)
         result = self.call('twitter/web/search-timeline', params)
         timeline = result.get('timeline', []) if isinstance(result, dict) else result if isinstance(result, list) else []
         if not isinstance(timeline, list):
-            raise ValueError('Réponse X/Twitter SandBase inattendue')
+            raise ValueError('Unexpected SandBase X/Twitter response')
         posts, seen = [], set()
         for item in timeline:
             if not isinstance(item, dict):
@@ -228,18 +228,18 @@ class SandBase:
     def search_web(self, query, *, engine='tavily', limit=5):
         query = str(query or '').strip()
         if not query:
-            raise ValueError('Requête web vide')
+            raise ValueError('Empty web query')
         if engine not in {'tavily', 'exa'}:
-            raise ValueError('Moteur web SandBase invalide (tavily ou exa)')
+            raise ValueError('Invalid SandBase web engine (tavily or exa)')
         if type(limit) is not int or not 1 <= limit <= 10:
-            raise ValueError('limit recherche web doit être entre 1 et 10')
+            raise ValueError('Web search limit must be from 1 to 10')
         if engine == 'tavily':
             result = self.call('tavily/search', {'query': query, 'max_results': limit, 'search_depth': 'basic', 'topic': 'news'})
         else:
             result = self.call('exa/search', {'query': query, 'numResults': limit})
         items = result.get('results', []) if isinstance(result, dict) else result if isinstance(result, list) else []
         if not isinstance(items, list):
-            raise ValueError('Réponse recherche web SandBase inattendue')
+            raise ValueError('Unexpected SandBase web search response')
         posts, seen = [], set()
         for item in items:
             if not isinstance(item, dict):

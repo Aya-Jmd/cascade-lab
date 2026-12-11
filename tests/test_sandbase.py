@@ -15,12 +15,12 @@ def test_sandbase_scope_budget_and_restart_do_not_bypass_limit(tmp_path):
     calls=[]
     def opener(request,**kwargs):calls.append(request);return response([])
     client=SandBase(tmp_path,'test-key',free_calls=1,opener=opener)
-    with pytest.raises(ValueError,match='uniquement'):client.call('polymarket/positions',{})
+    with pytest.raises(ValueError,match='only allows'):client.call('polymarket/positions',{})
     assert not calls
     assert client.markets(limit=1)==[]
     assert calls[0].full_url=='https://api.sandbase.ai/v1/api/polymarket/markets'
     restarted=SandBase(tmp_path,'test-key',free_calls=1,opener=opener)
-    with pytest.raises(ValueError,match='Budget'):restarted.markets(limit=1)
+    with pytest.raises(ValueError,match='budget'):restarted.markets(limit=1)
     assert len(calls)==1
     assert 'test-key' not in (tmp_path/'data/sandbase-budget.json').read_text()
 
@@ -59,7 +59,7 @@ from cascade.sandbase import SandBase
 client=SandBase(Path(sys.argv[1]),'test-key',free_calls=1,opener=lambda *a,**k:(_ for _ in ()).throw(AssertionError('network called')))
 try:client.markets(limit=1)
 except ValueError as error:
-    assert 'autre processus' in str(error)
+    assert 'another process' in str(error)
 else:raise AssertionError('reservation unexpectedly permitted')
 '''
     with reservation_lock(tmp_path):

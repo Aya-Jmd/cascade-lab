@@ -33,6 +33,8 @@ jobs:
         run: python -m pytest -q
       - name: Guarded offline replay acceptance
         run: python scripts/acceptance.py
+      - name: Reproduce the headline result from the 20 published graphs
+        run: python -m cascade.cli demo
       - name: Verify public forecast proof without raw market data
         run: python -m cascade.cli verify evidence/signed-live-forecast
       - name: Build dashboard and standalone WASM demo

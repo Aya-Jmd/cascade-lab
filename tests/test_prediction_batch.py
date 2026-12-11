@@ -45,7 +45,7 @@ def test_fewer_than_twenty_selects_every_eligible_market_and_groups_related_cryp
 
 def test_barrier_bet_that_may_already_have_happened_is_not_a_forecast_candidate():
     selected,report=select_markets([market(1,question='Will Bitcoin dip to $40,000 today?')],'2026-12-08',at=AT)
-    assert selected==[] and report['excluded']['barrière possiblement déjà atteinte']==1
+    assert selected==[] and report['excluded']['price barrier may already be reached']==1
 
 
 def test_end_of_paris_day_is_excluded_and_already_proposed_results_are_rejected():
@@ -57,7 +57,7 @@ def test_sports_kickoff_near_midnight_cannot_be_claimed_as_tomorrows_finish():
     chosen,report=select_markets([market(1,gameStartTime='2026-12-08T22:00:00Z'),
                                   market(2,gameStartTime='2026-12-08T12:00:00Z')],'2026-12-08',at=AT)
     assert [m['slug'] for m in chosen]==['market-002']
-    assert report['excluded']['fin sportive probablement après la date cible']==1
+    assert report['excluded']['sports event likely to finish after the target window']==1
 
 
 class Listing:
@@ -72,7 +72,7 @@ def test_prepared_batch_binds_selection_and_models_to_signed_protocol(tmp_path):
     directory=tmp_path/'PREDICTIONS/2099-12-08'
     validate_batch(directory,state)
     state['markets'][0]['slug']='replaced-market'
-    with pytest.raises(ValueError,match='protocole signé'):validate_batch(directory,state)
+    with pytest.raises(ValueError,match='signed protocol'):validate_batch(directory,state)
 
 
 def test_prepare_failure_does_not_expose_partial_batch(tmp_path,monkeypatch):
@@ -108,7 +108,7 @@ def test_svg_is_valid_and_never_invents_edges_or_injects_html():
     svg=graph_svg(graph,'<unsafe>','a'*64)
     tree=ET.fromstring(svg)
     assert tree.tag.endswith('svg') and '<script>' not in svg
-    assert '0 liens enregistrés' in svg
+    assert '0 recorded links' in svg
 
 
 def test_resigned_dossier_cannot_change_forecast_or_votes(tmp_path):
@@ -120,7 +120,7 @@ def test_resigned_dossier_cannot_change_forecast_or_votes(tmp_path):
     assert (directory/'graph.svg').exists()
     value['judge']['p_yes']=.999;value['cohorts']['final']['yes']=10
     seal(value,directory/'forecast')
-    with pytest.raises(ValueError,match='originale signée'):dossier(directory)
+    with pytest.raises(ValueError,match='original signed'):dossier(directory)
 
 
 def test_relate_audit_records_probability_and_refuses_changed_forecast(tmp_path):
@@ -150,7 +150,7 @@ def test_rolling_16h_window_selects_strictly_after_4pm_to_tomorrow_4pm_and_prior
     ]
     chosen, report = select_markets(candidates, window=(start, end), limit=2, at=ref.astimezone(timezone.utc))
     assert [m['slug'] for m in chosen] == ['market-003', 'market-004']
-    assert report['excluded']['hors date cible'] == 2
+    assert report['excluded']['outside target window'] == 2
 
 
 def test_prepare_rolling_sandbase_batch_and_batch_graph_audit(tmp_path):
@@ -176,7 +176,7 @@ def test_prepare_rolling_sandbase_batch_and_batch_graph_audit(tmp_path):
     bg = batch_graph(directory)
     assert len(bg['forecasts']) == 1 and bg['forecasts'][0]['slug'] == 'viral-fakeout'
     svg = graph_svg({'posts': [], 'nodes': [{'id': 'a', 'persona': 'p01', 'cohort': 'networked', 'round': 3, 'p_yes': .6, 'archetype': 'fundamentals', 'text': 'x'}], 'edges': [], 'judge': {'call': 'YES', 'p_yes': 0.6, 'rationale': 'r'}, 'market': {'yes_price': 0.5}}, 'Title', 'a'*64)
-    assert ET.fromstring(svg).tag.endswith('svg') and 'JUGE FINAL' in svg
+    assert ET.fromstring(svg).tag.endswith('svg') and 'FINAL JUDGE' in svg
 
 
 def _build_live_batch_fixture(tmp_path):
@@ -241,7 +241,7 @@ def test_check_results_falls_back_to_gamma_when_sandbase_quota_exhausted(tmp_pat
     # Explicit sandbase mode must still respect the SandBase budget guard instead of falling back.
     strict = check_results(tmp_path, state['id'], client=exhausted, source='sandbase', require_public_timestamp=False)
     assert strict['rows'][0]['status'] == 'resolved'  # market-001 already has local outcome.json
-    assert strict['rows'][1]['status'] == 'verification-failed' and 'Budget SandBase' in strict['rows'][1]['reason']
+    assert strict['rows'][1]['status'] == 'verification-failed' and 'SandBase budget' in strict['rows'][1]['reason']
 
     # Public timestamp enforcement still fails closed when required on local-only runs.
     ts_required = check_results(tmp_path, state['id'], client=None, source='gamma', require_public_timestamp=True)

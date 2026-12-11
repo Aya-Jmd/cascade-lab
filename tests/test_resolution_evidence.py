@@ -49,8 +49,8 @@ def test_graph_outcome_requires_matching_captured_evidence(tmp_path):
     with pytest.raises(ValueError,match='capture'):read_resolution(tmp_path,'settled-test',[{'y':1}])
     write_json(tmp_path/'outcome.json',value)
     assert read_resolution(tmp_path,'settled-test',[{'y':1}])['y']==1
-    with pytest.raises(ValueError,match='diffère'):read_resolution(tmp_path,'settled-test',[{'y':0}])
-    with pytest.raises(ValueError,match='Plusieurs'):read_resolution(tmp_path,'settled-test',[{'y':1},{'y':1}])
+    with pytest.raises(ValueError,match='differs'):read_resolution(tmp_path,'settled-test',[{'y':0}])
+    with pytest.raises(ValueError,match='several'):read_resolution(tmp_path,'settled-test',[{'y':1},{'y':1}])
 
 
 def test_atomic_write_recovers_transient_reader_lock_without_truncation(tmp_path,monkeypatch):

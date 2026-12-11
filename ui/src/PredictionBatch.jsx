@@ -84,7 +84,7 @@ export default function PredictionBatch({api,state,setPage,onOpenRun}){
     <label>Provider<select value={provider} onChange={e=>setProvider(e.target.value)}><option value="sandbase">SandBase ({state.sandbase_models?.persona||'deepseek/deepseek-v4.1-flash:free'})</option><option value="antinuous">Antinuous ({state.models?.persona||'configure in Connections'})</option></select></label>
    </div>
    <div className="button-row">
-    {mode==='date'&&<label>Paris date<input aria-label="Date des marchés" type="date" value={date} onChange={e=>{setDate(e.target.value);setResults(null)}}/></label>}
+    {mode==='date'&&<label>Paris date<input aria-label="Market date" type="date" value={date} onChange={e=>{setDate(e.target.value);setResults(null)}}/></label>}
     <label>Max bets<input type="number" min="1" max="30" value={limit} onChange={e=>setLimit(e.target.value)}/></label>
     <button className="secondary" disabled={busy||state.replay||!view.sandbase.configured||active} onClick={()=>act(async()=>{const roster=provider==='sandbase'&&useRoster?state.default_swarm_roster:null;const created=await api('/api/prediction-batches/prepare',{mode,date:mode==='date'?date:undefined,limit:Number(limit),provider,persona_model:roster?.persona_default,judge_model:roster?.judge,model_roster:roster?.model_roster,include_x:includeX,include_news:includeNews,include_web:includeWeb,include_comments:includeComments});setSelectedId(created.id)})}>Prepare selection</button>
    </div>

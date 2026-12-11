@@ -9,7 +9,7 @@ def _sandbase_client(root, *, free_calls=100):
     from .sandbase import SandBase, stored_key
     key = stored_key(root)
     if not key:
-        raise ValueError('Clé SandBase absente (SANDBASE_API_KEY, .secrets/sandbase.json ou .secrets/sandbase-api-key.txt)')
+        raise ValueError('No SandBase key found (SANDBASE_API_KEY, .secrets/sandbase.json or .secrets/sandbase-api-key.txt)')
     config_path = Path(root) / '.secrets/sandbase.json'
     cap = free_calls
     if config_path.exists():
@@ -27,6 +27,8 @@ def main():
     web = sub.add_parser("web", help="Start the local research workspace")
     web.add_argument("--replay", action="store_true", help="Disable network operations")
     web.add_argument("--port", type=int, default=5173)
+    demo = sub.add_parser("demo", help="Offline, no key: check the 20 published predictions and measure hidden influence")
+    demo.add_argument("--bet", default="ucl-aek1-gal-2026-12-08-gal", help="Prediction to show in detail")
     sub.add_parser("fixtures", help="Build explicitly synthetic offline example cartridges")
     snap = sub.add_parser("snapshot", help="Freeze public market data; optional X/comments")
     snap.add_argument("slug")
@@ -74,30 +76,30 @@ def main():
     evaluation.add_argument('protocol',type=Path)
     evaluation.add_argument('runs',type=Path,nargs='*')
     evaluation.add_argument('--out',type=Path)
-    prep=sub.add_parser('predictions-prepare',help='Préparer une sélection prospective de marchés via SandBase')
-    prep.add_argument('--date',default=None,help='Date cible AAAA-MM-JJ (heure de Paris)')
-    prep.add_argument('--rolling16',action='store_true',help='Fenêtre glissante entre 16h aujourd’hui et 16h demain (heure de Paris)')
+    prep=sub.add_parser('predictions-prepare',help='Prepare a prospective market selection through SandBase')
+    prep.add_argument('--date',default=None,help='Target date YYYY-MM-DD (Paris time)')
+    prep.add_argument('--rolling16',action='store_true',help='Rolling window from 16:00 today to 16:00 tomorrow (Paris time)')
     prep.add_argument('--limit',type=int,default=20)
     prep.add_argument('--provider',choices=['sandbase','antinuous'],default='sandbase')
     prep.add_argument('--model',default=None)
     prep.add_argument('--judge-model',default=None)
     prep.add_argument('--model-roster',default=None)
-    prep.add_argument('--x',action='store_true',help='Capturer aussi des extraits X/Twitter via SandBase')
-    prep.add_argument('--news',action=argparse.BooleanOptionalAction,default=True,help='Capturer les journaux et newsletters RSS publiques (actif par défaut)')
-    prep.add_argument('--web',action='store_true',help='Capturer aussi la recherche Tavily/Exa via SandBase')
+    prep.add_argument('--x',action='store_true',help='Also capture X/Twitter posts through SandBase')
+    prep.add_argument('--news',action=argparse.BooleanOptionalAction,default=True,help='Capture public news and newsletter RSS (on by default)')
+    prep.add_argument('--web',action='store_true',help='Also capture Tavily/Exa web search through SandBase')
     prep.add_argument('--comments',action='store_true')
-    batch_run=sub.add_parser('predictions-run',help='Exécuter un lot préparé avec SandBase ou Antinuous')
+    batch_run=sub.add_parser('predictions-run',help='Run a prepared batch with SandBase or Antinuous')
     batch_run.add_argument('batch_id')
     batch_run.add_argument('--publish-hash',action='store_true')
     batch_run.add_argument('--local-only',action='store_true')
     batch_run.add_argument('--confirm-allowance',action='store_true',required=True)
-    batch=sub.add_parser('predictions-check',help='Vérifier les résolutions du lot sans nouvelles prévisions IA')
+    batch=sub.add_parser('predictions-check',help='Check batch results without new AI forecasts')
     batch.add_argument('date')
-    batch.add_argument('--source',choices=['auto','gamma','sandbase'],default='auto',help='Source de résolution (auto utilise SandBase si disponible sinon Polymarket Gamma public)')
+    batch.add_argument('--source',choices=['auto','gamma','sandbase'],default='auto',help='Resolution source (auto uses SandBase if available, otherwise public Polymarket Gamma)')
     batch.add_argument('--require-public-timestamp',action='store_true')
-    connect=sub.add_parser('sandbase-connect',help='Configurer SandBase localement; saisie masquée de la clé')
+    connect=sub.add_parser('sandbase-connect',help='Configure SandBase locally; the key is typed hidden')
     connect.add_argument('--free-calls',type=int,required=True)
-    connect.add_argument('--from-file',type=Path,default=None,help='Lire la clé depuis un fichier local existant')
+    connect.add_argument('--from-file',type=Path,default=None,help='Read the key from an existing local file')
     args = parser.parse_args()
     if args.command=='sandbase-connect':
         import getpass
@@ -106,7 +108,7 @@ def main():
         if args.from_file:
             key = [l.strip() for l in args.from_file.read_text(encoding='utf-8').splitlines() if l.strip()][0]
         else:
-            key=getpass.getpass('Clé SandBase (masquée) : ')
+            key=getpass.getpass('SandBase key (hidden): ')
         client=SandBase(args.root,key,free_calls=args.free_calls)
         write_json(args.root/'.secrets/sandbase.json',{'api_key':key,'free_calls':args.free_calls})
         print(json.dumps(client.status(),ensure_ascii=False))
@@ -115,7 +117,7 @@ def main():
         client = _sandbase_client(args.root)
         window = rolling_window() if args.rolling16 else None
         if not args.rolling16 and not args.date:
-            raise ValueError('Indiquer --rolling16 ou --date AAAA-MM-JJ')
+            raise ValueError('Use --rolling16 or --date YYYY-MM-DD')
         roster = None
         if args.model_roster:
             p = Path(args.model_roster)
@@ -157,6 +159,9 @@ def main():
         else:
             client = _sandbase_client(args.root) if stored_key(args.root) else None
         print(json.dumps(check_results(args.root,args.date,client=client,source=args.source,require_public_timestamp=args.require_public_timestamp),ensure_ascii=False,indent=2))
+    elif args.command == "demo":
+        from .demo import run
+        raise SystemExit(run(args.root, args.bet))
     elif args.command == "web":
         from .server import serve
         serve(args.root, port=args.port, replay=args.replay)

@@ -5,6 +5,7 @@ import sys
 from .graph import Graph
 
 TOOLS = [
+    {"name": "check_consensus", "description": "Is this agreement strong evidence or an echo? For one multi-agent prediction, returns how the final answers lean, how many source links they cite themselves versus reach through other AIs, how many answer pairs share a source, every source's reach, and an example hidden path.", "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False}, "annotations": {"readOnlyHint": True}},
     {"name": "trace_influence", "description": "Lexical-vector retrieval of seed posts followed by Relate influence traversal. Returns exact IDs for the graph UI.", "inputSchema": {"type": "object", "properties": {"question": {"type": "string"}}, "required": ["question"], "additionalProperties": False}, "annotations": {"readOnlyHint": True}},
     {"name": "scorecard", "description": "Read control, swarm, herding contrast and recorded citation centrality from Relate.", "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False}, "annotations": {"readOnlyHint": True}},
 ]
@@ -32,6 +33,8 @@ def run_stdio(directory):
                         value = graph.trace(params["arguments"]["question"])
                     elif params["name"] == "scorecard":
                         value = graph.scorecard()
+                    elif params["name"] == "check_consensus":
+                        value = graph.check_consensus()
                     else:
                         raise ValueError("Unknown tool")
                     result = {"content": [{"type": "text", "text": json.dumps(value)}], "isError": False}

@@ -59,16 +59,20 @@ def test_public_graph_matches_signed_prediction_and_withholds_third_party_text(i
 def test_readme_links_every_graph_and_its_influence_totals_are_current():
     batch = [item for item in INDEX if item['store'].startswith('evidence/dec8-swarm-batch/')]
     assert len(batch) == 20
-    reached = direct = 0
+    reached = direct = shared = pairs = 0
     for item in batch:
         graph = Graph(ROOT/item['store'], read_only=True)
         try:
             rows = graph.query(HIDDEN)
+            audit = graph.evidence_audit()
         finally:
             graph.close()
         reached += sum(row['final_AIs_reached'] for row in rows)
         direct += sum(row['cite_it_directly'] for row in rows)
+        shared += audit['shared_seed_pairs']
+        pairs += audit['total_pairs']
     assert (reached, direct) == (1544, 734)
+    assert shared == pairs == 20*45
     for readme in ('README.md', 'evidence/dec8-swarm-batch/README.md'):
         text = (ROOT/readme).read_text(encoding='utf-8')
         for page in ('', 'browser.html'):

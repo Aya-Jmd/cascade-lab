@@ -39,13 +39,13 @@ BATCH_ID_RE = re.compile(r'\d{4}-\d{2}-\d{2}(?:_\d{4}-to-\d{4}-\d{2}-\d{2}_\d{4}
 
 def validate_batch_id(batch_id):
     if not isinstance(batch_id, str) or not BATCH_ID_RE.fullmatch(batch_id):
-        raise ValueError('Identifiant de lot invalide (attendu AAAA-MM-JJ ou fenêtre datée)')
+        raise ValueError('Invalid batch ID (expected YYYY-MM-DD or a dated window)')
     return batch_id
 
 
 def date_window(day):
     if not isinstance(day, str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', day):
-        raise ValueError('La date doit être au format AAAA-MM-JJ')
+        raise ValueError('The date must use the YYYY-MM-DD format')
     start = datetime.fromisoformat(day).replace(tzinfo=PARIS)
     return start, start+timedelta(days=1)
 
@@ -107,31 +107,31 @@ def select_markets(candidates, day=None, *, window=None, limit=20, at=None):
             _, prices, _, yes_index = binary_market(market)
             deadline = datetime.fromisoformat(market['endDate'].replace('Z','+00:00'))
             if deadline.tzinfo is None or (not (start < deadline <= end) if inclusive_end else not (start <= deadline < end)):
-                rejected['hors date cible'] += 1; continue
+                rejected['outside target window'] += 1; continue
             if deadline <= at+timedelta(minutes=30):
-                rejected['délai insuffisant'] += 1; continue
+                rejected['ends too soon'] += 1; continue
             if market.get('closed') is not False or market.get('active') is not True or market.get('acceptingOrders') is not True:
-                rejected['marché non ouvert'] += 1; continue
+                rejected['market not open'] += 1; continue
             if market.get('umaResolutionStatus') in {'proposed','disputed','resolved','settled'} or market.get('resolutionStatus') == 'resolved':
-                rejected['résolution déjà engagée'] += 1; continue
+                rejected['resolution already started'] += 1; continue
             yes_p = float(prices[yes_index])
             if not 0 < yes_p < 1:
-                rejected['prix déjà extrême'] += 1; continue
+                rejected['price already at 0 or 1'] += 1; continue
             # Path-dependent intraday barrier bets can already be decided while
             # still accepting orders. Do not turn them into hindsight forecasts.
             if re.search(r'\b(?:dip|reach|hit)\b',market.get('question',''),re.I):
-                rejected['barrière possiblement déjà atteinte'] += 1; continue
+                rejected['price barrier may already be reached'] += 1; continue
             game_start = market.get('gameStartTime')
             if game_start and instant(game_start) <= at.timestamp():
-                rejected['événement sportif déjà commencé'] += 1; continue
+                rejected['sports event already started'] += 1; continue
             # Sports endDate often means kickoff, not the final whistle. Keep a
             # conservative four-hour completion window inside the target window.
             # This is a selection assumption, never a fabricated resolution time.
             if game_start and instant(game_start)+4*3600 >= end.timestamp():
-                rejected['fin sportive probablement après la date cible'] += 1; continue
+                rejected['sports event likely to finish after the target window'] += 1; continue
             eligible.append(market)
         except (KeyError, ValueError, TypeError, OverflowError):
-            rejected['format non pris en charge'] += 1
+            rejected['unsupported format'] += 1
     def uncertainty_tier(m):
         _, prices, _, yi = binary_market(m)
         p = float(prices[yi])
@@ -164,16 +164,17 @@ def forecast_summary(snapshot, rows, judge):
     summaries={}
     for name, selected in [('control',[r for r in rows if r['group']=='control']),
                            ('final',[r for r in rows if r['group']=='networked' and r['round']==3])]:
-        if len(selected)!=10:raise ValueError('Une cohorte finale doit contenir exactement dix décisions')
+        if len(selected)!=10:raise ValueError('A cohort must contain exactly ten decisions')
         yes=sum(r['p_yes']>=.5 for r in selected)
         summaries[name]={'agents':10,'yes':yes,'no':10-yes,'mean_p_yes':sum(r['p_yes'] for r in selected)/10,
+                         # This sentence is part of forecast dossiers that are already signed; changing it breaks their re-check.
                          'abstentions':0,'rule':'Vote YES si p_yes >= 0.5, sinon NO. Les égalités 0.5 sont explicitement classées YES.'}
     return {'market_slug':snapshot['market']['slug'],'question':snapshot['market']['question'],
             'market_url':snapshot['market'].get('source_url') or 'https://polymarket.com/event/'+snapshot['market']['slug'],'scheduled_end':snapshot['market']['endDate'],
             'snapshot_at':snapshot['snapshot_at'],'data_provider':snapshot.get('data_provider','Polymarket'),
             'market_p_yes':snapshot['market']['yes_price'],'judge':{'choice':judge['call'],'p_yes':judge['p_yes'],'model':judge['model']},
             'cohorts':summaries,'primary_forecast':'judge',
-            'warning':'Prévision expérimentale. Les rôles peuvent partager le même modèle et les mêmes biais. Nombre d’agents et nombre de marchés ne sont pas un nombre de preuves indépendantes.'}
+            'warning':'Experimental forecast. Personas can share a model and its biases. The number of agents or markets is not a number of independent pieces of evidence.'}
 
 
 def graph_svg(graph, title, digest):
@@ -192,10 +193,10 @@ def graph_svg(graph, title, digest):
            '<style>text{font-family:Arial,sans-serif;fill:#c9d7e9;font-size:13px}.heading{font-size:19px;font-weight:bold}.sub{font-size:12px;fill:#8fa6c2}</style>',
            '<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10" fill="#9aaeca"/></marker></defs>',
            f'<text x="25" y="35" class="heading">{html.escape(title[:100])}</text>',
-           '<text x="25" y="62" class="sub">Relate : flèches de la source citée vers son lecteur (SEEDED_BY / INFLUENCED_BY) puis synthèse WEIGHED du juge.</text>']
-    columns=[('SOURCES',75),('TOUR 1',270),('TOUR 2',515),('TOUR 3',760)]
+           '<text x="25" y="62" class="sub">Relate: arrows run from the cited source to its reader (SEEDED_BY / INFLUENCED_BY), then to the judge (WEIGHED).</text>']
+    columns=[('SOURCES',75),('ROUND 1',270),('ROUND 2',515),('ROUND 3',760)]
     if judge:
-        columns.append(('JUGE FINAL',1070))
+        columns.append(('FINAL JUDGE',1070))
     for label,x in columns:
         parts.append(f'<text x="{x}" y="108" text-anchor="middle">{label}</text>')
     count=0
@@ -214,7 +215,7 @@ def graph_svg(graph, title, digest):
         x,y=pos[node['id']];color=colors.get(node.get('archetype'),'#a8b7ca')
         parts.append(f'<g><title>{html.escape(str(node.get("text","")))}</title><circle cx="{x}" cy="{y}" r="16" fill="#152235" stroke="{color}" stroke-width="2"/>')
         if 'p_yes' in node:
-            label=f'{node["persona"]} : {node["p_yes"]*100:.1f} %'
+            label=f'{node["persona"]}: {node["p_yes"]*100:.1f}%'
         else:
             plat=node.get('platform','')
             label=f'{plat}: {node["id"]}' if plat else node['id']
@@ -224,13 +225,13 @@ def graph_svg(graph, title, digest):
         jcolor = '#d1ef86' if judge['call'] == 'YES' else '#e59f8d'
         parts.append(f'<g><title>{html.escape(str(judge.get("rationale","")))}</title><rect x="{jx-22}" y="{jy-22}" width="44" height="44" rx="10" fill="#1a2c23" stroke="{jcolor}" stroke-width="2.5"/>')
         parts.append(f'<text x="{jx}" y="{jy+4}" text-anchor="middle">{html.escape(judge["call"])}</text>')
-        parts.append(f'<text x="{jx}" y="{jy+42}" text-anchor="middle">{judge["p_yes"]*100:.1f} % YES</text>')
+        parts.append(f'<text x="{jx}" y="{jy+42}" text-anchor="middle">{judge["p_yes"]*100:.1f}% YES</text>')
         if market and market.get('yes_price') is not None:
-            parts.append(f'<text x="{jx}" y="{jy+62}" text-anchor="middle" class="sub">Marché : {market["yes_price"]*100:.1f} %</text>')
+            parts.append(f'<text x="{jx}" y="{jy+62}" text-anchor="middle" class="sub">Market: {market["yes_price"]*100:.1f}%</text>')
         parts.append('</g>')
-    if not posts:parts.append('<text x="25" y="180">Aucun commentaire</text><text x="25" y="202">social demandé</text>')
-    parts.append(f'<text x="25" y="{height-55}">{len(nodes)} décisions et {count} liens enregistrés affichés. Les décisions témoins restent dans run.rl.</text>')
-    parts.append(f'<text x="25" y="{height-25}">SHA-256 prévision : {digest}</text></svg>')
+    if not posts:parts.append('<text x="25" y="180">No social</text><text x="25" y="202">sources requested</text>')
+    parts.append(f'<text x="25" y="{height-55}">{len(nodes)} decisions and {count} recorded links shown. Control decisions are in run.rl.</text>')
+    parts.append(f'<text x="25" y="{height-25}">Forecast SHA-256: {digest}</text></svg>')
     return ''.join(parts)
 
 
@@ -240,9 +241,9 @@ def dossier(directory):
     graph=Graph(directory/'run.rl',read_only=True)
     try:
         export=graph.export();proof=verify(directory,graph_predictions=export)
-        if not proof['valid']:raise ValueError('La prévision doit être intacte avant son export')
+        if not proof['valid']:raise ValueError('The forecast must be intact before export')
         if fingerprint({k:v for k,v in snapshot.items() if k!='snapshot_sha256'})!=export['market']['snapshot_sha256']:
-            raise ValueError('Capture différente de la prévision signée')
+            raise ValueError('Snapshot differs from the signed forecast')
         view=graph.network()
     finally:graph.close()
     path=directory/'forecast'
@@ -257,7 +258,7 @@ def dossier(directory):
     if path.exists():
         previous=json.loads((path/'predictions.json').read_text(encoding='utf-8'))
         if not verify(path)['valid'] or any(previous[k]!=summary[k] for k in ['forecast_sha256','provenance','question','market_slug','market_url','scheduled_end','snapshot_at','data_provider','market_p_yes','judge','cohorts','primary_forecast']):
-            raise ValueError('Dossier différent des valeurs de la prévision originale signée')
+            raise ValueError('Dossier differs from the original signed forecast')
         summary=previous
     else:
         temporary=Path(tempfile.mkdtemp(prefix='.forecast-',dir=directory))
@@ -269,21 +270,21 @@ def dossier(directory):
     posts = snapshot.get('posts', [])
     platforms = sorted({str(p.get('platform', 'Unknown')) for p in posts})
     judge_rationale = (view.get('judge') or {}).get('rationale', '')
-    lines=['# '+summary['question'],'','Provenance : '+summary['provenance'],'',f"Prévision principale : **{summary['judge']['choice']}**, probabilité YES **{summary['judge']['p_yes']*100:.2f} %** (marché figé : **{summary['market_p_yes']*100:.2f} %**).",'',
-           '- Marché : '+summary['market_url'],'- Capture UTC : '+summary['snapshot_at'],'- Fin prévue : '+summary['scheduled_end'],
-           f'- Sources sociales capturées : {len(posts)}' + (f" ({', '.join(platforms)})" if platforms else ''),
-           '- Modèle juge : '+summary['judge']['model'],
-           '- Prévision complète SHA-256 : '+summary['forecast_sha256'],
-           '- Horodatage indépendant vérifié : '+str(summary['independent_timestamp_verified']),'',
-           '| Cohorte | YES | NO | Moyenne YES |','|---|---:|---:|---:|']
-    for name,c in summary['cohorts'].items():lines.append(f"| {name} | {c['yes']} | {c['no']} | {c['mean_p_yes']*100:.2f} % |")
+    lines=['# '+summary['question'],'','Provenance: '+summary['provenance'],'',f"Primary forecast: **{summary['judge']['choice']}**, YES probability **{summary['judge']['p_yes']*100:.2f}%** (frozen market price: **{summary['market_p_yes']*100:.2f}%**).",'',
+           '- Market: '+summary['market_url'],'- Captured (UTC): '+summary['snapshot_at'],'- Scheduled end: '+summary['scheduled_end'],
+           f'- Captured sources: {len(posts)}' + (f" ({', '.join(platforms)})" if platforms else ''),
+           '- Judge model: '+summary['judge']['model'],
+           '- Forecast SHA-256: '+summary['forecast_sha256'],
+           '- Independent timestamp verified: '+str(summary['independent_timestamp_verified']),'',
+           '| Cohort | YES | NO | Mean YES |','|---|---:|---:|---:|']
+    for name,c in summary['cohorts'].items():lines.append(f"| {name} | {c['yes']} | {c['no']} | {c['mean_p_yes']*100:.2f}% |")
     if judge_rationale:
-        lines += ['', '## Raisonnement du juge', '', judge_rationale]
+        lines += ['', '## Judge reasoning', '', judge_rationale]
     if posts:
-        lines += ['', '## Extraits sociaux capturés (données figées)', '']
+        lines += ['', '## Captured sources (frozen data)', '']
         for p in posts[:8]:
             lines.append(f"- `{p['id']}` ({p.get('platform', '')}): {str(p.get('text',''))[:220]} — {p.get('url','')}")
-    lines+=['','![Graphe de citations](graph.svg)','',summary['warning'],'','Les dates de clôture prévues ne prouvent pas le moment où le résultat est devenu connu.']
+    lines+=['','![Citation graph](graph.svg)','',summary['warning'],'','Scheduled end dates do not prove when the result became known.']
     (directory/'README.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
     return summary
 
@@ -305,7 +306,7 @@ def append_audit(batch_root, run_directory):
         fields=['forecast_sha256','slug','snapshot_at','sealed_at','scheduled_end','p_yes_ppm','choice','yes','no']
         existing=graph.query('MATCH (f:Forecast {id:$id}) RETURN '+','.join('f.'+k+' AS '+k for k in fields),record)
         if existing:
-            if any(existing[0].get(k)!=record[k] for k in fields):raise ValueError('Le registre refuse une autre prévision pour ce marché')
+            if any(existing[0].get(k)!=record[k] for k in fields):raise ValueError('The audit graph refuses a second forecast for this market')
             graph.query('MATCH (f:Forecast {id:$id}) SET f.question=$question, f.market_p_yes_ppm=$market_p_yes_ppm, f.control_mean_ppm=$control_mean_ppm, f.final_mean_ppm=$final_mean_ppm',record,write=True)
         else:
             graph.query('CREATE (:Forecast {id:$id,slug:$slug,question:$question,forecast_sha256:$forecast_sha256,snapshot_at:$snapshot_at,sealed_at:$sealed_at,scheduled_end:$scheduled_end,market_p_yes_ppm:$market_p_yes_ppm,p_yes_ppm:$p_yes_ppm,choice:$choice,yes:$yes,no:$no,control_mean_ppm:$control_mean_ppm,final_mean_ppm:$final_mean_ppm})',record,write=True)
@@ -318,16 +319,16 @@ def append_audit(batch_root, run_directory):
 def write_batch_readme(directory, state):
     directory = Path(directory)
     lines = [
-        f"# Lot de prévisions SWARM : {state['id']}",
+        f"# SWARM forecast batch: {state['id']}",
         '',
-        f"- Fournisseur : **{state.get('provider', 'antinuous')}**",
-        f"- Modèles figés : persona `{state['models']['persona']}`, juge `{state['models']['judge']}`"
-        + (f" (roster SWARM multi-modèles : `{len(state['model_roster'])}` rôles)" if state.get('model_roster') else ''),
-        f"- Fenêtre cible : `{state.get('window_start', state['target_date_paris'])}` -> `{state.get('window_end', state['target_date_paris'])}`",
-        f"- Sources capturées : X/Twitter=`{state.get('include_x', False)}` · News/Newsletters RSS=`{state.get('include_news', False)}` · Web/Newsletters SandBase=`{state.get('include_web', False)}` · Commentaires=`{state.get('include_comments', False)}`",
-        f"- Empreinte protocole SHA-256 : `{state['protocol_sha256']}`",
+        f"- Provider: **{state.get('provider', 'antinuous')}**",
+        f"- Frozen models: persona `{state['models']['persona']}`, judge `{state['models']['judge']}`"
+        + (f" (multi-model SWARM roster: `{len(state['model_roster'])}` roles)" if state.get('model_roster') else ''),
+        f"- Target window: `{state.get('window_start', state['target_date_paris'])}` -> `{state.get('window_end', state['target_date_paris'])}`",
+        f"- Captured sources: X/Twitter=`{state.get('include_x', False)}` · News/Newsletters RSS=`{state.get('include_news', False)}` · Web/Newsletters SandBase=`{state.get('include_web', False)}` · Comments=`{state.get('include_comments', False)}`",
+        f"- Protocol SHA-256: `{state['protocol_sha256']}`",
         '',
-        '| # | Marché | Fin UTC | Prix marché | Juge | Prob. YES | Témoin | Tour 3 | État |',
+        '| # | Market | End (UTC) | Market price | Judge | YES prob. | Control | Round 3 | State |',
         '|---:|---|---|---:|---|---:|---:|---:|---|',
     ]
     for idx, item in enumerate(state.get('markets', []), 1):
@@ -346,13 +347,13 @@ def write_batch_readme(directory, state):
         lines.append(f"| {idx} | [{item['question']}]({item['slug']}/README.md) | {item['endDate']} | {market_p} | {judge_call} | {judge_p} | {ctrl_p} | {final_p} | {item['state']} |")
     lines += [
         '',
-        '## Processus SWARM documenté',
+        '## SWARM process',
         '',
-        '1. Sélection déterministe des marchés binaires ouverts dans la fenêtre cible, diversifiée par famille d’événements et priorisant l’incertitude puis la liquidité.',
-        '2. Protocole signé (`protocol/predictions.json`, `protocol/proof.json`) avant toute inférence.',
-        '3. Capture multi-sources figée (`snapshot.json`) : règles Polymarket + carnet CLOB + tendances X/Twitter + journaux/newsletters RSS/Web.',
-        '4. Simulation cognitive SWARM anti-consensus-plat : Contrôle isolé (`r0`, températures et grilles d’analyse distinctes) → Phase 1 Brainstorm (`r1`) → Phase 2 Débat contradictoire & audit d’écho (`r2`) → Phase 3 Re-brainstorm (`r3`) → Arbitre Juge SWARM.',
-        '5. Stockage natif dans Relate (`run.rl` par marché et `audit.rl` pour le lot), signature Ed25519 et export SVG (`graph.svg`).',
+        '1. Deterministic selection of open binary markets in the target window, diversified by event family, ranked by uncertainty then liquidity.',
+        '2. Protocol signed (`protocol/predictions.json`, `protocol/proof.json`) before any model call.',
+        '3. Frozen multi-source snapshot (`snapshot.json`): Polymarket rules, CLOB order book, X/Twitter trends, news and newsletter RSS/web.',
+        '4. SWARM rounds: isolated control (`r0`, distinct temperatures and lenses) → brainstorm (`r1`) → adversarial debate and echo audit (`r2`) → revision (`r3`) → judge.',
+        '5. Stored in Relate (`run.rl` per market, `audit.rl` for the batch), signed with Ed25519, exported as SVG (`graph.svg`).',
     ]
     (directory / 'README.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
@@ -361,7 +362,7 @@ def prepare(root, client, day=None, *, window=None, limit=20, provider='antinuou
             model_roster=None, include_x=False, include_news=True, include_web=False, include_comments=False, include_market_dynamics=True, at=None):
     root=Path(root)
     if provider not in {'antinuous', 'sandbase'}:
-        raise ValueError('Fournisseur de lot inconnu')
+        raise ValueError('Unknown batch provider')
     if model is None:
         model = DEFAULT_SANDBASE_MODEL if provider == 'sandbase' else MODEL
     if judge_model is None:
@@ -372,16 +373,16 @@ def prepare(root, client, day=None, *, window=None, limit=20, provider='antinuou
         validate_batch_id(batch_id)
         now_paris = (at or datetime.now(PARIS)).astimezone(PARIS)
         if end <= now_paris or start.date() < now_paris.date():
-            raise ValueError('Choisir une fenêtre future à partir d’aujourd’hui pour éviter une sélection rétrospective')
+            raise ValueError('Choose a window from today onward to avoid retrospective selection')
         target_date_paris = start.astimezone(PARIS).date().isoformat()
     else:
         start, end = date_window(day)
         batch_id = day
         if start.date() <= datetime.now(PARIS).date():
-            raise ValueError('Choisir une date future pour éviter une sélection rétrospective')
+            raise ValueError('Choose a future date to avoid retrospective selection')
         target_date_paris = day
     parent=root/'PREDICTIONS'/batch_id
-    if parent.exists():raise ValueError('Un lot existe pour cette fenêtre; reprendre le lot existant sans le remplacer')
+    if parent.exists():raise ValueError('A batch already exists for this window; resume it instead of replacing it')
     raw=[];requests=[]
     listing_complete=False
     for offset in range(0,1000,100):
@@ -395,10 +396,10 @@ def prepare(root, client, day=None, *, window=None, limit=20, provider='antinuou
         if len({event_family(m) for m in selected})>=limit:break
     selected,selection=select_markets(raw,day if window is None else None,window=window,limit=limit,at=at)
     if not listing_complete and len(selected)<limit:
-        raise ValueError('Liste incomplète au plafond de dix pages; impossible de prétendre avoir trouvé tous les marchés')
+        raise ValueError('Listing incomplete at the ten-page limit; not all markets can be claimed as found')
     selection.update(listing_complete=listing_complete,listing_pages=len(requests),
                      capture_scope=f'Liquidity-descending prefix, at most ten pages; stop after {limit} eligible event families or end of listing. Counts describe captured candidates only.')
-    if not selected:raise ValueError('Aucun marché binaire ouvert pris en charge ne finit dans cette fenêtre')
+    if not selected:raise ValueError('No supported open binary market ends in this window')
     parent.parent.mkdir(parents=True,exist_ok=True)
     temporary=Path(tempfile.mkdtemp(prefix='.batch-',dir=parent.parent))
     write_json(temporary/'selection.json',{'schema_version':1,'selected_at':now(),'day_paris':target_date_paris,
@@ -419,7 +420,7 @@ def prepare(root, client, day=None, *, window=None, limit=20, provider='antinuou
            'models':{'persona':model,'judge':judge_model},
            'model_roster':normalized_roster,
            'markets':[{**m,'state':'pending'} for m in json.loads((temporary/'selection.json').read_text(encoding='utf-8'))['markets']],
-           'message':'Sélection fixée; lancement prêt après vérification des modèles et autorisation',
+           'message':'Selection frozen; ready to run once models and allowance are confirmed',
            'nominal_model_calls':len(selected)*41,'maximum_model_request_slots':len(selected)*51,
            'selection':selection,'protocol_sha256':fingerprint(json.loads((temporary/'protocol/predictions.json').read_bytes()))}
     write_json(temporary/'batch.json',state)
@@ -434,22 +435,22 @@ def validate_batch(directory, state):
     validate_batch_id(directory.name)
     protocol=json.loads((directory/'protocol/predictions.json').read_text(encoding='utf-8'))
     if not verify(directory/'protocol')['valid'] or fingerprint(protocol)!=state['protocol_sha256']:
-        raise ValueError('Protocole endommagé ou empreinte différente')
+        raise ValueError('Protocol damaged or fingerprint mismatch')
     planned=[{'slug':m['slug'],'event_id':m['event_id'],'cutoff_at':m['endDate']} for m in state['markets']]
     if planned!=protocol['markets'] or state['models']!={'persona':protocol['persona_model'],'judge':protocol['judge_model']} or state.get('model_roster')!=protocol.get('model_roster'):
-        raise ValueError('La sélection ou les modèles diffèrent du protocole signé')
+        raise ValueError('Selection or models differ from the signed protocol')
     if state['id']!=directory.name:
-        raise ValueError('Le lot ne correspond pas à son dossier daté')
+        raise ValueError('The batch does not match its dated folder')
     start,end,inclusive_end=batch_window_from_state(directory.name,state)
     if not inclusive_end and state.get('target_date_paris')!=directory.name:
-        raise ValueError('Le lot ne correspond pas à son dossier daté')
+        raise ValueError('The batch does not match its dated folder')
     for m in state['markets']:
         t=instant(m['endDate'])
         if inclusive_end:
             if not start.timestamp() < t <= end.timestamp():
-                raise ValueError('Un marché est hors de la fenêtre cible')
+                raise ValueError('A market is outside the target window')
         elif not start.timestamp() <= t < end.timestamp():
-            raise ValueError('Un marché est hors de la journée cible')
+            raise ValueError('A market is outside the target day')
     return protocol
 
 
@@ -458,7 +459,7 @@ def inspect_batches(root):
     for path in sorted((Path(root)/'PREDICTIONS').glob('*/batch.json'),reverse=True):
         try:
             value=json.loads(path.read_text(encoding='utf-8'));values.append(value)
-        except (ValueError,OSError):values.append({'id':path.parent.name,'state':'unreadable','message':'Lot illisible; aucun résultat inventé'})
+        except (ValueError,OSError):values.append({'id':path.parent.name,'state':'unreadable','message':'Unreadable batch; no result was made up'})
     return values
 
 
@@ -486,11 +487,11 @@ class BatchRunner:
 
     def start(self, day, *, publish_hashes=False, included_allowance_confirmed=False, local_only=False):
         if publish_hashes is not True and local_only is not True:
-            raise ValueError('Autoriser explicitement la publication des empreintes ou activer le scellement local uniquement')
+            raise ValueError('Explicitly allow hash publication, or choose local-only sealing')
         if included_allowance_confirmed is not True:
-            raise ValueError('Confirmer le quota fournisseur avant les appels')
+            raise ValueError('Confirm the provider allowance before any call')
         if not self.app.sandbase:
-            raise ValueError('Connecter SandBase pour la capture de données')
+            raise ValueError('Connect SandBase to capture data')
         validate_batch_id(day)
         directory=self.app.root/'PREDICTIONS'/day
         state=json.loads((directory/'batch.json').read_text(encoding='utf-8'))
@@ -498,15 +499,15 @@ class BatchRunner:
         provider_kind = state.get('provider', 'antinuous')
         if provider_kind == 'antinuous':
             if not self.app.connected() or not self.app.mapping or self.app.mapping.get('kind')!='native':
-                raise ValueError('Connecter et configurer Antinuous dans Connexions')
+                raise ValueError('Connect and configure Antinuous in Connections')
             if state['models']!={'persona':self.app.model,'judge':self.app.judge_model}:
-                raise ValueError('Les modèles configurés diffèrent du protocole figé')
+                raise ValueError('Configured models differ from the frozen protocol')
         elif provider_kind == 'sandbase':
             SandBaseLLMClient(root=self.app.root)
         else:
-            raise ValueError('Fournisseur inconnu dans le protocole')
-        if self.thread and self.thread.is_alive():raise ValueError('Un lot est déjà en cours')
-        if any(j['state'] in {'running','cancelling'} for j in self.app.jobs.values()):raise ValueError('Attendre la fin de l’autre expérience')
+            raise ValueError('Unknown provider in the protocol')
+        if self.thread and self.thread.is_alive():raise ValueError('A batch is already running')
+        if any(j['state'] in {'running','cancelling'} for j in self.app.jobs.values()):raise ValueError('Wait for the other experiment to finish')
         self.cancel.clear()
         journal_lock=threading.RLock()
         audit_lock=threading.RLock()
@@ -520,15 +521,15 @@ class BatchRunner:
                 with journal_lock:
                     state['state']='running'
                 if publish_hashes:
-                    progress('Horodatage public du protocole')
+                    progress('Publishing the protocol timestamp')
                     if not verify(directory/'protocol')['public_timestamp_verified']:publish(directory/'protocol')
                     protocol_proof=verify(directory/'protocol')
-                    if not protocol_proof['valid'] or not protocol_proof['public_timestamp_verified']:raise ValueError('Protocole non vérifié')
+                    if not protocol_proof['valid'] or not protocol_proof['public_timestamp_verified']:raise ValueError('Protocol not verified')
                     min_snapshot_time = protocol_proof['timestamp']['integrated_time']
                 else:
-                    progress('Vérification locale du protocole signé')
+                    progress('Verifying the signed protocol locally')
                     protocol_proof=verify(directory/'protocol')
-                    if not protocol_proof['valid']:raise ValueError('Protocole local non valide')
+                    if not protocol_proof['valid']:raise ValueError('Local protocol is not valid')
                     min_snapshot_time = instant(json.loads((directory/'protocol/predictions.json').read_bytes())['created_at'])
 
                 def ensure_snapshot(item):
@@ -544,7 +545,7 @@ class BatchRunner:
                     if snapshot_path.exists():
                         return
                     try:
-                        progress('Capture figée : '+item['slug'])
+                        progress('Snapshot frozen: '+item['slug'])
                         snapshot=self.app.sandbase.snapshot(
                             item['slug'],
                             include_x=bool(state.get('include_x')),
@@ -560,7 +561,7 @@ class BatchRunner:
                         with journal_lock:
                             item.update(state='failed', error=str(snap_error))
                             write_batch_readme(directory, state)
-                        progress('Échec capture ' + item['slug'] + ': ' + str(snap_error))
+                        progress('Snapshot failed: ' + item['slug'] + ': ' + str(snap_error))
 
                 if provider_kind == 'sandbase':
                     for item in state['markets']:
@@ -577,35 +578,35 @@ class BatchRunner:
                             owned=Graph(folder/'run.rl',read_only=True)
                             try:checked=verify(folder,graph_predictions=owned.export())
                             finally:owned.close()
-                            if not checked['valid']:raise ValueError('Prévision existante endommagée')
+                            if not checked['valid']:raise ValueError('Existing forecast is damaged')
                             if publish_hashes:
                                 if not checked['public_timestamp_verified']:
                                     if instant(item['endDate'])<=datetime.now(timezone.utc).timestamp():
                                         with journal_lock:
                                             item['state']='missed-timestamp'
-                                        progress('Empreinte non enregistrée à temps : '+item['slug']);return
+                                        progress('Hash not logged in time: '+item['slug']);return
                                     publish(folder);checked=verify(folder)
-                                if checked['timestamp']['integrated_time']>=instant(item['endDate']):raise ValueError('Prévision existante horodatée trop tard')
+                                if checked['timestamp']['integrated_time']>=instant(item['endDate']):raise ValueError('Existing forecast was timestamped too late')
                             with audit_lock:
                                 dossier(folder);append_audit(directory,folder)
                             with journal_lock:
                                 item.update(state='complete',forecast_sha256=checked['sha256'],
                                             timestamp_url=(checked.get('timestamp') or {}).get('url',''))
                                 write_batch_readme(directory,state)
-                            progress('Prévision existante vérifiée : '+item['slug']);return
+                            progress('Existing forecast verified: '+item['slug']);return
                         if instant(item['endDate']) <= datetime.now(timezone.utc).timestamp()+600:
                             with journal_lock:
                                 item['state']='missed-cutoff'
-                            progress('Marché trop proche de sa fin : '+item['slug']);return
+                            progress('Market too close to its end: '+item['slug']);return
                         with journal_lock:
                             item['state']='running'
                             run_id=item.setdefault('run_id','run-'+secrets.token_hex(6))
-                        progress('Collecte et prévision : '+item['slug'])
+                        progress('Collecting and forecasting: '+item['slug'])
                         pending=self.app.root/'data/pending'/run_id;pending.mkdir(parents=True,exist_ok=True)
                         snapshot_path=pending/'snapshot.json'
                         if snapshot_path.exists():
                             snapshot=json.loads(snapshot_path.read_text(encoding='utf-8'))
-                            if fingerprint({k:v for k,v in snapshot.items() if k!='snapshot_sha256'})!=snapshot['snapshot_sha256']:raise ValueError('Capture modifiée')
+                            if fingerprint({k:v for k,v in snapshot.items() if k!='snapshot_sha256'})!=snapshot['snapshot_sha256']:raise ValueError('Snapshot was modified')
                         else:
                             snapshot=self.app.sandbase.snapshot(
                                 item['slug'],
@@ -618,12 +619,12 @@ class BatchRunner:
                             write_json(snapshot_path,snapshot)
                         if (snapshot.get('data_provider')!='SandBase' or snapshot['market']['slug']!=item['slug']
                                 or instant(snapshot['market']['endDate'])!=instant(item['endDate'])):
-                            raise ValueError('La capture SandBase diffère du marché ou de la date figés')
+                            raise ValueError('The SandBase snapshot differs from the frozen market or date')
                         raw_market=snapshot.get('raw_market',{})
                         if raw_market.get('closed') is not False or raw_market.get('acceptingOrders') is not True:
-                            raise ValueError('Le marché de la capture n’est plus ouvert')
-                        if not min_snapshot_time <= instant(snapshot['snapshot_at']):raise ValueError('Capture antérieure à l’enregistrement du protocole')
-                        if time_context(snapshot)['days_to_scheduled_end']<=0:raise ValueError('Marché déjà terminé')
+                            raise ValueError('The market in the snapshot is no longer open')
+                        if not min_snapshot_time <= instant(snapshot['snapshot_at']):raise ValueError('Snapshot predates the protocol')
+                        if time_context(snapshot)['days_to_scheduled_end']<=0:raise ValueError('Market already ended')
                         cache_dir = self.app.root/'data/provider-calls'/run_id
                         roster = state.get('model_roster')
                         if provider_kind == 'sandbase':
@@ -635,14 +636,14 @@ class BatchRunner:
                             provenance = 'antinuous-live-uncalibrated'
                             raw_meta = {'provider': 'Antinuous', 'calls': provider.raw}
                         rows,judge=orchestrate(snapshot,provider,model=state['models']['persona'],judge_model=state['models']['judge'],model_roster=roster,on_progress=lambda msg: None)
-                        if self.cancel.is_set():raise ValueError('Annulation avant scellement')
-                        if instant(item['endDate'])<=datetime.now(timezone.utc).timestamp():raise ValueError('Le marché a terminé pendant le calcul; aucune prévision prospective publiée')
-                        if not all(r.get('runtime_model_verified') and r['model']==effective_model_for({'id':r['persona'],'archetype':r['archetype']},state['models']['persona'],roster) for r in rows) or not judge.get('runtime_model_verified') or judge['model']!=state['models']['judge']:raise ValueError('Modèle réel différent du protocole; arrêt sans changement silencieux')
+                        if self.cancel.is_set():raise ValueError('Cancelled before sealing')
+                        if instant(item['endDate'])<=datetime.now(timezone.utc).timestamp():raise ValueError('The market ended during the run; no prospective forecast was published')
+                        if not all(r.get('runtime_model_verified') and r['model']==effective_model_for({'id':r['persona'],'archetype':r['archetype']},state['models']['persona'],roster) for r in rows) or not judge.get('runtime_model_verified') or judge['model']!=state['models']['judge']:raise ValueError('Runtime model differs from the protocol; stopped instead of switching silently')
                         persist_run(folder,snapshot,rows,judge,run_id=run_id,provenance=provenance,raw=raw_meta)
                         if publish_hashes:
                             publish(folder)
                             checked=verify(folder)
-                            if not checked['public_timestamp_verified'] or checked['timestamp']['integrated_time']>=instant(item['endDate']):raise ValueError('Horodatage trop tardif; prévision exclue')
+                            if not checked['public_timestamp_verified'] or checked['timestamp']['integrated_time']>=instant(item['endDate']):raise ValueError('Timestamp too late; forecast excluded')
                         else:
                             checked=verify(folder)
                         with audit_lock:
@@ -653,14 +654,14 @@ class BatchRunner:
                                         timestamp_status='rekor-verified' if checked.get('public_timestamp_verified') else 'local-ed25519-only')
                             item.pop('error', None)
                             write_batch_readme(directory,state)
-                        progress('Prévision scellée : '+item['slug'])
+                        progress('Forecast sealed: '+item['slug'])
                     except Exception as item_error:
                         if self.cancel.is_set():
                             raise
                         with journal_lock:
                             item.update(state='failed', error=str(item_error))
                             write_batch_readme(directory, state)
-                        progress('Échec marché ' + item['slug'] + ': ' + str(item_error))
+                        progress('Market failed: ' + item['slug'] + ': ' + str(item_error))
 
                 market_workers = 2 if provider_kind == 'sandbase' else 1
                 with ThreadPoolExecutor(max_workers=market_workers) as pool:
@@ -670,18 +671,18 @@ class BatchRunner:
                 if self.cancel.is_set():
                     with journal_lock:
                         state['state']='cancelled'
-                    progress('Lot suspendu; prévisions déjà scellées conservées');return
+                    progress('Batch paused; sealed forecasts are kept');return
                 with journal_lock:
                     state['state']='complete' if all(m['state']=='complete' for m in state['markets']) else 'incomplete'
                     write_batch_readme(directory,state)
-                progress('Collecte terminée; résultats attendus après résolution officielle')
+                progress('Forecasts complete; results follow official resolution')
             except Exception as error:
                 with journal_lock:
                     state['state']='cancelled' if self.cancel.is_set() else 'authentication_required' if '401' in str(error) else 'failed'
                 progress(str(error))
         with self.app.job_lock:
             if self.thread and self.thread.is_alive() or any(j['state'] in {'running','cancelling'} for j in self.app.jobs.values()):
-                raise ValueError('Une expérience est déjà en cours')
+                raise ValueError('An experiment is already running')
             self.thread=threading.Thread(target=work,daemon=True);self.thread.start()
         return state
 
@@ -689,9 +690,9 @@ class BatchRunner:
 def check_results(root, day, *, client=None, source='auto', require_public_timestamp=True):
     from .scoring import resolve
     if source not in {'auto', 'gamma', 'sandbase'}:
-        raise ValueError('Source de résolution invalide (auto, gamma ou sandbase)')
+        raise ValueError('Invalid resolution source (auto, gamma or sandbase)')
     if source == 'sandbase' and client is None:
-        raise ValueError('Connecter SandBase avant la vérification')
+        raise ValueError('Connect SandBase before checking results')
     root=Path(root);validate_batch_id(day);parent=root/'PREDICTIONS'/day
     state=json.loads((parent/'batch.json').read_text(encoding='utf-8'))
     validate_batch(parent,state)
@@ -704,15 +705,15 @@ def check_results(root, day, *, client=None, source='auto', require_public_times
             graph=Graph(folder/'run.rl',read_only=True)
             try:
                 exported=graph.export()
-                if exported['provenance'] not in ALLOWED_LIVE_PROVENANCES:raise ValueError('Seules les prévisions réelles sont évaluées')
+                if exported['provenance'] not in ALLOWED_LIVE_PROVENANCES:raise ValueError('Only real forecasts are scored')
                 proof=verify(folder,graph_predictions=exported)
             finally:graph.close()
             if not proof['valid']:
-                raise ValueError('Intégrité de la prévision invalide')
+                raise ValueError('Forecast integrity check failed')
             if require_public_timestamp and (not proof['public_timestamp_verified'] or proof['timestamp']['integrated_time']>=instant(item['endDate'])):
-                raise ValueError('Intégrité ou date indépendante invalide')
+                raise ValueError('Integrity or independent timestamp check failed')
             forecast=dossier(folder)
-            if not verify(folder/'forecast')['valid'] or forecast['forecast_sha256']!=proof['sha256'] or forecast['market_slug']!=item['slug']:raise ValueError('Dossier incohérent avec la prévision scellée')
+            if not verify(folder/'forecast')['valid'] or forecast['forecast_sha256']!=proof['sha256'] or forecast['market_slug']!=item['slug']:raise ValueError('Dossier does not match the sealed forecast')
             if (folder/'outcome.json').exists() or source == 'gamma':
                 use_client = None
             elif source == 'sandbase':
@@ -744,10 +745,10 @@ def check_results(root, day, *, client=None, source='auto', require_public_times
             'mean_market_brier':sum(r['market_brier'] for r in resolved)/len(resolved) if resolved else None,
             'mean_control_brier':sum(r['control_brier'] for r in resolved)/len(resolved) if resolved else None,
             'mean_swarm_brier':sum(r['swarm_brier'] for r in resolved)/len(resolved) if resolved else None,'rows':rows,
-            'limitations':['Évaluation descriptive. Les marchés d’un même événement ne sont pas indépendants.',
-                           'Une date de clôture et un horodatage ne prouvent pas le moment réel où le résultat est devenu connu.',
-                           'Le score prospectif strict exige aussi une revue de la source primaire et du moment du résultat.',
-                           'Aucune rentabilité ni supériorité générale ne découle de ce petit lot.']}
+            'limitations':['Descriptive evaluation. Markets on the same event are not independent.',
+                           'A closing date and a timestamp do not prove when the result actually became known.',
+                           'Strict prospective scoring also needs a review of the primary source and of when the result was known.',
+                           'This small batch shows neither profitability nor general superiority.']}
     history=parent/'checks'/re.sub('[^0-9]','',report['checked_at'])
     write_json(history/'report.json',report);write_json(parent/'results.json',report)
     return report

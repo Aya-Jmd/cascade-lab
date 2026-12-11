@@ -28,6 +28,7 @@ class Application:
         self.graph_lock = threading.RLock()
         self.identity = AgentIdentity()
         self.jobs = {}
+        self.published_runs = None
         self.tools = []
         self.mapping = None
         self.model = ""
@@ -75,10 +76,41 @@ class Application:
             if any(part.startswith('.') for part in path.relative_to(self.root/'PREDICTIONS').parts):
                 continue
             result.append(json.loads(path.read_text(encoding='utf-8')))
-        return result
+        # A fresh clone has no local originals, so list the public copies of the real predictions.
+        titles = {r.get('title') for r in result}
+        return [r['summary'] for r in self.published().values() if r['summary']['title'] not in titles] + result
+
+    def published(self):
+        """Real predictions committed under evidence/, read once and never modified."""
+        with self.graph_lock:
+            if self.published_runs is None:
+                self.published_runs = {}
+                index = self.root/'docs/graphs/index.json'
+                for item in json.loads(index.read_text(encoding='utf-8')) if index.exists() else []:
+                    store = self.root/item['store']
+                    if not store.exists():
+                        continue
+                    graph = Graph(store, read_only=True)
+                    try:
+                        self.published_runs[item['id']] = {'directory': store.parent, 'summary': {
+                            'id': item['id'], 'title': item['title'], 'provenance': item['provenance'],
+                            'published': True, 'scorecard': graph.scorecard()}}
+                    finally:
+                        graph.close()
+            return self.published_runs
+
+    def run_snapshot(self, run_id):
+        path = self.directory(run_id)/'snapshot.json'
+        if path.exists():
+            return json.loads(path.read_text(encoding='utf-8'))
+        # Public copies omit the raw capture; the graph holds the frozen market fields.
+        market = self.with_graph(run_id, lambda g: g.network())['market']
+        return {'provenance': self.published()[run_id]['summary']['provenance'], 'snapshot_at': market['snapshot_at'],
+                'market': {'slug': market['slug'], 'question': market['question'], 'yes_price': market['yes_price'],
+                           'endDate': market['end_date'], 'closed': market['closed']}}
 
     def directory(self, run_id):
-        if not re.fullmatch(r"[a-zA-Z0-9_-]{1,100}", run_id):
+        if not re.fullmatch(r"[a-zA-Z0-9_-]{1,200}", run_id):
             raise ValueError("Invalid run id")
         for parent in [self.root / "artifacts", self.root / "data/runs"]:
             candidate = parent / run_id
@@ -89,6 +121,8 @@ class Application:
                 continue
             if json.loads(path.read_text(encoding='utf-8')).get('id')==run_id:
                 return path.parent
+        if run_id in self.published():
+            return self.published()[run_id]['directory']
         raise FileNotFoundError("Run not found")
 
     def with_graph(self, run_id, fn):
@@ -162,7 +196,7 @@ class Application:
         if self.replay:
             raise ValueError("Offline replay mode disables network operations")
         if self.batch_runner.thread and self.batch_runner.thread.is_alive():
-            raise ValueError('Un lot de prévisions est déjà en cours')
+            raise ValueError('A forecast batch is already running')
         provider_kind = data.get("provider") or self.active_provider
         if provider_kind not in {"antinuous", "sandbase"}:
             raise ValueError("Unsupported provider")
@@ -182,7 +216,7 @@ class Application:
             raise ValueError("Acknowledge that the model assignments have not been calibrated")
         with self.job_lock:
             if self.batch_runner.thread and self.batch_runner.thread.is_alive():
-                raise ValueError('Un lot de prévisions est déjà en cours')
+                raise ValueError('A forecast batch is already running')
             if any(j['state'] in {'running','cancelling'} for j in self.jobs.values()):
                 raise ValueError('A live experiment is already running; wait before starting another')
             if data.get('resume_id'):
@@ -327,7 +361,7 @@ def serve(root, *, host="127.0.0.1", port=5173, replay=False):
                 parts = path.strip("/").split("/")
                 if len(parts) == 3 and parts[:2] == ["api", "runs"]:
                     run_id = parts[2]
-                    snapshot = json.loads((app.directory(run_id) / "snapshot.json").read_text(encoding="utf-8"))
+                    snapshot = app.run_snapshot(run_id)
                     return self.send(200, app.with_graph(run_id, lambda g: {"snapshot": snapshot, "scorecard": g.scorecard(), "evidence_audit": g.evidence_audit(), "graph": g.network(), "rankings": g.rankings(), "proof": verify(app.directory(run_id), graph_predictions=g.export())}))
                 if len(parts) == 4 and parts[:2] == ["api", "download"]:
                     run_id, name = parts[2:]
@@ -412,7 +446,7 @@ def serve(root, *, host="127.0.0.1", port=5173, replay=False):
                     from .sandbase_provider import DEFAULT_SANDBASE_MODEL
                     from .storage import write_json
                     if data.get('free_allowance_confirmed') is not True and not (app.sandbase and data.get('api_key') is None and 'free_calls' not in data):
-                        raise ValueError('Confirmer le quota gratuit dans SandBase Console')
+                        raise ValueError('Confirm the free quota in SandBase Console')
                     free_calls = int(data.get('free_calls', app.sandbase.free_calls if app.sandbase else 0))
                     app.sandbase = SandBase(app.root, data.get('api_key') or (app.sandbase.key if app.sandbase else None), free_calls=free_calls)
                     if data.get('persona_model'):
@@ -432,16 +466,16 @@ def serve(root, *, host="127.0.0.1", port=5173, replay=False):
                     return self.send(200, {**app.sandbase.status(), 'provider': app.active_provider, 'models': {'persona': app.sandbase_model, 'judge': app.sandbase_judge_model}})
                 if path == '/api/prediction-batches/prepare':
                     from .prediction_batch import prepare, rolling_window
-                    if not app.sandbase:raise ValueError('Connecter SandBase avant la sélection')
+                    if not app.sandbase:raise ValueError('Connect SandBase before selecting markets')
                     provider_kind = data.get('provider') or ('sandbase' if app.active_provider == 'sandbase' or not (app.mapping and app.connected()) else 'antinuous')
                     if provider_kind == 'antinuous':
-                        if not app.model or not app.judge_model or app.judge_model=='auto':raise ValueError('Configurer deux modèles exacts dans Connexions, sans alias auto')
+                        if not app.model or not app.judge_model or app.judge_model=='auto':raise ValueError('Configure two exact models in Connections, not the auto alias')
                         p_model, j_model = app.model, app.judge_model
                     else:
                         p_model = data.get('persona_model') or app.sandbase_model
                         j_model = data.get('judge_model') or app.sandbase_judge_model
                         if not p_model or not j_model:
-                            raise ValueError('Configurer les modèles SandBase dans Connexions')
+                            raise ValueError('Configure the SandBase models in Connections')
                     window = rolling_window() if data.get('mode') == 'rolling16' else None
                     day = None if window is not None else data['date']
                     return self.send(200, prepare(
@@ -454,7 +488,7 @@ def serve(root, *, host="127.0.0.1", port=5173, replay=False):
                         include_comments=bool(data.get('include_comments', False)),
                     ))
                 if path == '/api/prediction-batches/start':
-                    if not app.sandbase:raise ValueError('Connecter SandBase')
+                    if not app.sandbase:raise ValueError('Connect SandBase')
                     return self.send(202, app.batch_runner.start(
                         data['date'],
                         publish_hashes=bool(data.get('publish_hashes')),
@@ -468,10 +502,10 @@ def serve(root, *, host="127.0.0.1", port=5173, replay=False):
                     from .prediction_batch import check_results
                     source = str(data.get('source') or 'auto')
                     if source not in {'auto', 'gamma', 'sandbase'}:
-                        raise ValueError('Source de résolution invalide')
+                        raise ValueError('Invalid resolution source')
                     if source == 'sandbase' and not app.sandbase:
-                        raise ValueError('Connecter SandBase avant la vérification')
-                    if app.batch_runner.thread and app.batch_runner.thread.is_alive():raise ValueError('Attendre la fin du lot')
+                        raise ValueError('Connect SandBase before checking results')
+                    if app.batch_runner.thread and app.batch_runner.thread.is_alive():raise ValueError('Wait for the batch to finish')
                     return self.send(200, check_results(
                         app.root, data['date'], client=None if source == 'gamma' else app.sandbase,
                         source=source,
@@ -538,7 +572,9 @@ def serve(root, *, host="127.0.0.1", port=5173, replay=False):
                     target.write_text(json.dumps(snapshot, indent=2), encoding="utf-8")
                     return self.send(200, snapshot)
                 if path == "/api/outcome":
-                    snapshot = json.loads((app.directory(data["run_id"]) / "snapshot.json").read_text(encoding="utf-8"))
+                    if data["run_id"] in app.published():
+                        raise ValueError("This published prediction is read-only. Its result, if settled, is already in the graph and in outcome.json")
+                    snapshot = app.run_snapshot(data["run_id"])
                     if snapshot["provenance"] == "synthetic-fixture":
                         raise ValueError("Synthetic markets have no live Gamma outcome")
                     from .scoring import resolve
