@@ -42,7 +42,7 @@ The [evidence table](../../../evidence/dec8-swarm-batch/README.md) lists every f
 
 ## Check a prediction yourself
 
-**With one command**, using the Python from the [setup](../../../README.md#try-it) (on Windows, `.venv\Scripts\python`):
+**With one command**, using the Python from the [setup](../../../README.md#setup-and-run) (on Windows, `.venv\Scripts\python`):
 
 ```bash
 .venv/bin/python -m cascade.cli verify evidence/dec8-swarm-batch/ucl-aek1-gal-2026-12-08-gal

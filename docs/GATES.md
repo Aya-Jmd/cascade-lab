@@ -30,4 +30,4 @@ Updated 11 December 2026. Implemented code, exercised integrations and prospecti
 
 The recorded market run is an integration demonstration with uncalibrated models. Separate model calls share a model family; they do not constitute independent real-world evidence sources. A log timestamp does not establish predictive accuracy or the true time of an underlying event.
 
-User boundaries: read-only public comments for selected Polymarket markets and hash-only Rekor publication were explicitly authorized. No social posting, messages, trades, payments, account upgrades or GPU jobs were performed. GitHub publication was explicitly authorized on 4 December. Credentials remain only in server memory; offline refresh access is not requested.
+Boundaries: we read public comments only for selected Polymarket markets, and published only fingerprints to Rekor. The project posted nothing on social media, sent no messages, and made no trades, payments, account upgrades or GPU jobs. Credentials stay in server memory, and no offline refresh access is requested.

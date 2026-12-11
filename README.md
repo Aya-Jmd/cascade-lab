@@ -11,7 +11,7 @@ Cascade Lab records who relied on what, and traces every answer back to its sour
 [![20 real predictions](https://img.shields.io/badge/real_predictions-20_sealed-57C7E3)](#the-20-predictions)
 [![MIT license](https://img.shields.io/badge/license-MIT-8DCC93)](LICENSE)
 
-**[Open the live demo](https://aya-jmd.github.io/cascade-lab/)** · [From prediction to decision](#from-prediction-to-decision) · [Run it](#try-it) · [The 20 predictions](#the-20-predictions) · [The proof](#proof-that-the-predictions-came-first) · [All guides](#go-deeper)
+**[Open the live demo](https://aya-jmd.github.io/cascade-lab/)** · [From prediction to decision](#from-prediction-to-decision) · [Run it](#setup-and-run) · [The 20 predictions](#the-20-predictions) · [The proof](#proof-that-the-predictions-came-first) · [All guides](#go-deeper)
 
 <a href="https://aya-jmd.github.io/cascade-lab/browser.html?graph=ucl-ast-psg-2026-12-08-psg"><img src="docs/diagrams/hook.png" width="820" alt="Ten AIs agree. Is it ten opinions, or one echo? One AI's final answer names 4 sources: BBC, Yahoo Sports, Aston Villa and PSG_inside. Four more reached it through other AIs: Opta Analyst, Sports Mole, Wavysport and Daily Mail."></a>
 
@@ -19,7 +19,7 @@ Cascade Lab records who relied on what, and traces every answer back to its sour
 
 </div>
 
-## The idea
+## Use case
 
 People now ask several AIs the same question, and act on the answer when they agree. But ten matching answers can all come from one article that spread from AI to AI. A list of answers cannot show that. **A graph can**, because it keeps the links between them.
 
@@ -59,7 +59,7 @@ The same steps help anyone who acts on AI answers: analysts, researchers, people
 
 You do not have to take these numbers on trust. The next section lets you see them for yourself.
 
-## Try it
+## Setup and run
 
 **In your browser, in one minute.** [Open the Galatasaray prediction in Neo4j Browser](https://aya-jmd.github.io/cascade-lab/browser.html?graph=ucl-aek1-gal-2026-12-08-gal). There is nothing to install and no account. The orange node is a BBC page about the match, and the blue nodes are the AI answers it reached. It stands behind all ten final answers, yet none of them cites it.
 
@@ -106,14 +106,14 @@ The questions come from [Polymarket](https://polymarket.com), a site where peopl
 
 The ten AIs have different roles, such as Economist, Skeptic and Risk Auditor, and run on models from seven vendors. An AI may only cite a source or an earlier answer it was actually shown; anything else is rejected. [Each step in detail](docs/guides/pipeline/README.md).
 
-### Where Relate comes in
+### How it uses Relate
 
 Step 5 is what makes the finding possible. [Relate](https://relatedb.ai) is Neo4j's embedded graph database: it runs inside the app, with no server.
 
-| | Our choice | Why |
+| | Our choice | Why this choice |
 |---|---|---|
-| **Mode** | Persistent, one file per prediction (`run.rl`) | A prediction is a sealed record. One file can be signed, shared and reopened on its own. |
-| **What it connects** | AIs, answers, rounds, sources, judge and result | The question "who relied on what?" is about links, not lists. |
+| **Mode** | **Single file**: one `run.rl` per prediction | A prediction is a sealed record. One file can be signed, shared and reopened on its own. |
+| **What the graph models** | AIs, answers, rounds, sources, judge and result | The question "who relied on what?" is about links, not lists. |
 | **What it computes** | Every path from a final answer back to its sources | That is how the hidden 52% appears. |
 
 In Cypher, the question "which sources stand behind the final answers?" takes four lines. The `*0..2` follows the citations from one AI to another:
@@ -125,7 +125,9 @@ RETURN source.author AS source, count(DISTINCT answer) AS final_answers_reached
 ORDER BY final_answers_reached DESC
 ```
 
-The [full query](queries/hidden_influence.cypher) also counts how many answers cite each source themselves. You can run both on the files we committed:
+The [full query](queries/hidden_influence.cypher) also counts how many answers cite each source themselves. You can run both on the files we committed.
+
+### Where the data lives
 
 | Relate file | What it holds |
 |---|---|

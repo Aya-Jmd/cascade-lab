@@ -38,7 +38,7 @@ Put differently, an average final answer cites about four sources but rests on a
 
 [![The demo command lists all 20 predictions with a valid signature and their cited, reached and hidden links](../../devpost/4-demo-command.png)](../../devpost/4-demo-command.png)
 
-You can produce this table yourself, offline, with one command from the [setup](../../../README.md#try-it): `python -m cascade.cli demo`. Our [automated checks](https://github.com/Aya-Jmd/cascade-lab/actions/workflows/verify.yml) run it on every change, and [a test](../../../tests/test_public_graphs.py) fails if the totals differ.
+You can produce this table yourself, offline, with one command from the [setup](../../../README.md#setup-and-run): `python -m cascade.cli demo`. Our [automated checks](https://github.com/Aya-Jmd/cascade-lab/actions/workflows/verify.yml) run it on every change, and [a test](../../../tests/test_public_graphs.py) fails if the totals differ.
 
 All of these numbers come from a single question to the database.
 

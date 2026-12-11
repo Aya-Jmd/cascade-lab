@@ -42,7 +42,7 @@ G1a: ten genuine decision rows on fictional test input passed identity, numeric,
 
 ## Complete real-market experiment
 
-The selected market was xi-jinping-out-before-2027. The frozen snapshot included five public comments after the user's explicit read-only permission. Gamma/CLOB captures had no optional fetch failures; a repeated earlier capture returned 108 history points and the same normalized schema keys.
+The selected market was xi-jinping-out-before-2027. The frozen snapshot included five public comments, read only, for this selected market. Gamma/CLOB captures had no optional fetch failures; a repeated earlier capture returned 108 history points and the same normalized schema keys.
 
 Run run-6bc2883aa988 completed:
 
@@ -57,7 +57,7 @@ The graph means were control0.014 and round-3 swarm0.0126, a contrast of -0.0014
 
 ## Public hash-only timestamp
 
-The user explicitly authorized publishing only the digest, verification signature and public key to Rekor. The record was accepted, read back, and verified at **2026-12-04 07:13:48 UTC** (08:13:48 Paris).
+We published only the digest, verification signature and public key to Rekor. The record was accepted, read back, and verified at **2026-12-04 07:13:48 UTC** (08:13:48 Paris).
 
 Digest: 0e5abb289fde1463438aeaf64c900458416f1c05e7e4cdf565dbb5ade5d700d1.
 

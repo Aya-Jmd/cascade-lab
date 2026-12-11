@@ -32,7 +32,7 @@ An agent cannot change a prediction or run other queries. The code is in [forens
 
 ## Connect your agent
 
-After the [setup](../../../README.md#try-it), install the `cascade` command:
+After the [setup](../../../README.md#setup-and-run), install the `cascade` command:
 
 ```bash
 .venv/bin/python -m pip install -e .

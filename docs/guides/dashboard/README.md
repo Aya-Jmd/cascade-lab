@@ -8,7 +8,7 @@ The [graph views](../explore-graphs/README.md) show one prediction at a time. Th
 
 ## Start it
 
-Follow the [setup in the main README](../../../README.md#try-it). Then start the app:
+Follow the [setup in the main README](../../../README.md#setup-and-run). Then start the app:
 
 | System | Command |
 |---|---|
