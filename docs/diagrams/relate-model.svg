@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 704" width="1200" height="704" font-family="'Public Sans','Segoe UI',Helvetica,Arial,sans-serif" role="img">
+<title>The Cascade Lab graph model in Relate</title>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7FA3B5"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0A6190"/></marker>
+<marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7FA3B5"/></marker>
+</defs>
+<rect x="1.5" y="1.5" width="1197" height="701" rx="26" fill="#FFFCF4" stroke="#F2EAD4" stroke-width="3"/>
+<path d="M171.1 231.3L342.8 313.2" stroke="#7FA3B5" stroke-width="2.6" marker-end="url(#c)"/>
+<rect x="204.0" y="256.3" width="105.8" height="32" rx="16" fill="#fff" stroke="#7FA3B5" stroke-width="1.8"/>
+<text x="256.9" y="278.1" font-size="16" font-weight="700" fill="#014063" text-anchor="middle" letter-spacing=".4">DECIDED</text>
+<path d="M171.1 472.7L342.8 390.8" stroke="#7FA3B5" stroke-width="2.6" marker-end="url(#c)"/>
+<rect x="204.0" y="415.7" width="105.8" height="32" rx="16" fill="#fff" stroke="#7FA3B5" stroke-width="1.8"/>
+<text x="256.9" y="437.5" font-size="16" font-weight="700" fill="#014063" text-anchor="middle" letter-spacing=".4">WEIGHED</text>
+<path d="M493.4 299.6L748.9 106.5" stroke="#7FA3B5" stroke-width="2.6" marker-end="url(#c)"/>
+<rect x="577.9" y="175.5" width="117.2" height="32" rx="16" fill="#fff" stroke="#7FA3B5" stroke-width="1.8"/>
+<text x="636.5" y="197.3" font-size="16" font-weight="700" fill="#014063" text-anchor="middle" letter-spacing=".4">IN_ROUND</text>
+<path d="M505.4 321.3L741.5 232.1" stroke="#7FA3B5" stroke-width="2.6" marker-end="url(#c)"/>
+<rect x="596.1" y="255.3" width="83.0" height="32" rx="16" fill="#fff" stroke="#7FA3B5" stroke-width="1.8"/>
+<text x="637.6" y="277.1" font-size="16" font-weight="700" fill="#014063" text-anchor="middle" letter-spacing=".4">ABOUT</text>
+<path d="M511.0 352.0L738.0 352.0" stroke="#0A6190" stroke-width="5" marker-end="url(#b)"/>
+<rect x="537.4" y="336.0" width="174.2" height="32" rx="16" fill="#0A6190" stroke="#0A6190" stroke-width="1.8"/>
+<text x="624.5" y="357.8" font-size="16" font-weight="700" fill="#fff" text-anchor="middle" letter-spacing=".4">INFLUENCED_BY</text>
+<path d="M505.4 382.7L741.5 471.9" stroke="#0A6190" stroke-width="5" marker-end="url(#b)"/>
+<rect x="573.3" y="416.7" width="128.6" height="32" rx="16" fill="#0A6190" stroke="#0A6190" stroke-width="1.8"/>
+<text x="637.6" y="438.5" font-size="16" font-weight="700" fill="#fff" text-anchor="middle" letter-spacing=".4">SEEDED_BY</text>
+<path d="M493.4 404.4L748.9 597.5" stroke="#7FA3B5" stroke-width="2.6" marker-end="url(#c)"/>
+<rect x="595.0" y="496.5" width="83.0" height="32" rx="16" fill="#fff" stroke="#7FA3B5" stroke-width="1.8"/>
+<text x="636.5" y="518.3" font-size="16" font-weight="700" fill="#014063" text-anchor="middle" letter-spacing=".4">CITES</text>
+<path d="M843.0 213.0L1064.0 213.0" stroke="#7FA3B5" stroke-width="2.6" marker-end="url(#c)"/>
+<rect x="871.2" y="197.0" width="151.4" height="32" rx="16" fill="#fff" stroke="#7FA3B5" stroke-width="1.8"/>
+<text x="946.9" y="218.8" font-size="16" font-weight="700" fill="#014063" text-anchor="middle" letter-spacing=".4">RESOLVED_AS</text>
+<circle cx="116" cy="205" r="58" fill="#C990C0" stroke="#b261a5" stroke-width="3"/>
+<text x="116" y="211.0" font-size="19" font-weight="700" fill="#081E2B" text-anchor="middle" >Persona</text>
+<text x="116" y="289" font-size="17" font-weight="400" fill="#41606F" text-anchor="middle" >one AI role</text>
+<circle cx="116" cy="499" r="58" fill="#C990C0" stroke="#b261a5" stroke-width="3"/>
+<text x="116" y="505.0" font-size="19" font-weight="700" fill="#081E2B" text-anchor="middle" >Judge</text>
+<text x="116" y="583" font-size="17" font-weight="400" fill="#41606F" text-anchor="middle" >makes the final call</text>
+<circle cx="792" cy="74" r="48" fill="#FFC454" stroke="#d7a013" stroke-width="3"/>
+<text x="792" y="80.0" font-size="16.5" font-weight="700" fill="#081E2B" text-anchor="middle" >Round</text>
+<text x="858" y="80" font-size="17" font-weight="400" fill="#41606F" text-anchor="start" >alone, 1, 2 or 3</text>
+<circle cx="792" cy="213" r="48" fill="#8DCC93" stroke="#5db665" stroke-width="3"/>
+<text x="792" y="219.0" font-size="16.5" font-weight="700" fill="#081E2B" text-anchor="middle" >Market</text>
+<text x="792" y="284" font-size="17" font-weight="400" fill="#41606F" text-anchor="middle" >the question</text>
+<circle cx="792" cy="352" r="48" fill="#57C7E3" stroke="#23b3d7" stroke-width="3"/>
+<text x="792" y="348.0" font-size="16.5" font-weight="700" fill="#081E2B" text-anchor="middle" >Earlier</text>
+<text x="792" y="368.0" font-size="16.5" font-weight="700" fill="#081E2B" text-anchor="middle" >decision</text>
+<text x="858" y="358" font-size="17" font-weight="400" fill="#41606F" text-anchor="start" >an answer from the round before</text>
+<circle cx="792" cy="491" r="48" fill="#F79767" stroke="#f36924" stroke-width="3"/>
+<text x="792" y="497.0" font-size="15" font-weight="700" fill="#081E2B" text-anchor="middle" >SocialPost</text>
+<text x="858" y="497" font-size="17" font-weight="400" fill="#41606F" text-anchor="start" >a source given to the AIs</text>
+<circle cx="792" cy="630" r="48" fill="#F79767" stroke="#f36924" stroke-width="3"/>
+<text x="792" y="636.0" font-size="16.5" font-weight="700" fill="#081E2B" text-anchor="middle" >Source</text>
+<text x="858" y="636" font-size="17" font-weight="400" fill="#41606F" text-anchor="start" >a web address</text>
+<circle cx="1118" cy="213" r="48" fill="#8DCC93" stroke="#5db665" stroke-width="3"/>
+<text x="1118" y="219.0" font-size="16.5" font-weight="700" fill="#081E2B" text-anchor="middle" >Outcome</text>
+<text x="1118" y="284" font-size="17" font-weight="400" fill="#41606F" text-anchor="middle" >the real result</text>
+<circle cx="424" cy="352" r="84" fill="#57C7E3" stroke="#23b3d7" stroke-width="4"/>
+<text x="424" y="354" font-size="25" font-weight="700" fill="#081E2B" text-anchor="middle" >Decision</text>
+<text x="424" y="379" font-size="17" font-weight="400" fill="#081E2B" text-anchor="middle" >one answer</text>
+<path d="M44 662H84" stroke="#0A6190" stroke-width="5" marker-end="url(#b)"/>
+<text x="98" y="668" font-size="17" font-weight="600" fill="#0A6190" text-anchor="start" >The two links that reveal hidden sources</text>
+</svg>

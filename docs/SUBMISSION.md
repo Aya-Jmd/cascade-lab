@@ -8,7 +8,7 @@ Cascade Lab: consensus or echo?
 
 ## Elevator pitch
 
-When ten AIs agree, is it strong evidence or an echo? Cascade Lab stores who relied on what in a Relate graph, and traces every answer back to its sources.
+Ask ten AIs for a prediction, see what it really rests on, then decide. Each AI names about 4 sources; our Relate graph shows about 8 behind its answer.
 
 ## About the project
 
@@ -25,10 +25,21 @@ Relate stores all of this as one graph per prediction. Following the links from 
 **What we found in 20 real predictions:**
 
 - The final answers cite a source themselves 734 times. Following citations between AIs reveals 1,544 source-to-answer links, so **more than half (52%) of the recorded influence is invisible without the graph**.
-- In one prediction, a BBC article stands behind all 10 final answers, and none of them cites it.
+- Put simply, an average final answer names about 4 sources but rests on about 8. The others reached it through answers given by other AIs.
+- In one prediction, a BBC page about the match stands behind all 10 final answers, and none of them cites it.
 - In all 20, every pair of final answers traces back to at least one common source. None of these agreements rests on fully separate evidence.
 
-**Try it in one minute:** [open that prediction in the real Neo4j Browser](https://aya-jmd.github.io/cascade-lab/browser.html?graph=ucl-aek1-gal-2026-12-08-gal). There is no account, server or install: the Relate database runs inside the web page. All 20 predictions open the same way.
+**Try it in one minute:** [open that BBC example in the real Neo4j Browser](https://aya-jmd.github.io/cascade-lab/browser.html?graph=ucl-aek1-gal-2026-12-08-gal). There is no account, server or install: the Relate database runs inside the web page. All 20 predictions open the same way.
+
+### From prediction to decision
+
+A prediction matters when someone acts on it. Before they do, Cascade Lab gives them three facts. A real example, "Will Bitcoin go up on 8 December?":
+
+1. **Predict:** the judge of our ten AIs gave a 42% chance of "up".
+2. **Compare:** Polymarket said 69.5%, so the AIs disagreed with the market.
+3. **Check for an echo:** all ten AIs shared sources, and 52% of the source links were hidden.
+
+The person then decides: act, wait, or look for separate evidence first. Bitcoin went down, so the AIs were right. The only other time they and the market picked opposite sides, on a Wrexham match, the market was right. So the tool informs a decision and never makes it. It does not place bets, and it is not financial advice.
 
 ### Who it helps
 

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" font-family="'Public Sans','Segoe UI',Helvetica,Arial,sans-serif" role="img">
+<title>One AI names 4 sources, but 4 more reached it through other AIs</title>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7FA3B5"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0A6190"/></marker>
+<marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7FA3B5"/></marker>
+</defs>
+<rect x="1.5" y="1.5" width="1197" height="797" rx="26" fill="#FFFCF4" stroke="#F2EAD4" stroke-width="3"/>
+<text x="60" y="92" font-size="43" font-weight="700" fill="#014063" text-anchor="start" >Ten AIs agree. Is it ten opinions, or one echo?</text>
+<text x="60" y="138" font-size="26" font-weight="400" fill="#41606F" text-anchor="start" >Each AI names about 4 sources. The graph shows about 8 behind its answer.</text>
+<rect x="36" y="180" width="244" height="544" rx="22" fill="#FFF3EC" stroke="#FBD3BE" stroke-width="1.5"/>
+<rect x="660" y="180" width="504" height="544" rx="22" fill="#EEFAFC" stroke="#C3EDF4" stroke-width="1.5"/>
+<text x="158" y="224" font-size="21" font-weight="700" fill="#081E2B" text-anchor="middle" >4 sources it names</text>
+<text x="912" y="224" font-size="21" font-weight="700" fill="#081E2B" text-anchor="middle" >4 more, passed on by other AIs</text>
+<circle cx="158" cy="300" r="47" fill="#F79767" stroke="#f36924" stroke-width="3"/>
+<text x="158" y="305.5" font-size="16" font-weight="700" fill="#081E2B" text-anchor="middle" >BBC</text>
+<path d="M202.8 324.4L383.1 422.6" stroke="#0A6190" stroke-width="4" marker-end="url(#b)"/>
+<circle cx="158" cy="416" r="47" fill="#F79767" stroke="#f36924" stroke-width="3"/>
+<text x="158" y="412.0" font-size="16" font-weight="700" fill="#081E2B" text-anchor="middle" >Yahoo</text>
+<text x="158" y="431.0" font-size="16" font-weight="700" fill="#081E2B" text-anchor="middle" >Sports</text>
+<path d="M208.3 424.7L372.5 453.1" stroke="#0A6190" stroke-width="4" marker-end="url(#b)"/>
+<circle cx="158" cy="532" r="47" fill="#F79767" stroke="#f36924" stroke-width="3"/>
+<text x="158" y="528.0" font-size="14.5" font-weight="700" fill="#081E2B" text-anchor="middle" >Aston Villa</text>
+<text x="158" y="547.0" font-size="16" font-weight="700" fill="#081E2B" text-anchor="middle" >on X</text>
+<path d="M208.0 522.1L372.9 489.3" stroke="#0A6190" stroke-width="4" marker-end="url(#b)"/>
+<circle cx="158" cy="648" r="47" fill="#F79767" stroke="#f36924" stroke-width="3"/>
+<text x="158" y="644.0" font-size="14.5" font-weight="700" fill="#081E2B" text-anchor="middle" >PSG_inside</text>
+<text x="158" y="663.0" font-size="16" font-weight="700" fill="#081E2B" text-anchor="middle" >on X</text>
+<path d="M202.3 622.7L384.0 519.1" stroke="#0A6190" stroke-width="4" marker-end="url(#b)"/>
+<circle cx="1092" cy="300" r="47" fill="#FFF3EC" stroke="#f36924" stroke-width="3" stroke-dasharray="7 6"/>
+<text x="1092" y="296.0" font-size="16" font-weight="700" fill="#081E2B" text-anchor="middle" >Opta</text>
+<text x="1092" y="315.0" font-size="16" font-weight="700" fill="#081E2B" text-anchor="middle" >Analyst</text>
+<path d="M1051.1 330.4L972.1 389.1" stroke="#7FA3B5" stroke-width="3" marker-end="url(#c)"/>
+<circle cx="1092" cy="416" r="47" fill="#FFF3EC" stroke="#f36924" stroke-width="3" stroke-dasharray="7 6"/>
+<text x="1092" y="412.0" font-size="16" font-weight="700" fill="#081E2B" text-anchor="middle" >Sports</text>
+<text x="1092" y="431.0" font-size="16" font-weight="700" fill="#081E2B" text-anchor="middle" >Mole</text>
+<path d="M1041.0 416.0L981.0 416.0" stroke="#7FA3B5" stroke-width="3" marker-end="url(#c)"/>
+<circle cx="1092" cy="532" r="47" fill="#FFF3EC" stroke="#f36924" stroke-width="3" stroke-dasharray="7 6"/>
+<text x="1092" y="537.5" font-size="14.5" font-weight="700" fill="#081E2B" text-anchor="middle" >Wavysport</text>
+<path d="M1051.1 501.6L972.1 442.9" stroke="#7FA3B5" stroke-width="3" marker-end="url(#c)"/>
+<circle cx="1092" cy="648" r="47" fill="#FFF3EC" stroke="#f36924" stroke-width="3" stroke-dasharray="7 6"/>
+<text x="1092" y="644.0" font-size="16" font-weight="700" fill="#081E2B" text-anchor="middle" >Daily</text>
+<text x="1092" y="663.0" font-size="16" font-weight="700" fill="#081E2B" text-anchor="middle" >Mail</text>
+<path d="M1041.4 641.4L844.6 615.8" stroke="#7FA3B5" stroke-width="3" marker-end="url(#c)"/>
+<path d="M894.4 421.7L806.6 433.9" stroke="#7FA3B5" stroke-width="3" marker-end="url(#c)"/>
+<path d="M720.2 444.3L568.5 459.9" stroke="#7FA3B5" stroke-width="3" marker-end="url(#c)"/>
+<path d="M761.3 593.6L561.1 508.7" stroke="#7FA3B5" stroke-width="3" marker-end="url(#c)"/>
+<circle cx="936" cy="416" r="38" fill="#57C7E3" stroke="#23b3d7" stroke-width="3"/>
+<text x="936" y="422.5" font-size="19" font-weight="700" fill="#081E2B" text-anchor="middle" >AI</text>
+<circle cx="762" cy="440" r="38" fill="#57C7E3" stroke="#23b3d7" stroke-width="3"/>
+<text x="762" y="446.5" font-size="19" font-weight="700" fill="#081E2B" text-anchor="middle" >AI</text>
+<circle cx="800" cy="610" r="38" fill="#57C7E3" stroke="#23b3d7" stroke-width="3"/>
+<text x="800" y="616.5" font-size="19" font-weight="700" fill="#081E2B" text-anchor="middle" >AI</text>
+<circle cx="470" cy="470" r="92" fill="#57C7E3" stroke="#23b3d7" stroke-width="4"/>
+<text x="470" y="468" font-size="27" font-weight="700" fill="#081E2B" text-anchor="middle" >One AI</text>
+<text x="470" y="495" font-size="18" font-weight="400" fill="#081E2B" text-anchor="middle" >final answer</text>
+<text x="60" y="764" font-size="17" font-weight="400" fill="#41606F" text-anchor="start" >A real answer to “Will Paris Saint-Germain win?”, 8 December 2026</text>
+<text x="1140" y="764" font-size="22" font-weight="700" fill="#0A6190" text-anchor="end" >Cascade Lab</text>
+</svg>

@@ -37,7 +37,7 @@ Yes, for all 20. Every prediction's hash was publicly logged before the bet's sc
 - **Scheduled end:** Polymarket's end date. For football matches this is kickoff.
 - **Bet closed:** Polymarket's own `closedTime`. Each bet's `outcome.json` holds the full Polymarket response it came from. To check it live, open `https://gamma-api.polymarket.com/markets?slug=<folder name>&closed=true`.
 
-- **View the graph:** **Neo4j Browser** and **simple view** open the prediction in your browser, running on Relate, with no install. **.rl** is the Relate database itself (`run.rl`), which you can also [open on your computer](../../README.md#open-a-graph-in-neo4j-browser). **.cypher** is a script that [recreates the graph in your own Neo4j database](../../README.md#load-a-graph-into-your-own-neo4j-database). [`audit.rl`](audit.rl) links all 20 forecasts to their timestamps and results.
+- **View the graph:** **Neo4j Browser** and **simple view** open the prediction in your browser, running on Relate, with no install. **.rl** is the Relate database itself (`run.rl`), which you can also [open on your computer](../../docs/guides/explore-graphs/README.md#3-relate-on-your-computer). **.cypher** is a script that [recreates the graph in your own Neo4j database](../../docs/guides/explore-graphs/README.md#4-your-own-neo4j-database). [`audit.rl`](audit.rl) links all 20 forecasts to their timestamps and results.
 
 **What this does not show**
 

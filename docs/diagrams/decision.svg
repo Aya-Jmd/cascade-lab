@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 376" width="1200" height="376" font-family="'Public Sans','Segoe UI',Helvetica,Arial,sans-serif" role="img">
+<title>From an AI prediction to a decision, in four steps</title>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7FA3B5"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0A6190"/></marker>
+<marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7FA3B5"/></marker>
+</defs>
+<rect x="1.5" y="1.5" width="1197" height="373" rx="26" fill="#FFFCF4" stroke="#F2EAD4" stroke-width="3"/>
+<text x="600" y="62" font-size="27" font-weight="700" fill="#014063" text-anchor="middle" >Example: will Bitcoin go up on 8 December?</text>
+<path d="M230 178H380" fill="none" stroke="#0A6190" stroke-width="4" stroke-linecap="round" marker-end="url(#b)"/>
+<path d="M523 178H674" fill="none" stroke="#0A6190" stroke-width="4" stroke-linecap="round" marker-end="url(#b)"/>
+<path d="M817 178H967" fill="none" stroke="#0A6190" stroke-width="4" stroke-linecap="round" marker-end="url(#b)"/>
+<circle cx="160" cy="178" r="62" fill="#57C7E3" stroke="#23b3d7" stroke-width="4"/>
+<text x="160" y="188" font-size="29" font-weight="700" fill="#081E2B" text-anchor="middle" >42%</text>
+<circle cx="113" cy="131" r="17" fill="#0A6190" stroke="#014063" stroke-width="0"/><text x="113" y="137.5" font-size="19" font-weight="700" fill="#fff" text-anchor="middle" >1</text>
+<text x="160" y="284" font-size="24" font-weight="700" fill="#081E2B" text-anchor="middle" >Predict</text>
+<text x="160" y="314" font-size="17.5" font-weight="400" fill="#41606F" text-anchor="middle" >Ten AIs debate. Their judge</text>
+<text x="160" y="338" font-size="17.5" font-weight="400" fill="#41606F" text-anchor="middle" >gives 42% chance of "up"</text>
+<circle cx="453" cy="178" r="62" fill="#F79767" stroke="#f36924" stroke-width="4"/>
+<text x="453" y="188" font-size="29" font-weight="700" fill="#081E2B" text-anchor="middle" >69.5%</text>
+<circle cx="406" cy="131" r="17" fill="#0A6190" stroke="#014063" stroke-width="0"/><text x="406" y="137.5" font-size="19" font-weight="700" fill="#fff" text-anchor="middle" >2</text>
+<text x="453" y="284" font-size="24" font-weight="700" fill="#081E2B" text-anchor="middle" >Compare</text>
+<text x="453" y="314" font-size="17.5" font-weight="400" fill="#41606F" text-anchor="middle" >Polymarket says 69.5%.</text>
+<text x="453" y="338" font-size="17.5" font-weight="400" fill="#41606F" text-anchor="middle" >The AIs disagree</text>
+<circle cx="747" cy="178" r="62" fill="#C990C0" stroke="#b261a5" stroke-width="4"/>
+<text x="747" y="188" font-size="29" font-weight="700" fill="#081E2B" text-anchor="middle" >52%</text>
+<circle cx="700" cy="131" r="17" fill="#0A6190" stroke="#014063" stroke-width="0"/><text x="700" y="137.5" font-size="19" font-weight="700" fill="#fff" text-anchor="middle" >3</text>
+<text x="747" y="284" font-size="24" font-weight="700" fill="#081E2B" text-anchor="middle" >Check for an echo</text>
+<text x="747" y="314" font-size="17.5" font-weight="400" fill="#41606F" text-anchor="middle" >All ten share sources, and</text>
+<text x="747" y="338" font-size="17.5" font-weight="400" fill="#41606F" text-anchor="middle" >52% of the links are hidden</text>
+<circle cx="1040" cy="178" r="62" fill="#8DCC93" stroke="#5db665" stroke-width="4"/>
+<text x="1040" y="188" font-size="29" font-weight="700" fill="#081E2B" text-anchor="middle" >You</text>
+<circle cx="993" cy="131" r="17" fill="#0A6190" stroke="#014063" stroke-width="0"/><text x="993" y="137.5" font-size="19" font-weight="700" fill="#fff" text-anchor="middle" >4</text>
+<text x="1040" y="284" font-size="24" font-weight="700" fill="#081E2B" text-anchor="middle" >Decide</text>
+<text x="1040" y="314" font-size="17.5" font-weight="400" fill="#41606F" text-anchor="middle" >Act, wait, or look for</text>
+<text x="1040" y="338" font-size="17.5" font-weight="400" fill="#41606F" text-anchor="middle" >separate evidence first</text>
+</svg>

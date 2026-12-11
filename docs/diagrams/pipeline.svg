@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="'Public Sans','Segoe UI',Helvetica,Arial,sans-serif" role="img">
+<title>How Cascade Lab makes a prediction, in seven steps</title>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7FA3B5"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0A6190"/></marker>
+<marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7FA3B5"/></marker>
+</defs>
+<rect x="1.5" y="1.5" width="1197" height="557" rx="26" fill="#FFFCF4" stroke="#F2EAD4" stroke-width="3"/>
+<rect x="30" y="30" width="232" height="500" rx="20" fill="#FFF3EC" stroke="#FBD3BE" stroke-width="1.5"/>
+<rect x="300" y="30" width="536" height="500" rx="20" fill="#EEFAFC" stroke="#C3EDF4" stroke-width="1.5"/>
+<rect x="874" y="30" width="296" height="500" rx="20" fill="#FFFFFF" stroke="#F2EAD4" stroke-width="1.5"/>
+<circle cx="66" cy="74" r="19" fill="#0A6190" stroke="#014063" stroke-width="0"/><text x="66" y="80.5" font-size="19" font-weight="700" fill="#fff" text-anchor="middle" >1</text>
+<text x="96" y="82" font-size="25" font-weight="700" fill="#081E2B" text-anchor="start" >Freeze</text>
+<circle cx="146" cy="186" r="44" fill="#F79767" stroke="#f36924" stroke-width="3"/>
+<text x="146" y="197" font-size="34" font-weight="700" fill="#081E2B" text-anchor="middle" >?</text>
+<text x="146" y="256" font-size="19" font-weight="600" fill="#081E2B" text-anchor="middle" >One question</text>
+<text x="146" y="279" font-size="16.5" font-weight="400" fill="#41606F" text-anchor="middle" >and its market price</text>
+<circle cx="146" cy="362" r="44" fill="#F79767" stroke="#f36924" stroke-width="3"/>
+<g stroke="#081E2B" stroke-width="3.2" stroke-linecap="round"><path d="M127 349h38M127 362h38M127 375h24"/></g>
+<text x="146" y="432" font-size="19" font-weight="600" fill="#081E2B" text-anchor="middle" >News and X posts</text>
+<text x="146" y="455" font-size="16.5" font-weight="400" fill="#41606F" text-anchor="middle" >found at that moment</text>
+<text x="146" y="506" font-size="16.5" font-weight="600" fill="#0A6190" text-anchor="middle" >Same facts for everyone</text>
+<circle cx="336" cy="74" r="19" fill="#0A6190" stroke="#014063" stroke-width="0"/><text x="336" y="80.5" font-size="19" font-weight="700" fill="#fff" text-anchor="middle" >2</text>
+<text x="366" y="82" font-size="25" font-weight="700" fill="#081E2B" text-anchor="start" >Answer alone</text>
+<text x="366" y="108" font-size="17" font-weight="400" fill="#41606F" text-anchor="start" >10 AIs, no contact</text>
+<circle cx="576" cy="62" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="613" cy="62" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="650" cy="62" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="687" cy="62" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="724" cy="62" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="576" cy="99" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="613" cy="99" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="650" cy="99" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="687" cy="99" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="724" cy="99" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<path d="M326 148H810" stroke="#C3EDF4" stroke-width="2"/>
+<circle cx="336" cy="190" r="19" fill="#0A6190" stroke="#014063" stroke-width="0"/><text x="336" y="196.5" font-size="19" font-weight="700" fill="#fff" text-anchor="middle" >3</text>
+<text x="366" y="198" font-size="25" font-weight="700" fill="#081E2B" text-anchor="start" >Debate</text>
+<text x="366" y="224" font-size="17" font-weight="400" fill="#41606F" text-anchor="start" >The same 10 roles read and challenge each other</text>
+<path d="M424 272C480.0 272 480.0 310 536 310" fill="none" stroke="#7FA3B5" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M424 272C480.0 272 480.0 386 536 386" fill="none" stroke="#7FA3B5" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M424 310C480.0 310 480.0 272 536 272" fill="none" stroke="#7FA3B5" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M424 348C480.0 348 480.0 348 536 348" fill="none" stroke="#7FA3B5" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M424 348C480.0 348 480.0 424 536 424" fill="none" stroke="#7FA3B5" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M424 386C480.0 386 480.0 310 536 310" fill="none" stroke="#7FA3B5" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M424 424C480.0 424 480.0 386 536 386" fill="none" stroke="#7FA3B5" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M424 310C480.0 310 480.0 348 536 348" fill="none" stroke="#7FA3B5" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M600 272C656.0 272 656.0 272 712 272" fill="none" stroke="#7FA3B5" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M600 310C656.0 310 656.0 348 712 348" fill="none" stroke="#7FA3B5" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M600 310C656.0 310 656.0 386 712 386" fill="none" stroke="#7FA3B5" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M600 348C656.0 348 656.0 310 712 310" fill="none" stroke="#7FA3B5" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M600 386C656.0 386 656.0 272 712 272" fill="none" stroke="#7FA3B5" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M600 386C656.0 386 656.0 424 712 424" fill="none" stroke="#7FA3B5" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M600 424C656.0 424 656.0 348 712 348" fill="none" stroke="#7FA3B5" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M600 348C656.0 348 656.0 424 712 424" fill="none" stroke="#7FA3B5" stroke-width="1.8" marker-end="url(#a)"/>
+<circle cx="374" cy="272" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="374" cy="310" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="374" cy="348" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="374" cy="386" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="374" cy="424" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="410" cy="272" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="410" cy="310" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="410" cy="348" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="410" cy="386" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="410" cy="424" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="550" cy="272" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="550" cy="310" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="550" cy="348" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="550" cy="386" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="550" cy="424" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="586" cy="272" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="586" cy="310" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="586" cy="348" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="586" cy="386" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="586" cy="424" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="726" cy="272" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="726" cy="310" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="726" cy="348" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="726" cy="386" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="726" cy="424" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="762" cy="272" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="762" cy="310" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="762" cy="348" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="762" cy="386" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<circle cx="762" cy="424" r="11" fill="#57C7E3" stroke="#23b3d7" stroke-width="2"/>
+<text x="392" y="480" font-size="19" font-weight="600" fill="#081E2B" text-anchor="middle" >Round 1</text>
+<text x="392" y="503" font-size="16.5" font-weight="400" fill="#41606F" text-anchor="middle" >first answers</text>
+<text x="568" y="480" font-size="19" font-weight="600" fill="#081E2B" text-anchor="middle" >Round 2</text>
+<text x="568" y="503" font-size="16.5" font-weight="400" fill="#41606F" text-anchor="middle" >challenge</text>
+<text x="744" y="480" font-size="19" font-weight="600" fill="#081E2B" text-anchor="middle" >Round 3</text>
+<text x="744" y="503" font-size="16.5" font-weight="400" fill="#41606F" text-anchor="middle" >final answers</text>
+<path d="M262 92H298" fill="none" stroke="#0A6190" stroke-width="3.2" stroke-linecap="round" marker-end="url(#b)"/>
+<path d="M262 348H298" fill="none" stroke="#0A6190" stroke-width="3.2" stroke-linecap="round" marker-end="url(#b)"/>
+<path d="M752 80H886" fill="none" stroke="#0A6190" stroke-width="3.2" stroke-linecap="round" marker-end="url(#b)" stroke-dasharray="1 8"/>
+<text x="793" y="68" font-size="15.5" font-weight="600" fill="#0A6190" text-anchor="middle" >summary</text>
+<path d="M788 348H800C866 348 838 178 896 118" fill="none" stroke="#0A6190" stroke-width="3.2" stroke-linecap="round" marker-end="url(#b)"/>
+<path d="M924 124V175" fill="none" stroke="#0A6190" stroke-width="3.2" stroke-linecap="round" marker-end="url(#b)"/>
+<path d="M924 248V299" fill="none" stroke="#0A6190" stroke-width="3.2" stroke-linecap="round" marker-end="url(#b)"/>
+<path d="M924 372V423" fill="none" stroke="#0A6190" stroke-width="3.2" stroke-linecap="round" marker-end="url(#b)"/>
+<circle cx="924" cy="88" r="32" fill="#C990C0" stroke="#b261a5" stroke-width="3"/>
+<text x="924" y="96.5" font-size="25" font-weight="700" fill="#081E2B" text-anchor="middle" >4</text>
+<text x="974" y="77" font-size="25" font-weight="700" fill="#081E2B" text-anchor="start" >Judge</text>
+<text x="974" y="102" font-size="17" font-weight="400" fill="#41606F" text-anchor="start" >One more AI makes</text>
+<text x="974" y="124" font-size="17" font-weight="400" fill="#41606F" text-anchor="start" >the official call</text>
+<circle cx="924" cy="212" r="32" fill="#57C7E3" stroke="#23b3d7" stroke-width="3"/>
+<text x="924" y="220.5" font-size="25" font-weight="700" fill="#081E2B" text-anchor="middle" >5</text>
+<text x="974" y="201" font-size="25" font-weight="700" fill="#081E2B" text-anchor="start" >Store</text>
+<text x="974" y="226" font-size="17" font-weight="400" fill="#41606F" text-anchor="start" >Every link kept in</text>
+<text x="974" y="248" font-size="17" font-weight="400" fill="#41606F" text-anchor="start" >a Relate graph</text>
+<circle cx="924" cy="336" r="32" fill="#8DCC93" stroke="#5db665" stroke-width="3"/>
+<text x="924" y="344.5" font-size="25" font-weight="700" fill="#081E2B" text-anchor="middle" >6</text>
+<text x="974" y="325" font-size="25" font-weight="700" fill="#081E2B" text-anchor="start" >Seal</text>
+<text x="974" y="350" font-size="17" font-weight="400" fill="#41606F" text-anchor="start" >Its fingerprint is</text>
+<text x="974" y="372" font-size="17" font-weight="400" fill="#41606F" text-anchor="start" >made public</text>
+<circle cx="924" cy="460" r="32" fill="#FFC454" stroke="#d7a013" stroke-width="3"/>
+<text x="924" y="468.5" font-size="25" font-weight="700" fill="#081E2B" text-anchor="middle" >7</text>
+<text x="974" y="449" font-size="25" font-weight="700" fill="#081E2B" text-anchor="start" >Compare</text>
+<text x="974" y="474" font-size="17" font-weight="400" fill="#41606F" text-anchor="start" >With the real result,</text>
+<text x="974" y="496" font-size="17" font-weight="400" fill="#41606F" text-anchor="start" >once it is known</text>
+</svg>
