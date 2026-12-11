@@ -114,7 +114,23 @@ Step 5 is what makes the finding possible. [Relate](https://relatedb.ai) is Neo4
 |---|---|---|
 | **Mode** | Persistent, one file per prediction (`run.rl`) | A prediction is a sealed record. One file can be signed, shared and reopened on its own. |
 | **What it connects** | AIs, answers, rounds, sources, judge and result | The question "who relied on what?" is about links, not lists. |
-| **What it computes** | Every path from a final answer back to its sources | That is how the hidden 52% appears, in [one short query](queries/hidden_influence.cypher). |
+| **What it computes** | Every path from a final answer back to its sources | That is how the hidden 52% appears. |
+
+In Cypher, the question "which sources stand behind the final answers?" takes four lines. The `*0..2` follows the citations from one AI to another:
+
+```cypher
+MATCH (answer:Decision {group: 'networked', round: 3})
+      -[:INFLUENCED_BY*0..2]->(:Decision)-[:SEEDED_BY]->(source:SocialPost)
+RETURN source.author AS source, count(DISTINCT answer) AS final_answers_reached
+ORDER BY final_answers_reached DESC
+```
+
+The [full query](queries/hidden_influence.cypher) also counts how many answers cite each source themselves. You can run both on the files we committed:
+
+| Relate file | What it holds |
+|---|---|
+| [`evidence/dec8-swarm-batch/<prediction>/run.rl`](evidence/dec8-swarm-batch) | One file for each of the 20 predictions, such as [the one on PSG](evidence/dec8-swarm-batch/ucl-ast-psg-2026-12-08-psg/run.rl) |
+| [`evidence/dec8-swarm-batch/audit.rl`](evidence/dec8-swarm-batch/audit.rl) | All 20 forecasts, with their timestamps and results |
 
 The same database also runs inside the web page of the live demo. [How we use Relate](docs/guides/relate/README.md).
 
