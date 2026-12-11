@@ -26,5 +26,3 @@ The rules allow up to 2 minutes. Record your own screen and voice. Open two tabs
 - Do not claim the predictions beat the market. The judge got 17 of 20, the same as the market price, and answered NO every time.
 - Call **viral fake-out**, **durable consensus** and **polarised stalemate** fictional examples.
 - Never show tokens, account emails or private account pages.
-
-No video has been recorded yet.

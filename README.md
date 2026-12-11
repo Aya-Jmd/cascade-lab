@@ -2,9 +2,50 @@
 
 **When a group of AIs agrees, is it strong evidence or an echo? Cascade Lab traces every opinion back to its source.**
 
-[Try it in your browser](https://aya-jmd.github.io/cascade-lab/) · [20 real predictions](#20-real-predictions-20-graphs) · [How it uses Relate](#how-it-uses-relate) · [Run it locally](#launch-locally) · [Proofs](evidence/dec8-swarm-batch/README.md)
+[Try it in your browser](https://aya-jmd.github.io/cascade-lab/) · [20 real predictions](#20-real-predictions-20-graphs) · [How it uses Relate](#how-it-uses-relate) · [Setup and run](#setup-and-run) · [Proofs](evidence/dec8-swarm-batch/README.md)
+
+[![Tests on Linux and Windows](https://github.com/Aya-Jmd/cascade-lab/actions/workflows/verify.yml/badge.svg)](https://github.com/Aya-Jmd/cascade-lab/actions/workflows/verify.yml)
 
 [![Sources on the left, then three rounds of AI answers, joined by recorded citations](docs/assets/influence-graph.png)](https://aya-jmd.github.io/cascade-lab/?graph=ucl-aek1-gal-2026-12-08-gal)
+
+Built for the [Relate by Neo4j Hackathon](https://relate.devpost.com/), December 2026.
+
+## For judges
+
+**One minute, nothing to install:** [open a real prediction in Neo4j Browser](https://aya-jmd.github.io/cascade-lab/browser.html?graph=ucl-aek1-gal-2026-12-08-gal). The orange node is a BBC article. It stands behind all ten final answers, and none of them cites it.
+
+**Three minutes, from a fresh clone:** no account, API key or database server. You need Python 3.11+.
+
+```bash
+git clone https://github.com/Aya-Jmd/cascade-lab.git
+cd cascade-lab
+python3 -m venv .venv                                 # Windows: python -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt   # Windows: .venv\Scripts\python
+.venv/bin/python -m cascade.cli demo
+```
+
+`demo` opens the 20 real prediction graphs read-only, checks each signature against its graph, and reproduces our main result:
+
+```text
+Prediction                                         Signature   Cited  Reached  Hidden
+...
+Will Galatasaray SK win on 2026-12-08?             valid          42      101     58%
+...
+Total                                              20/20         734     1544     52%
+
+  Most hidden source: BBC (news-d81b4c328ef4) reaches 10 of 10 final answers; 0 cite it.
+  One recorded path: networked-r3-p04 -> networked-r2-p02 -> news-d81b4c328ef4
+```
+
+Then run `.venv/bin/python -m cascade.cli web --replay` and open http://127.0.0.1:5173 to explore the same predictions in the dashboard.
+
+| Judging criterion | Where to look |
+|---|---|
+| Relate and connected context (30) | [What the graph shows that the answers do not](#what-the-graph-shows-that-the-answers-do-not), [How it uses Relate](#how-it-uses-relate) |
+| Functionality and completeness (25) | [20 real predictions](#20-real-predictions-20-graphs), the [live demo](https://aya-jmd.github.io/cascade-lab/), [What has been verified](#what-has-actually-been-verified) |
+| Usefulness (20) | [Use case](#use-case), [Let an AI agent ask the graph](#let-an-ai-agent-ask-the-graph) |
+| Documentation and reproducibility (15) | The commands above, [Setup and run](#setup-and-run), [Where the data lives](#where-the-data-lives) |
+| Creativity (10) | A persistent graph that audits whether a group of AIs really agrees, and the real Neo4j Browser running on Relate [inside a web page](docs/neo4j/README.md) |
 
 ## Use case
 
@@ -23,7 +64,7 @@ Across our 20 real predictions, we counted how often a source stands behind a fi
 | The final answer cites the source itself | 734 |
 | Found by also following citations between AIs | **1,544** |
 
-**More than half (52%) of the recorded influence is invisible unless you follow the relationships.** In the [Galatasaray prediction](https://aya-jmd.github.io/cascade-lab/browser.html?graph=ucl-aek1-gal-2026-12-08-gal), a BBC article stands behind all 10 final answers, yet none of them cites it.
+**More than half (52%) of the recorded influence is invisible unless you follow the relationships.** In the [Galatasaray prediction](https://aya-jmd.github.io/cascade-lab/browser.html?graph=ucl-aek1-gal-2026-12-08-gal), a BBC article stands behind all 10 final answers, yet none of them cites it. In all 20 predictions, every pair of final answers traces back to at least one common source.
 
 This is one Cypher query, [hidden_influence.cypher](queries/hidden_influence.cypher):
 
@@ -73,8 +114,8 @@ Each prediction's hash was public before its bet's scheduled end: 13 in the Reko
 
 ## How it uses Relate
 
-- **Mode:** single file. Each prediction is one `run.rl`, and `audit.rl` links a batch of predictions to their results.
-- **Why this mode:** a prediction is a sealed record. One file can be signed, shared, verified and replayed on its own, and a problem in one run cannot touch another.
+- **Mode:** persistent single file. Each prediction is one `run.rl`, and `audit.rl` links a batch of predictions to their results.
+- **Why this mode:** in-memory data would disappear when the app stops, and a prediction is a sealed record. One file can be signed, shared, verified and replayed on its own, and a problem in one run cannot touch another.
 - **What the graph models:** who decided what, in which round, based on which sources and which earlier answers.
 
 ```mermaid
@@ -98,7 +139,7 @@ Relate computes the results; it is not just storage:
 | Vector search + graph | Finds sources related to a question, then traces the answers they reached | [`trace`](cascade/graph.py) |
 | WebAssembly | Runs the database inside the web page, for both graph views | [ui/src/neo4j/engine-worker.js](ui/src/neo4j/engine-worker.js) |
 | Neo4j tools | Connects the real Neo4j Browser to that in-page database, through a small Bolt server we wrote | [How it works](docs/neo4j/README.md) |
-| MCP | Gives AI agents two read-only tools, `trace_influence` and `scorecard` | [cascade/forensics.py](cascade/forensics.py) |
+| MCP | Lets an AI agent ask whether a consensus is an echo, with three read-only tools | [Let an AI agent ask the graph](#let-an-ai-agent-ask-the-graph) |
 | Bolt and HTTP | Tested against the Relate server with the Neo4j Python driver | [tests/test_transports.py](tests/test_transports.py) |
 
 ### Where the data lives
@@ -111,6 +152,43 @@ Relate computes the results; it is not just storage:
 | `artifacts/<scenario>/run.rl` | Three fictional examples |
 
 The real graphs are public copies: every node and relationship is kept, but the text of X posts and comments is replaced by links. [Details](evidence/dec8-swarm-batch/README.md).
+
+### Query a stored graph yourself
+
+With the [Relate CLI](https://relatedb.ai/docs/get-started/install) installed, run any query file on any `.rl` file, read-only:
+
+```bash
+relate query -d evidence/dec8-swarm-batch/ucl-aek1-gal-2026-12-08-gal/run.rl --read-only < queries/hidden_influence.cypher
+```
+
+### Let an AI agent ask the graph
+
+An agent that receives "9 of 10 models say NO" can check what that agreement rests on before trusting it. Each prediction graph can be served as a read-only MCP server with three tools:
+
+| Tool | Answers |
+|---|---|
+| `check_consensus` | Is this agreement strong evidence or an echo? Returns direct and hidden source links, how many answer pairs share a source, and an example path |
+| `trace_influence` | Which answers did the sources about this topic reach? |
+| `scorecard` | Did talking to each other move the group away from the AIs that answered alone? |
+
+Install the command, then add it to an MCP client such as Claude Desktop, using full paths:
+
+```bash
+.venv/bin/python -m pip install -e .
+```
+
+```json
+{
+  "mcpServers": {
+    "cascade-lab": {
+      "command": "/full/path/to/cascade-lab/.venv/bin/cascade",
+      "args": ["mcp", "/full/path/to/cascade-lab/evidence/dec8-swarm-batch/ucl-aek1-gal-2026-12-08-gal"]
+    }
+  }
+}
+```
+
+On Windows the command is `.venv\\Scripts\\cascade.exe`. For the prediction above, `check_consensus` reports 42 source links cited directly, 101 once the AIs' citations of each other are followed, and that all 45 pairs of final answers share at least one source.
 
 ### Open a graph in Neo4j Browser
 
@@ -141,6 +219,43 @@ cypher-shell -a <your-database-address> -u neo4j -p <password> -f graph.cypher
 ```
 
 All 21 scripts were loaded into Neo4j 5.26 and 2026.10 and gave the same nodes, relationships and hidden-influence results as Relate. The embeddings Relate uses for text search are left out.
+
+## Setup and run
+
+Clone the repository first:
+
+```bash
+git clone https://github.com/Aya-Jmd/cascade-lab.git
+cd cascade-lab
+```
+
+Requirements: **Python 3.11+**. The compiled dashboard and WASM assets are committed. Node.js is needed only to modify or rebuild the frontend.
+
+### Windows PowerShell
+
+One-command replay setup:
+
+```powershell
+.\start.ps1 -Replay
+```
+
+If PowerShell does not permit scripts, use the equivalent explicit commands:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m cascade.cli web --replay
+```
+
+### macOS / Linux
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m cascade.cli web --replay
+```
+
+Open **http://127.0.0.1:5173/**. The dashboard lists the 21 published real predictions and three fictional examples. Installation requires package-network access; installed replay does not. To use another port, append `--port 5174`, or use `./start.ps1 -Replay -Port 5174` on Windows. Stop the server with Ctrl+C.
 
 ## Try the browser demo
 
@@ -201,46 +316,9 @@ A normal experiment uses **40 persona requests plus one judge**. The native adap
 
 The default uses embedded Relate behind one loopback-only application API. A mandatory external database server is unnecessary for replay. Optional native transport support was verified separately. Retrieval uses disclosed **64-dimensional lexical hash vectors**, not semantic model embeddings. Citation centrality is an incoming-edge count, not PageRank.
 
-## Launch locally
-
-Clone the repository first:
-
-```bash
-git clone https://github.com/Aya-Jmd/cascade-lab.git
-cd cascade-lab
-```
-
-Requirements: **Python 3.11+**. The compiled dashboard and WASM assets are committed. Node.js is needed only to modify or rebuild the frontend.
-
-### Windows PowerShell
-
-One-command replay setup:
-
-```powershell
-.\start.ps1 -Replay
-```
-
-If PowerShell does not permit scripts, use the equivalent explicit commands:
-
-```powershell
-python -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python -m cascade.cli web --replay
-```
-
-### macOS / Linux
-
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m cascade.cli web --replay
-```
-
-Open **http://127.0.0.1:5173/**. Installation requires package-network access; installed replay does not. To use another port, append `--port 5174`, or use `./start.ps1 -Replay -Port 5174` on Windows. Stop the server with Ctrl+C.
-
 ## Use the full dashboard
 
-1. **Market analysis:** choose a replay. Compare market reference, control, final swarm and herding lift. Use the type and round filters to inspect the network.
+1. **Market analysis:** choose a prediction in the sidebar. It opens on the Galatasaray prediction. Compare market reference, control, final swarm and herding lift. Use the type and round filters to inspect the network.
 2. **Inspect a decision:** click a node to read its rationale and actual recorded model. Click seed evidence to inspect the captured text and source link.
 3. **Ask the graph:** try `Which sentiment personas flipped in round 2?`. Type, round and flip terms become explicit graph constraints; the returned path IDs are highlighted. This is a bounded graph query interface, not unrestricted natural-language reasoning.
 4. **Shared evidence footprint:** inspect seed reach, inherited-only paths and overlapping final-decision pairs. Multiple routes to the same seed count once. Missing seed paths mean no recorded seed path, not an absence of all evidence or market context.
@@ -267,7 +345,7 @@ Start without `--replay`:
 Set `SANDBASE_API_KEY` in your environment (or enter it in **Connections → SandBase** / place it in ignored `.secrets/sandbase-api-key.txt`):
 
 1. Open **Connections → SandBase** and verify the key, daily data cap (`free_calls`), and persona/judge models (defaults to free `deepseek/deepseek-v4.1-flash:free`). Click **Fetch live SandBase model catalog** to inspect or compare other models (`deepseek/deepseek-v4-pro`, `moonshotai/kimi-k3.1-pro`, `anthropic/claude-sonnet-5.5`, `openai/gpt-6.2-sol`, `google/gemini-4-hydrogen`).
-2. Choose **New stress test** (or **Prévisions réelles** for a 15–20 bet rolling window batch), select **SandBase**, and toggle **Include real X/Twitter chatter** (`twitter/web/search-timeline`) to populate `SocialPost` seeds.
+2. Choose **New stress test** (or **Real predictions** for a 15–20 bet rolling window batch), select **SandBase**, and toggle **Include real X/Twitter chatter** (`twitter/web/search-timeline`) to populate `SocialPost` seeds.
 3. To compare models on the exact same frozen Polymarket + X snapshot, pick an existing run under **Reuse frozen snapshot** (or pass the frozen `snapshot.json` to `cascade.cli run`).
 
 #### Option B: Antinuous (OAuth PKCE)
@@ -300,6 +378,7 @@ evidence/signed-live-forecast/ real forecast, graph, proof and timestamp (no com
 evidence/dec8-swarm-batch/     20 real predictions: graphs, proofs, results (+ 13 Rekor receipts)
 data/                         ignored live snapshots, progress and raw results
 docs/                         static demo, validation and submission materials
+docs/devpost/                 images used in the Devpost entry
 docs/neo4j/                   official Neo4j Browser release (GPL-3.0), used by the demo
 .github/workflows/            automated checks
 ```
@@ -317,7 +396,7 @@ Run CLI commands using the virtual-environment Python. On macOS/Linux substitute
 .venv\Scripts\python -m cascade.cli calibrate data/runs/<resolved-run-1> data/runs/<resolved-run-2> data/runs/<resolved-run-3> --out personas.lock.json
 ```
 
-Optional capture failures are recorded. Outcome ordering is normalized for Yes/No and Up/Down. Resolution requires a closed market, exact one-hot prices and no proposed/disputed singular status. Scoring checks integrity first and writes `(p_yes-y)^2` to Relate. Synthetic, unresolved, duplicate-market and failed-integrity runs cannot establish calibration. Three eligible timestamped markets permit only a **provisional smoke-test lock**, not a reliable skill claim. No such prospective resolved set is available yet.
+Optional capture failures are recorded. Outcome ordering is normalized for Yes/No and Up/Down. Resolution requires a closed market, exact one-hot prices and no proposed/disputed singular status. Scoring checks integrity first and writes `(p_yes-y)^2` to Relate. Synthetic, unresolved, duplicate-market and failed-integrity runs cannot establish calibration. Three eligible timestamped markets permit only a **provisional smoke-test lock**, not a reliable skill claim. 13 of our 20 settled predictions have an independent timestamp, still far below the 30 events our [evaluation protocol](docs/EVALUATION.md) requires.
 
 Hash-only publication is a separate explicit action:
 
@@ -333,7 +412,7 @@ Normal replay, analysis and verification publish nothing. Live raw comments, acc
 - **Full live integration:** 40 distinct persona run references, verified runtime DeepSeek IDs and one Kimi judge; 74 graph nodes and 143 seed/peer citation links. A sanitized report is in [docs/live-run-validation.json](docs/live-run-validation.json). The [public graph](evidence/signed-live-forecast/run.rl) omits the comment text.
 - **Public integrity proof:** the [Rekor record](https://rekor.sigstore.dev/api/v1/log/entries/108e9186e8c5677a94209d7bda764064b2cd3e3714d64fc2706138e0ef8883c43daf8a422a870f91) logged digest `0e5abb289fde1463438aeaf64c900458416f1c05e7e4cdf565dbb5ade5d700d1` at **2026-12-04 07:13:48 UTC**. Verification checks the pinned-key signed timestamp, artifact signature, digest and inclusion hashes. Checkpoint signature and author identity are not established. Timestamp-before-scheduled-end is not forecast skill.
 - **20 real predictions, 8-9 December:** seven AI vendors, ten personas, 40 answers and one judge per bet, with sources from X, news, newsletters and web search. All 20 bets have settled: judge 17/20, market price 17/20. Mean Brier score (lower is better): judge `0.171`, market `0.189`, AIs answering alone `0.174`, AIs after discussion `0.168`. This is 20 partly related bets, too few to show skill, so gate **G2** stays **OPEN**. See the [batch report](docs/PREDICTIONS_DEC8.md).
-- **Reproducibility:** **165 pytest tests + 1 native Relate Bolt/HTTP/MCP transport test (`166` total), 14 JavaScript tests, and 31 HTTP/offline acceptance checks passed** on 10 December. Details are recorded in [the validation report](docs/VALIDATION.md). Inspection uses enforced read-only Relate connections and preserves cartridge bytes. GitHub Actions checks Linux and Windows; its native transport case is explicitly skipped unless the optional CLI is supplied. [Inspect workflow results](https://github.com/Aya-Jmd/cascade-lab/actions/workflows/verify.yml).
+- **Reproducibility:** **170 Python tests (one needs the optional Relate CLI), 14 JavaScript tests and 31 HTTP/offline acceptance checks passed** on 11 December. Details are recorded in [the validation report](docs/VALIDATION.md). Inspection uses enforced read-only Relate connections and preserves cartridge bytes. GitHub Actions checks Linux and Windows; its native transport case is explicitly skipped unless the optional CLI is supplied. [Inspect workflow results](https://github.com/Aya-Jmd/cascade-lab/actions/workflows/verify.yml).
 
 Herding lift is final swarm minus no-peer control. A flip crosses 0.5 between consecutive rounds. Fragility labels use disclosed heuristics: absolute lift ≥15pp plus type spread >20pp or >60% of flips from sentiment personas; type spread <12pp produces the cross-type-consensus label. These are simulation diagnostics, not identified real-world causal effects or calibrated trade signals.
 
@@ -351,7 +430,7 @@ npm run build
 
 Use Node.js 22 for frontend builds. Exact dependencies are in `requirements-lock.txt` and `package-lock.json`. Set `CASCADE_RELATE_EXE` to the official Relate CLI path to run the optional native transport test; otherwise it is explicitly skipped. Offline acceptance rejects non-loopback outbound Python connections. The static demo output is `docs/index.html`; serve `docs/` over HTTP rather than opening it as `file://`.
 
-For read-only MCP forensics, run `.venv\Scripts\python -m cascade.cli mcp <absolute-run-directory>`: tools are `trace_influence(question)` and `scorecard()`. Arbitrary Cypher is not exposed through this facade.
+The [MCP server](#let-an-ai-agent-ask-the-graph) exposes only its three tools, not arbitrary Cypher.
 
 If the port is occupied, choose another `--port`. If a market URL fails, use its exact market slug, not a multi-market event slug. If a live job reports authentication required, renew the existing sign-in and resume; replay remains available without an account.
 
@@ -359,4 +438,4 @@ If the port is occupied, choose another `--port`. If a market URL fails, use its
 
 Original Python orchestration, React UI, persona briefs and fixtures were built in December 2026 with assistance from Codex, Gemini and Claude. The supplied Antinuous plan guided the architecture; no AlphaSwarm source, frontend or personas were copied. Relate (Apache-2.0), React/Vite (MIT), Lucide (ISC), Neo4j driver (Apache-2.0), Cryptography (Apache-2.0/BSD), Antinuous and public Polymarket APIs are disclosed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Bundled browser licenses are included.
 
-The [official hackathon rules](https://relate.devpost.com/rules) require meaningful Relate use, public source with topic `relate`, setup/demo instructions and third-party/AI disclosure. The Devpost draft is [docs/SUBMISSION.md](docs/SUBMISSION.md); no entry has been submitted. Prospective model–persona evaluation remains open.
+The project was started in December 2026, during the hackathon. The text of the Devpost entry is in [docs/SUBMISSION.md](docs/SUBMISSION.md).

@@ -1,6 +1,15 @@
 # Validation evidence
 
-Updated 8 December 2026 (initial Dec 4 verification retained below) on Windows, Python 3.11.5, Relate 1.5.0, Neo4j driver 6.4.1 and Cryptography 51.0.1. Exact dependencies are recorded by `requirements-lock.txt` and `package-lock.json`.
+Updated 11 December 2026 (earlier verification retained below) on Windows, Python 3.11.5, Relate 1.5.0, Neo4j driver 6.4.1 and Cryptography 51.0.1. Exact dependencies are recorded by `requirements-lock.txt` and `package-lock.json`.
+
+## December 11 judge path
+
+- **Suites:** 170 Python tests (including the native Bolt/HTTP/MCP test, which needs the optional Relate CLI), 14 JavaScript tests and 31 HTTP/offline acceptance checks passed on Windows.
+- **Fresh copy of the repository:** `python -m cascade.cli demo` verified 20/20 signatures against their graphs and returned 734 direct and 1,544 total source-to-answer links. The `.rl` files were unchanged.
+- **Dashboard:** the fresh copy listed 24 runs (21 real, 3 fictional). Each one loaded with a valid proof and a matching graph, with no page errors in Microsoft Edge.
+- **MCP:** the official MCP Python client 2.3.0 connected to the installed `cascade mcp` command, listed three tools and called `check_consensus`.
+- **Relate CLI:** `relate query --read-only` ran `queries/hidden_influence.cypher` on a committed `.rl` file and left its bytes unchanged.
+- **Language:** interface, command-line help, errors and guides are now in English. One French sentence remains inside the already signed forecast dossiers, because the re-check compares that sentence with the signed copy.
 
 ## December 8 SWARM & SandBase validation
 
