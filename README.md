@@ -1,6 +1,6 @@
-<div align="center">
+![Cascade Lab](docs/banner.png)
 
-# Cascade Lab
+<div align="center">
 
 ### Ask ten AIs for a prediction. See what it really rests on. Then decide.
 
